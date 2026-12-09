@@ -435,6 +435,23 @@
     "status": "scheduled"
   },
   {
+    "id": "ev98",
+    "title": "沖縄美ら海水族館 GW大型来場ピーク",
+    "venue": "沖縄美ら海水族館 (本部町)",
+    "lat": 26.6943,
+    "lng": 127.8779,
+    "startDate": "2027-05-03",
+    "endDate": "2027-05-05",
+    "scale": 35000,
+    "awayRate": 0.85,
+    "isWideArea": true,
+    "hasTrafficRestriction": true,
+    "time": "08:30〜20:00",
+    "trafficNote": "沖縄道許田IC〜国道58号・449号の深刻な渋滞、高速バス大幅遅延・北部リゾート満室",
+    "category": "水族館・動物園",
+    "status": "scheduled"
+  },
+  {
     "id": "ev32",
     "title": "主要ターミナル駅 改良工事・計画運休",
     "venue": "博多駅・山陽/九州新幹線周辺エリア",

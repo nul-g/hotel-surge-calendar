@@ -119,5 +119,39 @@
     "trafficNote": "越後湯沢・苗場〜長岡・高崎まで宿が枯渇、国道17号および上越新幹線混雑",
     "category": "ライブ",
     "status": "scheduled"
+  },
+  {
+    "id": "ev92",
+    "title": "高松宮記念 (GⅠ・中京競馬場)",
+    "venue": "中京競馬場 (豊明市)",
+    "lat": 35.0664,
+    "lng": 136.9853,
+    "startDate": "2027-03-28",
+    "endDate": "2027-03-28",
+    "scale": 35000,
+    "awayRate": 0.5,
+    "isWideArea": true,
+    "hasTrafficRestriction": true,
+    "time": "09:00〜16:30",
+    "trafficNote": "名鉄名古屋本線中京競馬場前駅の臨時停車・大混雑、国道1号周辺渋滞",
+    "category": "競馬",
+    "status": "scheduled"
+  },
+  {
+    "id": "ev100",
+    "title": "名古屋港水族館 GW大型来場集中",
+    "venue": "名古屋港水族館 (名古屋市)",
+    "lat": 35.0913,
+    "lng": 136.878,
+    "startDate": "2027-05-03",
+    "endDate": "2027-05-05",
+    "scale": 28000,
+    "awayRate": 0.55,
+    "isWideArea": true,
+    "hasTrafficRestriction": true,
+    "time": "09:30〜20:00",
+    "trafficNote": "地下鉄名港線混雑および伊勢湾岸道・名古屋港周辺道路の渋滞",
+    "category": "水族館・動物園",
+    "status": "scheduled"
   }
 ]
