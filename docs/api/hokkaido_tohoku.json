@@ -66,5 +66,22 @@
     "trafficNote": "全国・東北各地からの受験生前泊集中で仙台中心部ホテル満室警戒",
     "category": "入試",
     "status": "scheduled"
+  },
+  {
+    "id": "ev90",
+    "title": "全国花火競技大会「大曲の花火」(日本三大花火)",
+    "venue": "雄物川河畔 (大仙市)",
+    "lat": 39.4494,
+    "lng": 140.4718,
+    "startDate": "2027-08-28",
+    "endDate": "2027-08-28",
+    "scale": 100000,
+    "awayRate": 0.85,
+    "isWideArea": true,
+    "hasTrafficRestriction": true,
+    "time": "17:15〜21:30",
+    "trafficNote": "大仙市〜秋田市・横手・盛岡まで宿枯渇、秋田新幹線・秋田道で大規模規制",
+    "category": "花火",
+    "status": "scheduled"
   }
 ]

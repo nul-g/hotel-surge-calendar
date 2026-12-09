@@ -170,17 +170,6 @@
             <h2 id="event-section-title" class="text-sm font-semibold text-slate-800">3. 根拠イベント一覧 (指定範囲内・前泊/後泊含む)</h2>
             <span id="event-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">0件</span>
           </div>
-          <details class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
-            <summary class="cursor-pointer font-medium text-slate-700 select-none">データソース設定（外部API連携・JSON更新）</summary>
-            <div class="mt-2 space-y-2 pt-2 border-t border-slate-200">
-              <p class="text-[11px] text-slate-500">本番運用では選択座標と期間をAPIへ送信し、常に最新イベント（国体・学会・ライブ等の開催地変動を含む）を取得します。JSONデータ貼り付けでの即時更新も可能です。</p>
-              <div class="flex flex-wrap gap-1.5 items-center">
-                <input id="api-endpoint-input" type="url" placeholder="例: https://api.example.com/events?lat={lat}&lng={lng}&r={radius}" class="flex-1 min-w-[200px] border border-slate-300 rounded px-2 py-1 text-xs bg-white">
-                <button type="button" id="btn-import-json" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium">JSON追加</button>
-              </div>
-              <textarea id="json-paste-area" rows="2" placeholder='[{"title":"全国大会","venue":"総合体育館","lat":35.68,"lng":139.76,"startDate":"2026-12-20","endDate":"2026-12-22","scale":10000,"awayRate":0.8,"isWideArea":true,"category":"大会"}]' class="hidden w-full border border-slate-300 rounded p-2 font-mono text-[11px] bg-white"></textarea>
-            </div>
-          </details>
           <div id="loading-banner" class="hidden flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-medium">
             <svg class="w-4 h-4 shrink-0 text-blue-600 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
@@ -986,6 +975,381 @@
         trafficNote: '首都高横羽線・みなとみらい周辺道路の全面規制、警備関係者・海外代表団のホテル集中',
         category: '要人警備'
       },
+      // --- 展示場・モーターショー・大型見本市 ---
+      {
+        id: 'ev68',
+        title: '東京オートサロン 2027 (世界最大級カスタムカーショー)',
+        venue: '幕張メッセ 国際展示場',
+        lat: 35.6479,
+        lng: 140.0347,
+        startDate: '2027-01-15',
+        endDate: '2027-01-17',
+        scale: 85000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜19:00',
+        trafficNote: '海浜幕張駅・東関東道湾岸習志野IC周辺の大渋滞および幕張新都心ホテル満室警戒',
+        category: '展示会'
+      },
+      {
+        id: 'ev69',
+        title: 'AnimeJapan 2027 (大型アニメ展示会)',
+        venue: 'インテックス大阪 2〜6号館',
+        lat: 34.6363,
+        lng: 135.4184,
+        startDate: '2027-03-27',
+        endDate: '2027-03-28',
+        scale: 60000,
+        awayRate: 0.65,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: 'ニュートラム混雑およびコスモスクエア〜大阪中心部の宿泊需要急増',
+        category: '展示会'
+      },
+      {
+        id: 'ev70',
+        title: '東京ゲームショウ 2027 (大型展示会)',
+        venue: '幕張メッセ 全館',
+        lat: 35.6479,
+        lng: 140.0347,
+        startDate: '2027-09-23',
+        endDate: '2027-09-26',
+        scale: 70000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜17:00',
+        trafficNote: '京葉線・海浜幕張駅周辺の混雑および幕張〜東京湾岸ホテル高騰',
+        category: '展示会'
+      },
+      {
+        id: 'ev71',
+        title: 'Japan Mobility Show 2027 (旧・東京モーターショー)',
+        venue: '東京ビッグサイト 全館',
+        lat: 35.6302,
+        lng: 139.7937,
+        startDate: '2027-10-28',
+        endDate: '2027-11-07',
+        scale: 95000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜19:00',
+        trafficNote: '会期中100万人規模来場により有明・お台場〜都心ホテル連日満室警戒、ゆりかもめ・りんかい線混雑',
+        category: '展示会'
+      },
+      {
+        id: 'ev72',
+        title: '名古屋モビリティ・大型産業見本市 (4日間)',
+        venue: 'ポートメッセなごや',
+        lat: 35.0497,
+        lng: 136.8467,
+        startDate: '2027-11-20',
+        endDate: '2027-11-23',
+        scale: 45000,
+        awayRate: 0.45,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜17:00',
+        trafficNote: 'あおなみ線混雑および名古屋駅周辺ホテルの週末・祝日単価上昇',
+        category: '展示会'
+      },
+      // --- 遊園地・テーマパーク 年間大型イベント ---
+      {
+        id: 'ev73',
+        title: '東京ディズニーリゾート クリスマス集中期',
+        venue: '舞浜・東京ディズニーリゾート周辺',
+        lat: 35.6329,
+        lng: 139.8804,
+        startDate: '2026-12-19',
+        endDate: '2026-12-25',
+        scale: 75000,
+        awayRate: 0.65,
+        isWideArea: true,
+        time: '09:00〜21:00',
+        trafficNote: '舞浜・新浦安・幕張〜都心湾岸エリアのホテル高騰・周辺道路渋滞',
+        category: '遊園地'
+      },
+      {
+        id: 'ev74',
+        title: 'USJ NO LIMIT! カウントダウン 2027 (26時間営業・花火5000発)',
+        venue: 'ユニバーサル・スタジオ・ジャパン',
+        lat: 34.6654,
+        lng: 135.4323,
+        startDate: '2026-12-31',
+        endDate: '2027-01-01',
+        scale: 60000,
+        awayRate: 0.70,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '19:00〜翌21:00',
+        trafficNote: 'JRゆめ咲線終夜運転・パーク周辺車両進入規制、オフィシャルホテル満室',
+        category: '遊園地'
+      },
+      {
+        id: 'ev75',
+        title: 'ハウステンボス 光の王国カウントダウン (花火・年越し)',
+        venue: 'ハウステンボス (佐世保市)',
+        lat: 33.0861,
+        lng: 129.7872,
+        startDate: '2026-12-31',
+        endDate: '2027-01-01',
+        scale: 25000,
+        awayRate: 0.75,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜翌02:00',
+        trafficNote: '西九州道・周辺道路の渋滞および佐世保〜長崎方面ホテル満室警戒',
+        category: '遊園地'
+      },
+      {
+        id: 'ev76',
+        title: 'ナガシマスパーランド GW大型来場集中期',
+        venue: 'ナガシマリゾート (桑名市)',
+        lat: 35.0315,
+        lng: 136.7305,
+        startDate: '2027-05-03',
+        endDate: '2027-05-05',
+        scale: 45000,
+        awayRate: 0.60,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜21:00',
+        trafficNote: '伊勢湾岸道湾岸長島IC周辺の大渋滞および桑名・名古屋エリア宿泊集中',
+        category: '遊園地'
+      },
+      {
+        id: 'ev77',
+        title: 'USJ ハロウィーン・ホラー・ナイト 3連休ピーク',
+        venue: 'ユニバーサル・スタジオ・ジャパン',
+        lat: 34.6654,
+        lng: 135.4323,
+        startDate: '2027-10-09',
+        endDate: '2027-10-11',
+        scale: 65000,
+        awayRate: 0.65,
+        isWideArea: true,
+        time: '08:30〜22:00',
+        trafficNote: '大阪市内・ベイエリアの宿泊単価急騰およびJRゆめ咲線混雑',
+        category: '遊園地'
+      },
+      {
+        id: 'ev78',
+        title: '東京ディズニーリゾート ハロウィーン 3連休ピーク',
+        venue: '舞浜・東京ディズニーリゾート周辺',
+        lat: 35.6329,
+        lng: 139.8804,
+        startDate: '2027-10-09',
+        endDate: '2027-10-11',
+        scale: 75000,
+        awayRate: 0.60,
+        isWideArea: true,
+        time: '09:00〜21:00',
+        trafficNote: '仮装期間・連休重複により舞浜〜葛西・新浦安ホテル満室警戒',
+        category: '遊園地'
+      },
+      {
+        id: 'ev79',
+        title: 'ハウステンボス 九州一大花火まつり',
+        venue: 'ハウステンボス (佐世保市)',
+        lat: 33.0861,
+        lng: 129.7872,
+        startDate: '2027-11-06',
+        endDate: '2027-11-06',
+        scale: 35000,
+        awayRate: 0.75,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜22:00',
+        trafficNote: '花火終了後の周辺道路大渋滞・JR大村線入場規制、佐世保〜佐賀方面宿泊集中',
+        category: '遊園地'
+      },
+      // --- サーキット・モータースポーツ ---
+      {
+        id: 'ev80',
+        title: '2027 F1 日本グランプリ (鈴鹿サーキット)',
+        venue: '鈴鹿サーキット (鈴鹿市)',
+        lat: 34.8431,
+        lng: 136.5406,
+        startDate: '2027-04-08',
+        endDate: '2027-04-11',
+        scale: 100000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '08:00〜18:00',
+        trafficNote: '伊勢鉄道・近鉄白子駅・東名阪道の大混雑、鈴鹿〜四日市〜津〜名古屋まで連泊満室警戒',
+        category: 'レース'
+      },
+      {
+        id: 'ev81',
+        title: '富士24時間耐久レース (富士スピードウェイ)',
+        venue: '富士スピードウェイ (小山町)',
+        lat: 35.3717,
+        lng: 138.9267,
+        startDate: '2027-05-29',
+        endDate: '2027-05-30',
+        scale: 45000,
+        awayRate: 0.75,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (24時間耐久)',
+        trafficNote: '東名御殿場IC周辺渋滞および御殿場・沼津・箱根・河口湖エリアの宿泊集中',
+        category: 'レース'
+      },
+      {
+        id: 'ev82',
+        title: '2027 鈴鹿8時間耐久ロードレース (鈴鹿8耐)',
+        venue: '鈴鹿サーキット (鈴鹿市)',
+        lat: 34.8431,
+        lng: 136.5406,
+        startDate: '2027-07-02',
+        endDate: '2027-07-04',
+        scale: 55000,
+        awayRate: 0.75,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '08:30〜20:00',
+        trafficNote: 'バイク・観戦客集中により鈴鹿・津・四日市〜名古屋の宿泊需要急増',
+        category: 'レース'
+      },
+      {
+        id: 'ev83',
+        title: '2027 MotoGP 日本グランプリ (もてぎ)',
+        venue: 'モビリティリゾートもてぎ (茂木町)',
+        lat: 36.5326,
+        lng: 140.2272,
+        startDate: '2027-10-15',
+        endDate: '2027-10-17',
+        scale: 50000,
+        awayRate: 0.80,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '08:00〜17:30',
+        trafficNote: '茂木周辺道路の渋滞および宇都宮・水戸・真岡エリアのホテル満室警戒',
+        category: 'レース'
+      },
+      // --- 野外ロックフェス・三大花火・コミケ・甲子園・国家試験 ---
+      {
+        id: 'ev84',
+        title: 'コミックマーケット (冬コミ・2Days)',
+        venue: '東京ビッグサイト 全館',
+        lat: 35.6302,
+        lng: 139.7937,
+        startDate: '2026-12-30',
+        endDate: '2026-12-31',
+        scale: 130000,
+        awayRate: 0.65,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜16:00',
+        trafficNote: 'りんかい線・ゆりかもめ始発から大混雑、有明・新橋・秋葉原〜都心ホテル満室警戒',
+        category: 'ファン'
+      },
+      {
+        id: 'ev85',
+        title: '第121回 医師国家試験 (全国主要試験地)',
+        venue: '東京都内・主要試験会場エリア',
+        lat: 35.7134,
+        lng: 139.7621,
+        startDate: '2027-02-06',
+        endDate: '2027-02-07',
+        scale: 10000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '全国の医学生が前泊・連泊するため試験会場周辺ビジネスホテルが集中',
+        category: '入試'
+      },
+      {
+        id: 'ev86',
+        title: 'FUJI ROCK FESTIVAL (3Days・苗場)',
+        venue: '苗場スキー場 (湯沢町)',
+        lat: 36.7945,
+        lng: 138.7824,
+        startDate: '2027-07-23',
+        endDate: '2027-07-25',
+        scale: 40000,
+        awayRate: 0.90,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '09:00〜23:00',
+        trafficNote: '越後湯沢・苗場〜長岡・高崎まで宿が枯渇、国道17号および上越新幹線混雑',
+        category: 'ライブ'
+      },
+      {
+        id: 'ev87',
+        title: '長岡まつり大花火大会 (日本三大花火・2Days)',
+        venue: '信濃川河川敷 (長岡市)',
+        lat: 37.4465,
+        lng: 138.8364,
+        startDate: '2027-08-02',
+        endDate: '2027-08-03',
+        scale: 100000,
+        awayRate: 0.80,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '19:20〜21:15',
+        trafficNote: '長岡市内〜新潟・湯沢・高崎まで満室、関越道・上越新幹線および市内全域で大規模規制',
+        category: '花火'
+      },
+      {
+        id: 'ev88',
+        title: '全国高等学校野球選手権大会 (夏の甲子園)',
+        venue: '阪神甲子園球場 (西宮市)',
+        lat: 34.7212,
+        lng: 135.3616,
+        startDate: '2027-08-07',
+        endDate: '2027-08-22',
+        scale: 45000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '08:00〜18:00',
+        trafficNote: '全国代表校の選手団・応援団・家族の連泊により西宮・尼崎・大阪・神戸の宿が集中',
+        category: '高校野球'
+      },
+      {
+        id: 'ev89',
+        title: 'コミックマーケット (夏コミ・2Days)',
+        venue: '東京ビッグサイト 全館',
+        lat: 35.6302,
+        lng: 139.7937,
+        startDate: '2027-08-14',
+        endDate: '2027-08-15',
+        scale: 130000,
+        awayRate: 0.65,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜16:00',
+        trafficNote: 'お盆帰省・夏休みと重複し、東京湾岸〜都心ホテル単価急騰・満室警戒',
+        category: 'ファン'
+      },
+      {
+        id: 'ev90',
+        title: '全国花火競技大会「大曲の花火」(日本三大花火)',
+        venue: '雄物川河畔 (大仙市)',
+        lat: 39.4494,
+        lng: 140.4718,
+        startDate: '2027-08-28',
+        endDate: '2027-08-28',
+        scale: 100000,
+        awayRate: 0.85,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        time: '17:15〜21:30',
+        trafficNote: '大仙市〜秋田市・横手・盛岡まで宿枯渇、秋田新幹線・秋田道で大規模規制',
+        category: '花火'
+      },
       {
         id: 'ev32',
         title: '主要ターミナル駅 改良工事・計画運休',
@@ -1481,21 +1845,11 @@
         renderAll();
 
         const mr = getViewingMonthRange(state.monthOffset);
-        const apiTpl = (document.getElementById('api-endpoint-input')?.value || '').trim();
-        const hasCustomApi = apiTpl && (apiTpl.startsWith('https://') || apiTpl.startsWith('./') || apiTpl.startsWith('/'));
-        const recheckUrl = hasCustomApi
-          ? apiTpl
-              .replace('{lat}', encodeURIComponent(state.lat.toFixed(5)))
-              .replace('{lng}', encodeURIComponent(state.lng.toFixed(5)))
-              .replace('{radius}', encodeURIComponent(state.radiusKm))
-              .replace('{start}', encodeURIComponent(mr.evalStartStr))
-              .replace('{end}', encodeURIComponent(mr.monthLastStr))
-          : `./events.json?recheck=1&start=${encodeURIComponent(mr.evalStartStr)}&end=${encodeURIComponent(mr.monthLastStr)}`;
-
-        const runSync = hasCustomApi || (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+        const queryQs = `recheck=1&lat=${encodeURIComponent(state.lat.toFixed(5))}&lng=${encodeURIComponent(state.lng.toFixed(5))}&radius=${encodeURIComponent(state.radiusKm)}&start=${encodeURIComponent(mr.evalStartStr)}&end=${encodeURIComponent(mr.monthLastStr)}`;
+        const runSync = (window.location.protocol === 'http:' || window.location.protocol === 'https:');
         if (runSync) {
-          fetch(recheckUrl, { cache: 'no-store' })
-            .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+          fetch(`./events.json?${queryQs}`, { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : fetch(`./api/all.json?${queryQs}`, { cache: 'no-store' }).then(r2 => r2.ok ? r2.json() : Promise.reject(new Error('HTTP ' + r2.status))))
             .then(data => {
               const list = Array.isArray(data) ? data : (Array.isArray(data?.events) ? data.events : null);
               if (list) {
@@ -1576,6 +1930,9 @@
       if (cat === '大相撲') return '09:00〜18:00';
       if (cat === '社寺') return '09:00〜18:00';
       if (cat === '要人警備') return '終日 (厳戒警備・交通遮断)';
+      if (cat === '遊園地') return '09:00〜21:00';
+      if (cat === '展示会') return '09:00〜18:00';
+      if (cat === 'レース' || cat === '高校野球') return '08:00〜18:00';
       if (cat === '交通規制') return '終日 (終電繰上・運休)';
       return '18:00〜21:00';
     }
@@ -2398,20 +2755,19 @@
 
       venueMap.forEach(group => {
         const distKm = haversineKm(q.lat, q.lng, group.lat, group.lng);
-        const hasHit = group.events.some(ev => {
+        const impactingEvents = group.events.filter(ev => {
           const effR = ev.isWideArea ? Math.max(q.radiusKm, 40) : q.radiusKm;
           return distKm <= effR && hitEventIds.has(ev.id);
         });
-        const markerColor = hasHit ? '#dc2626' : '#94a3b8';
+        if (impactingEvents.length === 0) return;
 
-        const evLines = group.events
+        const evLines = impactingEvents
           .slice()
           .sort((a, b) => a.startDate.localeCompare(b.startDate))
           .map(ev => {
-            const isTarget = hitEventIds.has(ev.id);
-            const badge = isTarget ? '<span style="color:#dc2626;font-weight:bold;">[表示期間] </span>' : '';
+            const areaTag = (ev.isWideArea && distKm > q.radiusKm) ? '<span style="color:#b45309;font-weight:bold;">[広域影響] </span>' : '<span style="color:#dc2626;font-weight:bold;">[範囲内] </span>';
             return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:11px;line-height:1.45;">
-              <div>${badge}<strong>${ev.title}</strong></div>
+              <div>${areaTag}<strong>${ev.title}</strong></div>
               <div style="color:#475569;">開催日: ${formatEventDateRange(ev)}</div>
               <div style="color:#475569;">開催時間: ${getEventTimeText(ev)}</div>
             </div>`;
@@ -2424,10 +2780,10 @@
         </div>`;
 
         L.circleMarker([group.lat, group.lng], {
-          radius: hasHit ? 8 : 6,
-          color: markerColor,
-          fillColor: markerColor,
-          fillOpacity: hasHit ? 0.85 : 0.45,
+          radius: 8,
+          color: '#dc2626',
+          fillColor: '#dc2626',
+          fillOpacity: 0.85,
           weight: 2
         }).bindPopup(popupHtml).addTo(venueLayer);
       });
@@ -2959,28 +3315,6 @@
         moveToLocation(myLocation.lat, myLocation.lng, '自分の現在地', true);
       } else {
         fetchInitialMyLocation(true, true);
-      }
-    });
-
-    document.getElementById('btn-import-json').addEventListener('click', () => {
-      const area = document.getElementById('json-paste-area');
-      if (area.classList.contains('hidden')) {
-        area.classList.remove('hidden');
-        return;
-      }
-      const raw = area.value.trim();
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          lastSyncChanges = reconcileEventUpdates(parsed);
-          renderSyncSummaryBanner();
-          area.value = '';
-          area.classList.add('hidden');
-          applyCurrentQuery(true);
-        }
-      } catch (e) {
-        showGeoNotice('JSONの形式が正しくありません。配列形式で入力してください。', true);
       }
     });
 
