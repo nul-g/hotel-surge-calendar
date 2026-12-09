@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ev50",
+    "title": "大学入学共通テスト 本試験 (名古屋・東海エリア)",
+    "venue": "名古屋市内・大学試験会場エリア",
+    "lat": 35.1709,
+    "lng": 136.8815,
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-17",
+    "scale": 22000,
+    "awayRate": 0.4,
+    "isWideArea": true,
+    "earlyStart": true,
+    "time": "09:30〜18:10",
+    "trafficNote": "東海圏受験生の前泊および朝の地下鉄・主要駅混雑",
+    "category": "入試",
+    "status": "scheduled"
+  },
+  {
+    "id": "ev59",
+    "title": "国公立大学 二次試験 前期日程 (名古屋大学等)",
+    "venue": "名古屋市内・大学試験会場エリア",
+    "lat": 35.1709,
+    "lng": 136.8815,
+    "startDate": "2027-02-25",
+    "endDate": "2027-02-26",
+    "scale": 11000,
+    "awayRate": 0.6,
+    "isWideArea": true,
+    "earlyStart": true,
+    "time": "09:00〜17:30",
+    "trafficNote": "受験生前泊集中および朝の地下鉄東山線・名城線混雑",
+    "category": "入試",
+    "status": "scheduled"
+  }
+]

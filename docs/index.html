@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指定範囲内イベント連動 ホテル高騰予測</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    #map { height: 420px; width: 100%; border-radius: 0.75rem; z-index: 1; touch-action: none; }
+    .leaflet-container { font-family: inherit; }
+    .cal-grid { user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+    .cal-day { transition: background-color 0.1s ease, color 0.1s ease; }
+    input[type="range"] { touch-action: pan-x; cursor: pointer; height: 28px; }
+      .cal-day {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <div id="global-busy-clock" class="hidden fixed bottom-4 right-4 z-[9999] flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/90 text-white text-xs font-medium shadow-lg backdrop-blur-sm">
+    <svg class="w-4 h-4 text-blue-300 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <polyline points="12 6 12 12 16 14"></polyline>
+    </svg>
+    <span id="global-busy-text">処理中...</span>
+  </div>
+  <!-- ページ最上段 独立固定バー（イベント更新ボタン） -->
+  <div class="fixed top-0 left-0 right-0 z-[5000] bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <p id="area-event-status" class="text-[11px] sm:text-xs text-slate-600 truncate min-w-0">カレンダーと位置から取得済み</p>
+      <button type="button" id="btn-refresh-events" class="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm">
+        イベント更新
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 pt-16 pb-5 space-y-5">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-slate-900">指定範囲内イベント連動 ホテル高騰予測</h1>
+        <p class="text-xs sm:text-sm text-slate-500">地図で場所を指定して「イベント更新」を押すと、現在時から1年後までの周辺イベント（前泊・後泊含む）とホテル高騰リスクを月別に確認できます。</p>
+      </div>
+      <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg shrink-0">
+        日本国内専用 · 国土地理院 最新地図データ
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- 左カラム: 地図と操作 -->
+      <section class="lg:col-span-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold text-slate-800">1. 宿泊エリアを地図上で選択</h2>
+          <div class="flex flex-wrap items-center gap-1.5" id="location-presets">
+            <button type="button" id="btn-my-location" class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium">自分の場所</button>
+            <button type="button" id="btn-toggle-venues" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 font-medium">周辺会場を表示 (0)</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] text-slate-500 mr-1">地図表示 (国土地理院):</span>
+              <button type="button" id="btn-map-std" class="map-style-btn px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium">標準地図 (最新)</button>
+              <button type="button" id="btn-map-pale" class="map-style-btn px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-[11px] font-medium">淡色地図</button>
+            </div>
+            <span class="text-[11px] text-slate-500">表示範囲: 日本国内のみ</span>
+          </div>
+          <div id="nearby-venue-tags" class="hidden flex flex-wrap items-center gap-1.5 pt-1"></div>
+        </div>
+
+        <div id="map" class="border border-slate-200"></div>
+        <div id="geo-notice" class="hidden text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+          <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+            <div class="text-slate-500">選択中の地点</div>
+            <div id="selected-coords" class="font-mono font-semibold text-slate-800 mt-0.5">博多駅周辺 (33.5902, 130.4207)</div>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+            <div class="flex justify-between text-slate-500">
+              <label for="radius-range">検索半径</label>
+              <span id="radius-label" class="font-semibold text-slate-800">6 km</span>
+            </div>
+            <input id="radius-range" type="range" min="1" max="10" step="1" value="6" class="w-full mt-1.5 accent-blue-600">
+          </div>
+        </div>
+      </section>
+
+      <!-- 右カラム: スライドカレンダー・スコア・イベント一覧 -->
+      <section class="lg:col-span-6 space-y-4">
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-slate-800">2. イベントカレンダー (月跨ぎ2ヶ月スクロール · 1年後まで切替)</h2>
+              <p class="text-xs text-slate-500">日付を長押し→スライドで連日指定、未指定日タップで解除。選択日タップで詳細表示</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div id="stay-summary-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                2026/12 〜 2027/1 (2ヶ月)
+              </div>
+              <button type="button" id="btn-reset-month" class="px-2.5 py-1 text-xs font-medium rounded-full border border-blue-200 bg-white hover:bg-blue-50 disabled:opacity-40 disabled:cursor-not-allowed text-blue-700 transition-colors" title="現在の日時の月へ戻る">今月に戻す</button>
+            </div>
+          </div>
+
+          <!-- 月切り替え式カレンダー (現在月〜1年後まで) -->
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btn-prev-month" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700" title="前月">&lsaquo; 前月</button>
+                <span id="cal-month-label" class="text-xs font-bold text-slate-800 px-1.5 min-w-[84px] text-center">2026年 12月</span>
+                <button type="button" id="btn-next-month" class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700" title="翌月">翌月 &rsaquo;</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-sky-100 border border-sky-300 inline-block"></span>土</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-red-50 border border-red-200 inline-block"></span>日</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-200 border border-rose-400 inline-block"></span>祝</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>高騰</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>前泊</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-slate-500 mb-1 pr-1">
+              <div class="text-rose-500">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-blue-600">土</div>
+            </div>
+            <div id="calendar-scroll" class="max-h-72 overflow-y-auto pr-1">
+              <div id="calendar-grid" class="cal-grid grid grid-cols-7 gap-1"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- スコアKPIカード -->
+        <div id="score-panel" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="col-span-2 sm:col-span-1 bg-slate-50 p-3 rounded-lg border border-slate-200 min-w-0">
+              <div id="kpi-score-title" class="text-xs text-slate-500">ピークスコア</div>
+              <div class="flex items-baseline gap-2 flex-wrap mt-0.5">
+                <span id="kpi-score" class="text-2xl font-bold text-slate-900 tabular-nums">--</span>
+                <span id="kpi-peak-date" class="text-xs font-medium text-slate-500"></span>
+              </div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-w-0">
+              <div class="text-xs text-slate-500">最大リスク判定</div>
+              <div class="mt-1"><span id="kpi-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full">--</span></div>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-w-0">
+              <div class="text-xs text-slate-500">想定価格倍率</div>
+              <div id="kpi-price" class="text-xs sm:text-sm font-bold text-slate-800 mt-1.5 break-words">--</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-slate-500">
+              <span>ピーク日 宿泊需要: <strong id="kpi-demand" class="text-slate-800">0.0 千人泊</strong></span>
+              <span>ピーク日 曜日係数: <strong id="kpi-cal" class="text-slate-800">×1.00</strong></span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+              <div id="score-bar" class="h-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- 連泊時の日別内訳 -->
+          <div id="daily-breakdown" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- 影響イベント一覧 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="event-section-title" class="text-sm font-semibold text-slate-800">3. 根拠イベント一覧 (指定範囲内・前泊/後泊含む)</h2>
+            <span id="event-count" class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 shrink-0">0件</span>
+          </div>
+          <details class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            <summary class="cursor-pointer font-medium text-slate-700 select-none">データソース設定（外部API連携・JSON更新）</summary>
+            <div class="mt-2 space-y-2 pt-2 border-t border-slate-200">
+              <p class="text-[11px] text-slate-500">本番運用では選択座標と期間をAPIへ送信し、常に最新イベント（国体・学会・ライブ等の開催地変動を含む）を取得します。JSONデータ貼り付けでの即時更新も可能です。</p>
+              <div class="flex flex-wrap gap-1.5 items-center">
+                <input id="api-endpoint-input" type="url" placeholder="例: https://api.example.com/events?lat={lat}&lng={lng}&r={radius}" class="flex-1 min-w-[200px] border border-slate-300 rounded px-2 py-1 text-xs bg-white">
+                <button type="button" id="btn-import-json" class="px-2.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium">JSON追加</button>
+              </div>
+              <textarea id="json-paste-area" rows="2" placeholder='[{"title":"全国大会","venue":"総合体育館","lat":35.68,"lng":139.76,"startDate":"2026-12-20","endDate":"2026-12-22","scale":10000,"awayRate":0.8,"isWideArea":true,"category":"大会"}]' class="hidden w-full border border-slate-300 rounded p-2 font-mono text-[11px] bg-white"></textarea>
+            </div>
+          </details>
+          <div id="loading-banner" class="hidden flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-medium">
+            <svg class="w-4 h-4 shrink-0 text-blue-600 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>再検索中... 既存イベントの延期・中止・日程変更を確認しています</span>
+          </div>
+          <div id="event-sync-summary" class="hidden flex items-start justify-between gap-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs"></div>
+          <div id="event-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 日別イベント詳細ポップアップウィンドウ -->
+  <div id="day-modal-backdrop" class="hidden fixed inset-0 z-[10000] bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="day-modal-title">
+    <div id="day-modal-panel" class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+        <div>
+          <h3 id="day-modal-title" class="text-sm font-bold text-slate-900">--</h3>
+          <p id="day-modal-subtitle" class="text-xs text-slate-500 mt-0.5">--</p>
+        </div>
+        <button type="button" id="day-modal-close" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200 hover:text-slate-800 text-base font-bold" aria-label="閉じる">&times;</button>
+      </div>
+      <div id="day-modal-body" class="p-4 space-y-3 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    // 実在会場の座標・各種ジャンル網羅サンプルイベントデータ (1年間分)
+    let EVENTS = [
+      // --- 音楽ライブ・フェス・ファンイベント ---
+      {
+        id: 'ev1',
+        title: '全国ドームツアー福岡公演 (3Days)',
+        venue: 'みずほPayPayドーム福岡',
+        lat: 33.5955,
+        lng: 130.3621,
+        startDate: '2026-12-11',
+        endDate: '2026-12-13',
+        scale: 42000,
+        awayRate: 0.65,
+        category: 'ライブ'
+      },
+      {
+        id: 'ev5',
+        title: '年末アリーナ音楽フェス',
+        venue: 'マリンメッセ福岡A館',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2026-12-19',
+        endDate: '2026-12-20',
+        scale: 13000,
+        awayRate: 0.55,
+        category: 'ライブ'
+      },
+      {
+        id: 'ev7',
+        title: '東京ドーム 冬の大規模ライブ (2Days)',
+        venue: '東京ドーム',
+        lat: 35.7058,
+        lng: 139.7519,
+        startDate: '2026-12-11',
+        endDate: '2026-12-12',
+        scale: 52000,
+        awayRate: 0.60,
+        category: 'ライブ'
+      },
+      {
+        id: 'ev8',
+        title: '年末年始カウントダウン公演 (月跨ぎ)',
+        venue: 'マリンメッセ福岡A館',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2026-12-31',
+        endDate: '2027-01-01',
+        scale: 14000,
+        awayRate: 0.65,
+        category: 'ライブ'
+      },
+      {
+        id: 'ev9',
+        title: '新春ドームフェス 2027',
+        venue: 'みずほPayPayドーム福岡',
+        lat: 33.5955,
+        lng: 130.3621,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 38000,
+        awayRate: 0.60,
+        category: 'ライブ'
+      },
+      {
+        id: 'ev12',
+        title: '全国ファン感謝祭・周年フェスティバル (2Days)',
+        venue: 'マリンメッセ福岡A館',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2027-01-23',
+        endDate: '2027-01-24',
+        scale: 12000,
+        awayRate: 0.78,
+        category: 'ファン'
+      },
+      {
+        id: 'ev13',
+        title: '大型アニメ・ゲーム公式ファンフェス (2Days)',
+        venue: '東京ビッグサイト',
+        lat: 35.6302,
+        lng: 139.7937,
+        startDate: '2026-12-29',
+        endDate: '2026-12-30',
+        scale: 48000,
+        awayRate: 0.75,
+        category: 'ファン'
+      },
+      // --- 学会・試験・入試 ---
+      {
+        id: 'ev2',
+        title: '全国医学・医療系学術大会',
+        venue: 'マリンメッセ福岡A館',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2026-12-12',
+        endDate: '2026-12-13',
+        scale: 11000,
+        awayRate: 0.60,
+        category: '学会'
+      },
+      {
+        id: 'ev14',
+        title: '国公立大学 二次試験 前期日程 (福岡エリア)',
+        venue: '福岡市内・九州大学等試験会場エリア',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 14000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '遠方受験生・保護者の前泊集中により福岡市中心部の満室警戒および朝の地下鉄・バス混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev45',
+        title: '大学入学共通テスト 本試験 (東京・首都圏エリア)',
+        venue: '東京大学本郷キャンパス等・都内試験会場',
+        lat: 35.7134,
+        lng: 139.7621,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 65000,
+        awayRate: 0.35,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '受験生集中により都内主要大学周辺のホテル前泊需要増および朝の鉄道混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev46',
+        title: '大学入学共通テスト 本試験 (福岡・九州エリア)',
+        venue: '福岡市内・大学試験会場エリア',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 18000,
+        awayRate: 0.40,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '離島・九州各地からの受験生前泊および朝の試験会場行きバス・鉄道混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev47',
+        title: '大学入学共通テスト 本試験 (京都・関西エリア)',
+        venue: '京都大学吉田キャンパス等・京都試験会場',
+        lat: 35.0262,
+        lng: 135.7808,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 35000,
+        awayRate: 0.45,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '受験生前泊集中および京都市内の朝の路線バス・鉄道混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev48',
+        title: '大学入学共通テスト 本試験 (札幌・北海道エリア)',
+        venue: '北海道大学札幌キャンパス等・札幌試験会場',
+        lat: 43.0726,
+        lng: 141.3421,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 16000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '道内各地からの前泊集中（冬季悪天候による前日移動増で宿泊需要高）',
+        category: '入試'
+      },
+      {
+        id: 'ev49',
+        title: '大学入学共通テスト 本試験 (仙台・東北エリア)',
+        venue: '仙台市内・東北大学等試験会場エリア',
+        lat: 38.2601,
+        lng: 140.8824,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 12000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '東北各地からの受験生前泊集中および仙台駅周辺の宿泊混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev50',
+        title: '大学入学共通テスト 本試験 (名古屋・東海エリア)',
+        venue: '名古屋市内・大学試験会場エリア',
+        lat: 35.1709,
+        lng: 136.8815,
+        startDate: '2027-01-16',
+        endDate: '2027-01-17',
+        scale: 22000,
+        awayRate: 0.40,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:30〜18:10',
+        trafficNote: '東海圏受験生の前泊および朝の地下鉄・主要駅混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev51',
+        title: '私立大学 一般入試ピーク (関西圏・関関同立等)',
+        venue: '大阪・京都主要私大試験会場エリア',
+        lat: 34.6937,
+        lng: 135.5023,
+        startDate: '2027-02-01',
+        endDate: '2027-02-09',
+        scale: 22000,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: '連日の入試日程に伴う受験生・保護者の連泊および前泊需要急増',
+        category: '入試'
+      },
+      {
+        id: 'ev52',
+        title: '私立大学 一般入試ピーク (福岡・九州エリア)',
+        venue: '福岡市内・私大試験会場エリア',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-02-01',
+        endDate: '2027-02-07',
+        scale: 12000,
+        awayRate: 0.50,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: '九州各県からの受験生連泊による博多・天神周辺ビジネスホテル稼働上昇',
+        category: '入試'
+      },
+      {
+        id: 'ev53',
+        title: '私立大学 一般入試ピーク (首都圏・早慶MARCH等)',
+        venue: '都内主要大学試験会場エリア',
+        lat: 35.7134,
+        lng: 139.7621,
+        startDate: '2027-02-08',
+        endDate: '2027-02-16',
+        scale: 28000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '全国の受験生・保護者の連泊集中による都心ホテル単価急騰・満室警戒',
+        category: '入試'
+      },
+      {
+        id: 'ev54',
+        title: '国公立大学 二次試験 前期日程 (東京大学等)',
+        venue: '東京大学 本郷キャンパス周辺',
+        lat: 35.7134,
+        lng: 139.7621,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 18000,
+        awayRate: 0.70,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '全国からの受験生前泊集中により本郷・上野・水道橋エリア中心に満室警戒',
+        category: '入試'
+      },
+      {
+        id: 'ev55',
+        title: '国公立大学 二次試験 前期日程 (京都大学等)',
+        venue: '京都大学 吉田キャンパス周辺',
+        lat: 35.0262,
+        lng: 135.7808,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 15000,
+        awayRate: 0.75,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '全国の受験生・保護者前泊集中により京都市内の宿泊単価急騰',
+        category: '入試'
+      },
+      {
+        id: 'ev56',
+        title: '国公立大学 二次試験 前期日程 (北海道大学等)',
+        venue: '北海道大学 札幌キャンパス周辺',
+        lat: 43.0726,
+        lng: 141.3421,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 12000,
+        awayRate: 0.75,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '本州・道内各地からの前泊集中（札幌駅周辺ホテル満室・雪害予備泊あり）',
+        category: '入試'
+      },
+      {
+        id: 'ev57',
+        title: '国公立大学 二次試験 前期日程 (大阪・関西エリア)',
+        venue: '大阪市内・大学試験会場エリア',
+        lat: 34.6937,
+        lng: 135.5023,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 16000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '受験生前泊および大阪・北摂エリアの朝の鉄道混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev58',
+        title: '国公立大学 二次試験 前期日程 (東北大学等)',
+        venue: '仙台市内・東北大学試験会場エリア',
+        lat: 38.2601,
+        lng: 140.8824,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 10000,
+        awayRate: 0.70,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '全国・東北各地からの受験生前泊集中で仙台中心部ホテル満室警戒',
+        category: '入試'
+      },
+      {
+        id: 'ev59',
+        title: '国公立大学 二次試験 前期日程 (名古屋大学等)',
+        venue: '名古屋市内・大学試験会場エリア',
+        lat: 35.1709,
+        lng: 136.8815,
+        startDate: '2027-02-25',
+        endDate: '2027-02-26',
+        scale: 11000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:30',
+        trafficNote: '受験生前泊集中および朝の地下鉄東山線・名城線混雑',
+        category: '入試'
+      },
+      {
+        id: 'ev60',
+        title: '国公立大学 二次試験 後期日程 (東京・首都圏)',
+        venue: '都内国公立大学試験会場エリア',
+        lat: 35.7134,
+        lng: 139.7621,
+        startDate: '2027-03-12',
+        endDate: '2027-03-13',
+        scale: 12000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: '後期日程受験生の前泊集中（卒業旅行・春休み需要と重複）',
+        category: '入試'
+      },
+      {
+        id: 'ev61',
+        title: '国公立大学 二次試験 後期日程 (京都・関西)',
+        venue: '京都市内国公立大学試験会場エリア',
+        lat: 35.0262,
+        lng: 135.7808,
+        startDate: '2027-03-12',
+        endDate: '2027-03-13',
+        scale: 9000,
+        awayRate: 0.60,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: '後期受験生の前泊需要（春の観光シーズンと重なり宿確保難）',
+        category: '入試'
+      },
+      {
+        id: 'ev62',
+        title: '国公立大学 二次試験 後期日程 (福岡・九州)',
+        venue: '福岡市内・大学試験会場エリア',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-03-12',
+        endDate: '2027-03-13',
+        scale: 7500,
+        awayRate: 0.55,
+        isWideArea: true,
+        earlyStart: true,
+        time: '09:00〜17:00',
+        trafficNote: '後期日程受験生の前泊集中により福岡市中心部の宿泊需要増',
+        category: '入試'
+      },
+      // --- プロスポーツ（野球・サッカー・バスケ・大相撲） ---
+      {
+        id: 'ev3',
+        title: 'Jリーグ 福岡ホームゲーム',
+        venue: 'ベスト電器スタジアム',
+        lat: 33.5859,
+        lng: 130.4608,
+        startDate: '2026-12-12',
+        endDate: '2026-12-12',
+        scale: 18000,
+        awayRate: 0.30,
+        category: 'サッカー'
+      },
+      {
+        id: 'ev6',
+        title: 'Bリーグ 佐賀ホーム2連戦',
+        venue: 'SAGAアリーナ',
+        lat: 33.2749,
+        lng: 130.2929,
+        startDate: '2026-12-12',
+        endDate: '2026-12-13',
+        scale: 8400,
+        awayRate: 0.35,
+        category: 'バスケ'
+      },
+      {
+        id: 'ev15',
+        title: 'プロ野球 公式戦 開幕3連戦',
+        venue: 'みずほPayPayドーム福岡',
+        lat: 33.5955,
+        lng: 130.3621,
+        startDate: '2027-03-26',
+        endDate: '2027-03-28',
+        scale: 40000,
+        awayRate: 0.42,
+        category: 'プロ野球'
+      },
+      {
+        id: 'ev16',
+        title: 'プロ野球 セ・パ交流戦 週末3連戦',
+        venue: 'みずほPayPayドーム福岡',
+        lat: 33.5955,
+        lng: 130.3621,
+        startDate: '2027-06-11',
+        endDate: '2027-06-13',
+        scale: 40000,
+        awayRate: 0.45,
+        category: 'プロ野球'
+      },
+      {
+        id: 'ev17',
+        title: 'プロ野球 東京ドーム 開幕シリーズ',
+        venue: '東京ドーム',
+        lat: 35.7058,
+        lng: 139.7519,
+        startDate: '2027-03-26',
+        endDate: '2027-03-28',
+        scale: 43500,
+        awayRate: 0.35,
+        category: 'プロ野球'
+      },
+      {
+        id: 'ev18',
+        title: 'Jリーグ 春季ダービー戦',
+        venue: 'ベスト電器スタジアム',
+        lat: 33.5859,
+        lng: 130.4608,
+        startDate: '2027-04-17',
+        endDate: '2027-04-17',
+        scale: 19000,
+        awayRate: 0.35,
+        category: 'サッカー'
+      },
+      {
+        id: 'ev19',
+        title: '大相撲 九州場所 (千秋楽週末)',
+        venue: '博多ウォーターフロント・国際センター周辺',
+        lat: 33.6050,
+        lng: 130.4020,
+        startDate: '2027-11-20',
+        endDate: '2027-11-21',
+        scale: 8500,
+        awayRate: 0.45,
+        category: '大相撲'
+      },
+      // --- マラソン・駅伝（大規模交通規制・移動制限あり） ---
+      {
+        id: 'ev20',
+        title: '大型シティマラソン大会',
+        venue: '天神・博多〜沿岸コース',
+        lat: 33.5902,
+        lng: 130.4000,
+        startDate: '2027-02-21',
+        endDate: '2027-02-21',
+        scale: 14000,
+        awayRate: 0.50,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '早朝〜午後まで都心部・幹線道路で大規模な交通規制あり（前泊・公共交通推奨）',
+        category: 'マラソン'
+      },
+      {
+        id: 'ev21',
+        title: '東京大規模マラソン',
+        venue: '都庁〜東京駅周辺コース',
+        lat: 35.6812,
+        lng: 139.7671,
+        startDate: '2027-03-07',
+        endDate: '2027-03-07',
+        scale: 38000,
+        awayRate: 0.55,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '都心広域で長時間の車両通行止め・バス運休あり（前泊推奨）',
+        category: 'マラソン'
+      },
+      {
+        id: 'ev22',
+        title: '九州実業団・駅伝大会',
+        venue: '博多〜沿岸周回コース',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-11-07',
+        endDate: '2027-11-07',
+        scale: 12000,
+        awayRate: 0.45,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '午前〜昼にかけて沿道で段階的な交通規制・迂回あり',
+        category: '駅伝'
+      },
+      // --- 祭り・花火大会（移動制限・入場規制あり） ---
+      {
+        id: 'ev23',
+        title: '博多春の大祭・パレード',
+        venue: '博多・天神中心部',
+        lat: 33.5902,
+        lng: 130.4100,
+        startDate: '2027-05-03',
+        endDate: '2027-05-04',
+        scale: 50000,
+        awayRate: 0.35,
+        hasTrafficRestriction: true,
+        trafficNote: '日中パレード時間帯に中心部大通りで車両通行止めあり',
+        category: '祭り'
+      },
+      {
+        id: 'ev24',
+        title: 'ウォーターフロント大花火大会',
+        venue: 'シーサイド・百道浜周辺',
+        lat: 33.5955,
+        lng: 130.3621,
+        startDate: '2027-08-07',
+        endDate: '2027-08-07',
+        scale: 45000,
+        awayRate: 0.30,
+        hasTrafficRestriction: true,
+        trafficNote: '夕方〜夜間にかけて周辺道路の進入禁止・最寄駅の入場規制あり',
+        category: '花火'
+      },
+      // --- 広域分散大会・国・県・市行事 ---
+      {
+        id: 'ev10',
+        title: '国民スポーツ大会 (国体・県内分散開催)',
+        venue: '白波スタジアムほか広域会場',
+        lat: 31.5649,
+        lng: 130.5602,
+        startDate: '2026-12-26',
+        endDate: '2026-12-28',
+        scale: 8500,
+        awayRate: 0.85,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        trafficNote: '開会式・競技会場周辺で大規模な交通規制および団体バス専用レーン規制あり',
+        category: '国体・大会'
+      },
+      {
+        id: 'ev25',
+        title: '全国植樹祭・県民記念式典 (国・県共催)',
+        venue: '県営総合公園・主要幹線沿線',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-05-22',
+        endDate: '2027-05-23',
+        scale: 10000,
+        awayRate: 0.70,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '要人警備に伴う高速道路・一般道の長時間通行止め、駅周辺警備規制あり',
+        category: '国・県行事'
+      },
+      {
+        id: 'ev26',
+        title: '全国高校総体 (インターハイ・広域分散)',
+        venue: '県内各地の体育館・競技場',
+        lat: 33.5859,
+        lng: 130.4608,
+        startDate: '2027-07-24',
+        endDate: '2027-07-28',
+        scale: 16000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '夏休み繁忙期＋選手団・保護者・大会バスの集中で主要駅周辺が混雑',
+        category: '全国大会'
+      },
+      {
+        id: 'ev27',
+        title: '市主催 大規模防災訓練・港湾規制',
+        venue: 'ウォーターフロント・中心部幹線道路',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2027-09-04',
+        endDate: '2027-09-05',
+        scale: 7000,
+        awayRate: 0.25,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '市主導の車両通行止め・バス運休区間あり（午前〜午後移動制限）',
+        category: '市行事'
+      },
+      {
+        id: 'ev28',
+        title: '国民文化祭・ねんりんピック (県市広域開催)',
+        venue: '福岡国際会議場・市民ホールほか',
+        lat: 33.6050,
+        lng: 130.4020,
+        startDate: '2027-10-16',
+        endDate: '2027-10-18',
+        scale: 15000,
+        awayRate: 0.75,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        trafficNote: '式典会場周辺の乗降規制および貸切バス集中による渋滞あり',
+        category: '国・県行事'
+      },
+      // --- 世界的会議・世界規模の大会 ---
+      {
+        id: 'ev29',
+        title: 'G7関連 国際閣僚会議・サミット (厳戒警備)',
+        venue: '国際会議場・都心主要ホテルエリア',
+        lat: 33.6050,
+        lng: 130.4020,
+        startDate: '2027-04-09',
+        endDate: '2027-04-11',
+        scale: 9000,
+        awayRate: 0.90,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '厳戒警備による大規模検問・高速道路封鎖・ホテル一棟貸切（移動制限大）',
+        category: '国際会議'
+      },
+      {
+        id: 'ev30',
+        title: '世界水泳・国際スポーツ選手権 (5日間)',
+        venue: 'マリンメッセ福岡・シーサイド会場',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2027-07-09',
+        endDate: '2027-07-13',
+        scale: 28000,
+        awayRate: 0.80,
+        isWideArea: true,
+        hasTrafficRestriction: true,
+        trafficNote: '選手団・海外メディアの長期滞在＋会場周辺シャトル優先通行規制あり',
+        category: '世界大会'
+      },
+      {
+        id: 'ev31',
+        title: '国際医学・テクノロジー世界会議 (東京)',
+        venue: '東京ビッグサイト・国際フォーラム周辺',
+        lat: 35.6302,
+        lng: 139.7937,
+        startDate: '2027-05-14',
+        endDate: '2027-05-16',
+        scale: 22000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        trafficNote: '海外参加者・VIP来日による湾岸〜都心ホテル満室・一部道路規制あり',
+        category: '国際会議'
+      },
+      // --- 海外政治家・要人来日（厳戒警備・交通網遮断） ---
+      {
+        id: 'ev63',
+        title: '外国元首・首相級 公式来日 (首都圏厳戒警備)',
+        venue: '迎賓館赤坂離宮・永田町・都心主要ホテル',
+        lat: 35.6798,
+        lng: 139.7289,
+        startDate: '2027-01-20',
+        endDate: '2027-01-22',
+        scale: 8000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (厳戒警備・交通遮断)',
+        trafficNote: '首都高都心環状線・羽田空港線の全面通行止め、駅ロッカー封鎖、都心主要ホテル一棟貸切',
+        category: '要人警備'
+      },
+      {
+        id: 'ev64',
+        title: '国際首脳会議・海外要人来日 (広島厳戒警備)',
+        venue: '広島市内中心部・平和記念公園周辺',
+        lat: 34.3977,
+        lng: 132.4754,
+        startDate: '2027-05-19',
+        endDate: '2027-05-21',
+        scale: 12000,
+        awayRate: 0.90,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (厳戒警備・交通遮断)',
+        trafficNote: '山陽道・広島高速の通行止め、路面電車一部運休、全国警察部隊・報道陣の宿泊集中で満室警戒',
+        category: '要人警備'
+      },
+      {
+        id: 'ev65',
+        title: 'アジア太平洋 国際閣僚会合 (大阪厳戒警備)',
+        venue: '大阪国際会議場・中之島・関西空港ルート',
+        lat: 34.6937,
+        lng: 135.5023,
+        startDate: '2027-06-24',
+        endDate: '2027-06-26',
+        scale: 10000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (厳戒警備・交通遮断)',
+        trafficNote: '阪神高速環状線・湾岸線の長時間封鎖、空港リムジンバス運休、要人車列による一般道ストップ',
+        category: '要人警備'
+      },
+      {
+        id: 'ev66',
+        title: '主要国首脳 公式訪問 (京都迎賓館警備)',
+        venue: '京都迎賓館・京都市中心部エリア',
+        lat: 35.0116,
+        lng: 135.7681,
+        startDate: '2027-09-09',
+        endDate: '2027-09-10',
+        scale: 6000,
+        awayRate: 0.85,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (厳戒警備・交通遮断)',
+        trafficNote: '京都市内幹線道路・名神IC周辺の交通遮断、市バス大幅迂回、高級ホテル貸切による周辺高騰',
+        category: '要人警備'
+      },
+      {
+        id: 'ev67',
+        title: '国際外交・経済フォーラム 外国閣僚来日 (横浜)',
+        venue: 'パシフィコ横浜・みなとみらい周辺',
+        lat: 35.4576,
+        lng: 139.6363,
+        startDate: '2027-11-18',
+        endDate: '2027-11-20',
+        scale: 9000,
+        awayRate: 0.80,
+        isWideArea: true,
+        earlyStart: true,
+        hasTrafficRestriction: true,
+        time: '終日 (厳戒警備・交通遮断)',
+        trafficNote: '首都高横羽線・みなとみらい周辺道路の全面規制、警備関係者・海外代表団のホテル集中',
+        category: '要人警備'
+      },
+      {
+        id: 'ev32',
+        title: '主要ターミナル駅 改良工事・計画運休',
+        venue: '博多駅・山陽/九州新幹線周辺エリア',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2027-09-18',
+        endDate: '2027-09-19',
+        scale: 18000,
+        awayRate: 0.45,
+        hasTrafficRestriction: true,
+        trafficNote: '終電繰り上げ・一部区間運休に伴う代行バス混雑および前泊/後泊需要急増',
+        category: '交通規制'
+      },
+      // --- 神社仏閣の年間イベント（初詣・節分・例大祭・山笠・放生会・除夜の鐘） ---
+      {
+        id: 'ev33',
+        title: '太宰府天満宮 初詣 (三が日)',
+        venue: '太宰府天満宮',
+        lat: 33.5215,
+        lng: 130.5349,
+        startDate: '2027-01-01',
+        endDate: '2027-01-03',
+        scale: 50000,
+        awayRate: 0.25,
+        time: '00:00〜20:00',
+        hasTrafficRestriction: true,
+        trafficNote: '太宰府周辺で大規模な車両通行規制・パークアンドライド実施',
+        category: '社寺'
+      },
+      {
+        id: 'ev34',
+        title: '浅草寺 初詣 (三が日)',
+        venue: '浅草寺',
+        lat: 35.7147,
+        lng: 139.7967,
+        startDate: '2027-01-01',
+        endDate: '2027-01-03',
+        scale: 60000,
+        awayRate: 0.30,
+        time: '00:00〜21:00',
+        hasTrafficRestriction: true,
+        trafficNote: '雷門・仲見世周辺で歩行者一方通行・入場規制および車両規制あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev35',
+        title: '櫛田神社 節分大祭',
+        venue: '櫛田神社',
+        lat: 33.5930,
+        lng: 130.4105,
+        startDate: '2027-02-03',
+        endDate: '2027-02-03',
+        scale: 15000,
+        awayRate: 0.20,
+        time: '10:00〜18:00',
+        hasTrafficRestriction: true,
+        trafficNote: '参道・商店街周辺での混雑および一時的な通行制限あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev36',
+        title: '浅草・三社祭 (大祭・神輿渡御)',
+        venue: '浅草寺・浅草神社周辺',
+        lat: 35.7147,
+        lng: 139.7967,
+        startDate: '2027-05-14',
+        endDate: '2027-05-16',
+        scale: 55000,
+        awayRate: 0.35,
+        time: '09:00〜20:00',
+        hasTrafficRestriction: true,
+        trafficNote: '浅草周辺一帯で神輿渡御に伴う大規模な車両通行止め・バス迂回あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev37',
+        title: '博多祇園山笠 (追い山・集団山見せ)',
+        venue: '櫛田神社・博多〜天神コース',
+        lat: 33.5930,
+        lng: 130.4105,
+        startDate: '2027-07-13',
+        endDate: '2027-07-15',
+        scale: 50000,
+        awayRate: 0.40,
+        earlyStart: true,
+        time: '04:59〜10:00',
+        hasTrafficRestriction: true,
+        trafficNote: '早朝4時台〜午前中に博多・天神エリアで広範囲の通行止めあり（前泊必須）',
+        category: '社寺'
+      },
+      {
+        id: 'ev38',
+        title: '筥崎宮 放生会 (大祭)',
+        venue: '筥崎宮',
+        lat: 33.6146,
+        lng: 130.4234,
+        startDate: '2027-09-12',
+        endDate: '2027-09-18',
+        scale: 35000,
+        awayRate: 0.25,
+        time: '10:00〜22:00',
+        hasTrafficRestriction: true,
+        trafficNote: '参道・周辺幹線道路で夜間まで車両進入規制・渋滞発生',
+        category: '社寺'
+      },
+      {
+        id: 'ev39',
+        title: '太宰府天満宮 神幸式大祭 (秋の大祭)',
+        venue: '太宰府天満宮',
+        lat: 33.5215,
+        lng: 130.5349,
+        startDate: '2027-09-24',
+        endDate: '2027-09-25',
+        scale: 20000,
+        awayRate: 0.25,
+        time: '10:00〜21:00',
+        hasTrafficRestriction: true,
+        trafficNote: '御神幸行列に伴う参道・周辺道路の交通規制あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev40',
+        title: '大晦日・除夜の鐘 (深夜参拝)',
+        venue: '櫛田神社',
+        lat: 33.5930,
+        lng: 130.4105,
+        startDate: '2026-12-31',
+        endDate: '2026-12-31',
+        scale: 15000,
+        awayRate: 0.25,
+        time: '22:00〜26:00',
+        hasTrafficRestriction: true,
+        trafficNote: '深夜時間帯に境内・参道周辺で混雑・入場制限あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev41',
+        title: '宗像大社 初詣 (三が日)',
+        venue: '宗像大社 (辺津宮)',
+        lat: 33.8311,
+        lng: 130.5143,
+        startDate: '2027-01-01',
+        endDate: '2027-01-03',
+        scale: 35000,
+        awayRate: 0.25,
+        time: '00:00〜19:00',
+        hasTrafficRestriction: true,
+        trafficNote: '宗像大社周辺道路で初詣に伴う交通規制・渋滞あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev42',
+        title: '宗像大社 秋季大祭 (みあれ祭)',
+        venue: '宗像大社・神湊周辺',
+        lat: 33.8311,
+        lng: 130.5143,
+        startDate: '2027-10-01',
+        endDate: '2027-10-03',
+        scale: 25000,
+        awayRate: 0.45,
+        isWideArea: true,
+        time: '09:00〜18:00',
+        hasTrafficRestriction: true,
+        trafficNote: '海上神幸（みあれ祭）に伴う港湾・周辺道路の交通規制あり',
+        category: '社寺'
+      },
+      {
+        id: 'ev43',
+        title: '出雲大社 初詣 (三が日)',
+        venue: '出雲大社',
+        lat: 35.4020,
+        lng: 132.6854,
+        startDate: '2027-01-01',
+        endDate: '2027-01-03',
+        scale: 45000,
+        awayRate: 0.55,
+        isWideArea: true,
+        time: '00:00〜20:00',
+        hasTrafficRestriction: true,
+        trafficNote: '大社周辺で広域交通規制・シャトル運行および近郊ホテル混雑',
+        category: '社寺'
+      },
+      {
+        id: 'ev44',
+        title: '出雲大社 神在祭 (神迎神事〜神等去出祭)',
+        venue: '出雲大社・稲佐の浜周辺',
+        lat: 35.4020,
+        lng: 132.6854,
+        startDate: '2027-11-07',
+        endDate: '2027-11-14',
+        scale: 30000,
+        awayRate: 0.80,
+        isWideArea: true,
+        time: '09:00〜19:00',
+        hasTrafficRestriction: true,
+        trafficNote: '全国からの長期参拝集中により出雲〜松江一帯の交通規制・ホテル満室警戒',
+        category: '社寺'
+      },
+      // --- 5,000人未満（自動除外確認用） ---
+      {
+        id: 'ev4',
+        title: '九州ビジネス・DX見本市 (除外対象)',
+        venue: 'マリンメッセ福岡A館',
+        lat: 33.6073,
+        lng: 130.4022,
+        startDate: '2026-12-15',
+        endDate: '2026-12-15',
+        scale: 4500,
+        awayRate: 0.15,
+        category: '展示会'
+      },
+      {
+        id: 'ev11',
+        title: '地域商店街の週末マルシェ (除外対象)',
+        venue: '博多駅前広場',
+        lat: 33.5902,
+        lng: 130.4207,
+        startDate: '2026-12-08',
+        endDate: '2026-12-08',
+        scale: 1500,
+        awayRate: 0.10,
+        category: '地域'
+      }
+    ];
+
+    const QUICK_DATES = [
+      { start: '2026-12-10', end: '2026-12-10', label: '12/10 前泊のみ' },
+      { start: '2026-12-11', end: '2026-12-12', label: '12/11-12 (2泊)' },
+      { start: '2026-12-11', end: '2026-12-14', label: '12/11-14 (前中後泊)' },
+      { start: '2026-12-19', end: '2026-12-20', label: '12/19-20 (2泊)' }
+    ];
+
+    function getLocalTodayInfo() {
+      const d = new Date();
+      return {
+        str: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+        year: d.getFullYear(),
+        month: d.getMonth() + 1
+      };
+    }
+
+    let _initToday = getLocalTodayInfo();
+    let TODAY_STR = _initToday.str;
+    let BASE_YEAR = _initToday.year;
+    let BASE_MONTH = _initToday.month; // 1..12
+    const MAX_MONTH_OFFSET = 12; // 1年後まで
+
+    function syncTodayDate() {
+      const cur = getLocalTodayInfo();
+      if (cur.str !== TODAY_STR) {
+        TODAY_STR = cur.str;
+        BASE_YEAR = cur.year;
+        BASE_MONTH = cur.month;
+        lastRenderedCalKey = '';
+        return true;
+      }
+      return false;
+    }
+
+    let state = {
+      lat: 33.5902,
+      lng: 130.4207,
+      locName: '博多駅周辺',
+      radiusKm: 6,
+      monthOffset: 0,
+      rangeStart: TODAY_STR,
+      rangeDays: 1,
+      showVenueTags: false,
+      mapStyle: 'std',
+      manualCityFactor: false,
+      cityFactor: 4.0
+    };
+
+    function getSelectedRangeDates() {
+      if (!state.rangeStart) return [];
+      const { evalStartStr, monthLastStr } = getViewingMonthRange(state.monthOffset);
+      const allViewDates = listDatesInRange(evalStartStr, monthLastStr);
+      if (allViewDates.length === 0) return [];
+      let startStr = state.rangeStart;
+      if (startStr < evalStartStr || startStr > monthLastStr) {
+        startStr = evalStartStr;
+        state.rangeStart = startStr;
+      }
+      const startIdx = Math.max(0, allViewDates.indexOf(startStr));
+      const days = Math.max(1, Math.min(14, state.rangeDays || 1));
+      return allViewDates.slice(startIdx, startIdx + days);
+    }
+
+
+
+    function getViewingMonthRange(offset = state.monthOffset) {
+      const firstD = new Date(BASE_YEAR, BASE_MONTH - 1 + offset, 1);
+      const y = firstD.getFullYear();
+      const m = firstD.getMonth() + 1;
+      const monthFirstStr = `${y}-${String(m).padStart(2, '0')}-01`;
+
+      const secondD = new Date(BASE_YEAR, BASE_MONTH - 1 + offset + 1, 1);
+      const y2 = secondD.getFullYear();
+      const m2 = secondD.getMonth() + 1;
+      const lastDay2 = new Date(y2, m2, 0).getDate();
+      const monthLastStr = `${y2}-${String(m2).padStart(2, '0')}-${String(lastDay2).padStart(2, '0')}`;
+
+      const evalStartStr = (offset === 0 && TODAY_STR > monthFirstStr) ? TODAY_STR : monthFirstStr;
+      return { year: y, month: m, year2: y2, month2: m2, monthFirstStr, monthLastStr, evalStartStr };
+    }
+
+    let appliedQuery = {
+      lat: state.lat,
+      lng: state.lng,
+      locName: state.locName,
+      radiusKm: state.radiusKm,
+      monthOffset: state.monthOffset,
+      cityFactor: state.cityFactor,
+      updatedAt: ''
+    };
+
+    function hasPendingChanges() {
+      return appliedQuery.lat !== state.lat ||
+             appliedQuery.lng !== state.lng ||
+             appliedQuery.radiusKm !== state.radiusKm ||
+             appliedQuery.monthOffset !== state.monthOffset ||
+             appliedQuery.cityFactor !== state.cityFactor;
+    }
+
+    let refreshStatus = 'idle'; // 'idle' | 'loading' | 'done'
+    let refreshTimer = null;
+    let myLocation = null;
+    let busyCount = 0;
+
+    function showBusyClock(msg = '処理中...') {
+      busyCount++;
+      const el = document.getElementById('global-busy-clock');
+      const txt = document.getElementById('global-busy-text');
+      if (el && txt) {
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function hideBusyClock() {
+      busyCount = Math.max(0, busyCount - 1);
+      if (busyCount === 0) {
+        const el = document.getElementById('global-busy-clock');
+        if (el) el.classList.add('hidden');
+      }
+    }
+
+    let lastSyncChanges = [];
+
+    function normalizeEventStatus(rawStatus) {
+      const s = String(rawStatus || '').trim().toLowerCase();
+      if (s === 'cancelled' || s === 'canceled' || s === '中止') return 'cancelled';
+      if (s === 'postponed' || s === 'rescheduled' || s === '延期') return 'postponed';
+      return 'scheduled';
+    }
+
+    function reconcileEventUpdates(incomingList) {
+      if (!Array.isArray(incomingList)) return [];
+      const changes = [];
+      incomingList.forEach((inc, idx) => {
+        if (!inc || typeof inc !== 'object') return;
+        const incStatus = normalizeEventStatus(inc.status);
+        const existing = EVENTS.find(ev =>
+          (inc.id && ev.id === inc.id) ||
+          (inc.title && inc.venue && ev.title === inc.title && ev.venue === inc.venue)
+        );
+        if (existing) {
+          const nextStart = inc.newStartDate || inc.startDate || existing.startDate;
+          const nextEnd = inc.newEndDate || inc.endDate || nextStart;
+          if (incStatus === 'cancelled' && existing.status !== 'cancelled') {
+            existing.status = 'cancelled';
+            existing.statusNote = inc.statusNote || '開催中止を確認';
+            changes.push({ type: '中止', title: existing.title, detail: existing.statusNote });
+          } else if (incStatus === 'postponed' || nextStart !== existing.startDate || nextEnd !== existing.endDate) {
+            if (!existing.originalStartDate) existing.originalStartDate = existing.startDate;
+            if (!existing.originalEndDate) existing.originalEndDate = existing.endDate;
+            existing.startDate = nextStart;
+            existing.endDate = nextEnd;
+            existing.status = 'postponed';
+            existing.statusNote = inc.statusNote || `${formatShortDate(existing.originalStartDate)} → ${formatShortDate(nextStart)} へ延期`;
+            changes.push({ type: '延期', title: existing.title, detail: existing.statusNote });
+          } else if (inc.scale && inc.scale !== existing.scale) {
+            existing.scale = Number(inc.scale) || existing.scale;
+            changes.push({ type: '更新', title: existing.title, detail: '規模情報を更新' });
+          }
+        } else if (typeof inc.lat === 'number' && typeof inc.lng === 'number' && inc.startDate) {
+          const added = {
+            id: inc.id || ('recheck_' + Date.now() + '_' + idx),
+            title: inc.title || '再検索取得イベント',
+            venue: inc.venue || '指定会場',
+            lat: inc.lat,
+            lng: inc.lng,
+            startDate: inc.startDate,
+            endDate: inc.endDate || inc.startDate,
+            scale: Number(inc.scale) || 5000,
+            awayRate: Number(inc.awayRate) || 0.5,
+            isWideArea: !!inc.isWideArea,
+            earlyStart: !!inc.earlyStart,
+            hasTrafficRestriction: !!inc.hasTrafficRestriction,
+            trafficNote: inc.trafficNote || '',
+            time: inc.time || '',
+            status: incStatus,
+            statusNote: inc.statusNote || '',
+            category: inc.category || 'イベント'
+          };
+          EVENTS.push(added);
+          if (incStatus === 'cancelled' || incStatus === 'postponed') {
+            changes.push({ type: incStatus === 'cancelled' ? '中止' : '延期', title: added.title, detail: added.statusNote || '最新情報反映' });
+          }
+        }
+      });
+      return changes;
+    }
+
+    function renderSyncSummaryBanner() {
+      const el = document.getElementById('event-sync-summary');
+      if (!el) return;
+      if (!lastSyncChanges || lastSyncChanges.length === 0) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+      const postponedCount = lastSyncChanges.filter(c => c.type === '延期').length;
+      const cancelledCount = lastSyncChanges.filter(c => c.type === '中止').length;
+      const parts = [];
+      if (postponedCount > 0) parts.push(`延期 ${postponedCount}件`);
+      if (cancelledCount > 0) parts.push(`中止 ${cancelledCount}件`);
+      if (parts.length === 0) parts.push(`更新 ${lastSyncChanges.length}件`);
+      const detailLines = lastSyncChanges.slice(0, 3).map(c => `[${c.type}] ${c.title}: ${c.detail}`).join(' / ');
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <div class="space-y-0.5 min-w-0">
+          <div class="font-bold">再検索でイベント変更を反映 (${parts.join('・')})</div>
+          <div class="text-[11px] text-amber-800 truncate">${detailLines}</div>
+        </div>
+        <button type="button" id="btn-close-sync-summary" class="shrink-0 text-amber-700 hover:text-amber-950 font-bold px-1">&times;</button>
+      `;
+      const closeBtn = document.getElementById('btn-close-sync-summary');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          lastSyncChanges = [];
+          renderSyncSummaryBanner();
+        });
+      }
+    }
+
+    function applyCurrentQuery(withLoading = false) {
+      if (refreshTimer) {
+        clearTimeout(refreshTimer);
+        refreshTimer = null;
+      }
+
+      const commit = () => {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        appliedQuery = {
+          lat: state.lat,
+          lng: state.lng,
+          locName: state.locName,
+          radiusKm: state.radiusKm,
+          monthOffset: state.monthOffset,
+              cityFactor: state.cityFactor,
+          updatedAt: `${hh}:${mm}:${ss}`
+        };
+        if (withLoading) {
+          refreshStatus = 'done';
+          renderAll();
+          if (map.dragging) map.dragging.enable();
+          if (map.touchZoom) map.touchZoom.enable();
+          refreshTimer = setTimeout(() => {
+            if (refreshStatus === 'done') {
+              refreshStatus = 'idle';
+              const refreshBtn = document.getElementById('btn-refresh-events');
+              if (refreshBtn && !hasPendingChanges()) {
+                refreshBtn.disabled = false;
+                refreshBtn.textContent = 'イベント更新';
+                refreshBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm';
+              }
+            }
+          }, 1800);
+        } else {
+          refreshStatus = 'idle';
+          renderAll();
+        }
+      };
+
+      if (withLoading) {
+        refreshStatus = 'loading';
+        showBusyClock('選択範囲のイベント情報を更新中...');
+        renderAll();
+
+        const mr = getViewingMonthRange(state.monthOffset);
+        const apiTpl = (document.getElementById('api-endpoint-input')?.value || '').trim();
+        const hasCustomApi = apiTpl && (apiTpl.startsWith('https://') || apiTpl.startsWith('./') || apiTpl.startsWith('/'));
+        const recheckUrl = hasCustomApi
+          ? apiTpl
+              .replace('{lat}', encodeURIComponent(state.lat.toFixed(5)))
+              .replace('{lng}', encodeURIComponent(state.lng.toFixed(5)))
+              .replace('{radius}', encodeURIComponent(state.radiusKm))
+              .replace('{start}', encodeURIComponent(mr.evalStartStr))
+              .replace('{end}', encodeURIComponent(mr.monthLastStr))
+          : `./events.json?recheck=1&start=${encodeURIComponent(mr.evalStartStr)}&end=${encodeURIComponent(mr.monthLastStr)}`;
+
+        const runSync = hasCustomApi || (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+        if (runSync) {
+          fetch(recheckUrl, { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+            .then(data => {
+              const list = Array.isArray(data) ? data : (Array.isArray(data?.events) ? data.events : null);
+              if (list) {
+                lastSyncChanges = reconcileEventUpdates(list);
+              }
+            })
+            .catch(() => {})
+            .finally(() => {
+              hideBusyClock();
+              renderSyncSummaryBanner();
+              commit();
+            });
+        } else {
+          refreshTimer = setTimeout(() => {
+            hideBusyClock();
+            renderSyncSummaryBanner();
+            commit();
+          }, 400);
+        }
+      } else {
+        commit();
+      }
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = d => d * Math.PI / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function listDatesInRange(startStr, endStr) {
+      const list = [];
+      let cur = startStr;
+      let guard = 0;
+      while (cur <= endStr && guard < 90) {
+        list.push(cur);
+        cur = addDays(cur, 1);
+        guard++;
+      }
+      return list;
+    }
+
+    function formatFullDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      const days = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日(${days[d.getDay()]})`;
+    }
+
+    function formatEventDateRange(ev) {
+      if (!ev.endDate || ev.startDate === ev.endDate) return formatFullDate(ev.startDate);
+      return `${formatFullDate(ev.startDate)} 〜 ${formatFullDate(ev.endDate)}`;
+    }
+
+    function getEventTimeText(ev) {
+      if (ev.time) return ev.time;
+      const cat = ev.category || '';
+      if (cat === 'マラソン' || cat === '駅伝') return '08:30〜14:30';
+      if (cat === '入試') return '09:00〜17:00';
+      if (cat === '学会' || cat === '国際会議' || cat === '世界大会' || cat === '国・県行事' || cat === '市行事' || cat === '全国大会' || cat === '国体・大会') return '09:30〜18:00';
+      if (cat === 'ファン') return '10:00〜19:00';
+      if (cat === '祭り') return '10:00〜20:00';
+      if (cat === '花火') return '19:30〜21:00';
+      if (cat === 'プロ野球') return '18:00〜21:30';
+      if (cat === 'サッカー' || cat === 'バスケ') return '14:00〜17:00';
+      if (cat === '大相撲') return '09:00〜18:00';
+      if (cat === '社寺') return '09:00〜18:00';
+      if (cat === '要人警備') return '終日 (厳戒警備・交通遮断)';
+      if (cat === '交通規制') return '終日 (終電繰上・運休)';
+      return '18:00〜21:00';
+    }
+
+    function formatShortDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      const days = ['日', '月', '火', '水', '木', '金', '土'];
+      return `${d.getMonth() + 1}/${d.getDate()}(${days[d.getDay()]})`;
+    }
+
+    // 日付ベースの宿泊タイプ判定（前泊・当日泊・後泊）
+    function getStayRelation(stayDate, ev) {
+      if (stayDate >= ev.startDate && stayDate <= ev.endDate) {
+        const isMiddle = stayDate < ev.endDate && ev.startDate !== ev.endDate;
+        return {
+          type: isMiddle ? '当日泊 (連日中泊)' : '当日泊',
+          weight: isMiddle ? 1.10 : 1.00,
+          badgeClass: 'bg-blue-100 text-blue-800'
+        };
+      }
+      if (stayDate === addDays(ev.startDate, -1)) {
+        return {
+          type: ev.earlyStart ? '前泊 (早朝・規制)' : '前泊',
+          weight: ev.earlyStart ? 0.70 : 0.50,
+          badgeClass: 'bg-amber-100 text-amber-800'
+        };
+      }
+      if (stayDate === addDays(ev.endDate, 1)) {
+        return {
+          type: '後泊',
+          weight: 0.20,
+          badgeClass: 'bg-purple-100 text-purple-800'
+        };
+      }
+      return null;
+    }
+
+    // 全国座標からホテル供給キャパシティ定数 C を自動推定
+    const MAJOR_METRO_HUBS = [
+      { name: '東京23区', lat: 35.6812, lng: 139.7671, r: 25, c: 2.0 },
+      { name: '大阪中心部', lat: 34.6937, lng: 135.5023, r: 18, c: 2.5 },
+      { name: '名古屋中心部', lat: 35.1709, lng: 136.8815, r: 15, c: 3.5 },
+      { name: '福岡都市圏', lat: 33.5902, lng: 130.4207, r: 18, c: 4.0 },
+      { name: '札幌中心部', lat: 43.0687, lng: 141.3508, r: 15, c: 4.0 },
+      { name: '京都中心部', lat: 35.0116, lng: 135.7681, r: 12, c: 4.0 },
+      { name: '仙台中心部', lat: 38.2601, lng: 140.8824, r: 12, c: 4.5 },
+      { name: '広島中心部', lat: 34.3977, lng: 132.4754, r: 12, c: 4.5 }
+    ];
+
+    function estimateCityFactor(lat, lng) {
+      for (const hub of MAJOR_METRO_HUBS) {
+        if (haversineKm(lat, lng, hub.lat, hub.lng) <= hub.r) {
+          return { c: hub.c, label: hub.name };
+        }
+      }
+      return { c: 7.5, label: '地方・観光地モデル' };
+    }
+
+    // マップの指定範囲（座標・半径）とカレンダー時期（繁忙期・連休）から定数Cを自動調整
+    function getAutoCityFactor(lat, lng, radiusKm = 6, dateStr = null) {
+      const base = estimateCityFactor(lat, lng).c;
+      const radiusAdj = (6 - radiusKm) * 0.12;
+      let seasonMult = 1.0;
+      if (dateStr) {
+        const m = parseInt(dateStr.slice(5, 7), 10);
+        const d = parseInt(dateStr.slice(8, 10), 10);
+        if ((m === 12 && d >= 29) || (m === 1 && d <= 3) || (m === 4 && d >= 29) || (m === 5 && d <= 5) || (m === 8 && d >= 13 && d <= 16)) {
+          seasonMult = 1.25;
+        } else if ((m === 2) || (m === 3) || (m === 4 && d <= 10) || (m === 10 && d >= 15) || (m === 11)) {
+          seasonMult = 1.12;
+        } else if (getHolidaySurgeInfo(dateStr)) {
+          seasonMult = 1.10;
+        }
+      }
+      const adjusted = (base + radiusAdj) * seasonMult;
+      return Math.round(Math.max(1.5, Math.min(9.0, adjusted)) * 10) / 10;
+    }
+
+    function getDistanceWeight(km, radiusKm) {
+      if (km > radiusKm) return 0;
+      if (km <= radiusKm * 0.35) return 1.0;
+      if (km <= radiusKm * 0.70) return 0.8;
+      return 0.6;
+    }
+
+    // 2027年・2028年 国民の祝日・休日（内閣府公表値）
+    const JP_HOLIDAYS = {
+      '2027-01-01': '元日',
+      '2027-01-11': '成人の日',
+      '2027-02-11': '建国記念の日',
+      '2027-02-23': '天皇誕生日',
+      '2027-03-21': '春分の日',
+      '2027-03-22': '振替休日',
+      '2027-04-29': '昭和の日',
+      '2027-05-03': '憲法記念日',
+      '2027-05-04': 'みどりの日',
+      '2027-05-05': 'こどもの日',
+      '2027-07-19': '海の日',
+      '2027-08-11': '山の日',
+      '2027-09-20': '敬老の日',
+      '2027-09-23': '秋分の日',
+      '2027-10-11': 'スポーツの日',
+      '2027-11-03': '文化の日',
+      '2027-11-23': '勤労感謝の日',
+      '2028-01-01': '元日',
+      '2028-01-10': '成人の日',
+      '2028-02-11': '建国記念の日',
+      '2028-02-23': '天皇誕生日',
+      '2028-03-20': '春分の日',
+      '2028-04-29': '昭和の日',
+      '2028-05-03': '憲法記念日',
+      '2028-05-04': 'みどりの日',
+      '2028-05-05': 'こどもの日',
+      '2028-07-17': '海の日',
+      '2028-08-11': '山の日',
+      '2028-09-18': '敬老の日',
+      '2028-09-22': '秋分の日',
+      '2028-10-09': 'スポーツの日',
+      '2028-11-03': '文化の日',
+      '2028-11-23': '勤労感謝の日'
+    };
+
+    function getNthMonday(year, month, nth) {
+      const firstDay = new Date(year, month - 1, 1).getDay();
+      const firstMon = 1 + ((8 - firstDay) % 7);
+      return firstMon + (nth - 1) * 7;
+    }
+
+    function getHolidayName(dateStr) {
+      if (JP_HOLIDAYS[dateStr]) return JP_HOLIDAYS[dateStr];
+      const y = parseInt(dateStr.slice(0, 4), 10);
+      if (y <= 2028) return null;
+      const m = parseInt(dateStr.slice(5, 7), 10);
+      const d = parseInt(dateStr.slice(8, 10), 10);
+      const md = `${m}-${d}`;
+      const fixed = {
+        '1-1': '元日', '2-11': '建国記念の日', '2-23': '天皇誕生日',
+        '4-29': '昭和の日', '5-3': '憲法記念日', '5-4': 'みどりの日',
+        '5-5': 'こどもの日', '8-11': '山の日', '11-3': '文化の日', '11-23': '勤労感謝の日'
+      };
+      if (fixed[md]) return fixed[md];
+      if (m === 1 && d === getNthMonday(y, 1, 2)) return '成人の日';
+      if (m === 7 && d === getNthMonday(y, 7, 3)) return '海の日';
+      if (m === 9 && d === getNthMonday(y, 9, 3)) return '敬老の日';
+      if (m === 10 && d === getNthMonday(y, 10, 2)) return 'スポーツの日';
+      const vernal = Math.floor(20.8431 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      const autumn = Math.floor(23.2488 + 0.242194 * (y - 1980) - Math.floor((y - 1980) / 4));
+      if (m === 3 && d === vernal) return '春分の日';
+      if (m === 9 && d === autumn) return '秋分の日';
+      return null;
+    }
+
+    function getShortHolidayName(name) {
+      if (!name) return '';
+      const map = {
+        '元日': '元日',
+        '成人の日': '成人',
+        '建国記念の日': '建国',
+        '天皇誕生日': '天皇',
+        '春分の日': '春分',
+        '振替休日': '振替',
+        '昭和の日': '昭和',
+        '憲法記念日': '憲法',
+        'みどりの日': 'みどり',
+        'こどもの日': 'こども',
+        '海の日': '海の日',
+        '山の日': '山の日',
+        '敬老の日': '敬老',
+        '秋分の日': '秋分',
+        'スポーツの日': 'スポ日',
+        '文化の日': '文化',
+        '勤労感謝の日': '勤労',
+        '国民の休日': '休日'
+      };
+      return map[name] || name.replace(/の日$/, '').slice(0, 3);
+    }
+
+    function isRestDay(dateStr) {
+      const dow = new Date(dateStr + 'T00:00:00').getDay();
+      return dow === 0 || dow === 6 || !!getHolidayName(dateStr);
+    }
+
+    // イベントが無くてもホテル料金が上がりやすい連休・繁忙期を判定
+    function getHolidaySurgeInfo(dateStr) {
+      const m = parseInt(dateStr.slice(5, 7), 10);
+      const d = parseInt(dateStr.slice(8, 10), 10);
+      if (m === 12 && d >= 29) return { tag: '年末', desc: '年末年始の繁忙期（ホテル料金上昇傾向）' };
+      if (m === 1 && d <= 3) return { tag: '年始', desc: '年末年始の繁忙期（ホテル料金上昇傾向）' };
+      if ((m === 4 && d >= 29) || (m === 5 && d <= 5)) return { tag: 'GW', desc: 'ゴールデンウィーク（ホテル高騰期）' };
+      if (m === 8 && d >= 13 && d <= 16) return { tag: 'お盆', desc: 'お盆休み（ホテル料金上昇傾向）' };
+
+      // 3連休以上の判定（前後含めて休日が3日以上連続し、かつ翌日も休み＝宿泊が集中する夜）
+      const prev1 = addDays(dateStr, -1);
+      const next1 = addDays(dateStr, 1);
+      const next2 = addDays(dateStr, 2);
+      const prev2 = addDays(dateStr, -2);
+      if (isRestDay(dateStr) && isRestDay(next1)) {
+        const isThreeDay = isRestDay(prev1) || isRestDay(next2);
+        if (isThreeDay) {
+          return { tag: '連休', desc: '3連休以上の宿泊ピーク日（ホテル料金上昇傾向）' };
+        }
+      } else if (!isRestDay(dateStr) && isRestDay(next1) && isRestDay(next2) && isRestDay(addDays(dateStr, 3))) {
+        // 3連休前日の金曜など（前乗り需要で上がりやすい）
+        return { tag: '連休前', desc: '3連休の前夜（ホテル料金上昇傾向）' };
+      }
+      return null;
+    }
+
+    function getCalendarFactor(dateStr) {
+      const day = new Date(dateStr + 'T00:00:00').getDay();
+      const nextStr = addDays(dateStr, 1);
+      const nextDay = new Date(nextStr + 'T00:00:00').getDay();
+      const isHoliday = !!getHolidayName(dateStr);
+      const isNextHoliday = !!getHolidayName(nextStr) || nextDay === 0 || nextDay === 6;
+
+      if ((day === 6 || isHoliday) && isNextHoliday) return { factor: 1.50, label: '×1.50 (連休)' };
+      if (day === 6) return { factor: 1.40, label: '×1.40 (土曜)' };
+      if (day === 5 || (!isHoliday && isNextHoliday)) return { factor: 1.25, label: '×1.25 (金・祝前)' };
+      if (isHoliday) return { factor: 1.15, label: '×1.15 (祝日)' };
+      if (day === 0) return { factor: 1.05, label: '×1.05 (日曜)' };
+      return { factor: 1.00, label: '×1.00 (平日)' };
+    }
+
+    // 対象とするイベント規模の最小人数（5,000人未満のイベントは対象外）
+    const MIN_EVENT_SCALE = 5000;
+    const MIN_IMPACT_DEMAND_K = 0.30;
+
+    function evaluateSingleDay(dateStr, q = appliedQuery) {
+      const matched = [];
+      const { evalStartStr: viewStart, monthLastStr: viewEnd } = getViewingMonthRange(state.monthOffset);
+      EVENTS.forEach(ev => {
+        if (ev.status === 'cancelled' || ev.status === '中止') return;
+        if ((ev.scale || 0) < MIN_EVENT_SCALE) return;
+        const evPre = addDays(ev.startDate, -1);
+        const evPost = addDays(ev.endDate, 1);
+        if (evPost < viewStart || evPre > viewEnd) return;
+        const baseAwayDemandK = (ev.scale / 1000) * ev.awayRate;
+        if (baseAwayDemandK < MIN_IMPACT_DEMAND_K) return;
+
+        const distKm = haversineKm(q.lat, q.lng, ev.lat, ev.lng);
+        const effectiveRadius = ev.isWideArea ? Math.max(q.radiusKm, 40) : q.radiusKm;
+        if (distKm > effectiveRadius) return;
+
+        const rel = getStayRelation(dateStr, ev);
+        if (!rel) return;
+        const wDist = ev.isWideArea ? 0.9 : getDistanceWeight(distKm, q.radiusKm);
+        const demandK = baseAwayDemandK * rel.weight * wDist;
+        matched.push({ ev, distKm, rel, wDist, demandK, dateStr });
+      });
+
+      matched.sort((a, b) => b.demandK - a.demandK);
+      const baseDemand = matched.reduce((acc, item) => acc + item.demandK, 0);
+      const overlapMult = matched.length > 1 ? (1 + 0.15 * (matched.length - 1)) : 1.0;
+      const totalDemand = baseDemand * overlapMult;
+      const cal = getCalendarFactor(dateStr);
+      const autoC = getAutoCityFactor(q.lat, q.lng, q.radiusKm, dateStr);
+      const rawScore = totalDemand * cal.factor * autoC;
+      const score = Math.min(100, Math.round(rawScore));
+      return { dateStr, score, totalDemand, cal, matched };
+    }
+
+    // Leaflet 初期化（ドラッグ・ピンチイン/アウト・ズームボタンすべてを確実に有効化）
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+    // 日本国の領土範囲（沖縄・与那国〜北海道・北方領土・小笠原を含む）外へのスクロールを制限
+    const JAPAN_BOUNDS = L.latLngBounds([20.0, 122.0], [46.0, 154.0]);
+
+    const map = L.map('map', {
+      zoomControl: true,
+      dragging: true,
+      touchZoom: true,
+      minZoom: 5,
+      maxZoom: 18,
+      maxBounds: JAPAN_BOUNDS,
+      maxBoundsViscosity: 1.0,
+      bounceAtZoomLimits: true,
+      scrollWheelZoom: !isTouchDevice
+    }).setView([state.lat, state.lng], 11);
+
+    // 万が一ドラッグ・ズームが無効化されても触れた瞬間に即復帰させる
+    map.getContainer().addEventListener('pointerdown', () => {
+      if (map.dragging && !map.dragging.enabled()) map.dragging.enable();
+      if (map.touchZoom && !map.touchZoom.enabled()) map.touchZoom.enable();
+    }, { passive: true });
+
+    // 国土地理院の最新公式タイル（標準地図・淡色地図）
+    const TILE_URLS = {
+      std: {
+        url: 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',
+        attr: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (地理院タイル)</a>'
+      },
+      pale: {
+        url: 'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
+        attr: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院 (淡色地図)</a>'
+      }
+    };
+
+    const tileLayer = L.tileLayer(TILE_URLS.std.url, {
+      attribution: TILE_URLS.std.attr,
+      minZoom: 5,
+      maxZoom: 18
+    }).addTo(map);
+
+    function switchMapStyle(styleKey) {
+      const cfg = TILE_URLS[styleKey] || TILE_URLS.std;
+      state.mapStyle = styleKey;
+      tileLayer.setUrl(cfg.url);
+      const sBtn = document.getElementById('btn-map-std');
+      const pBtn = document.getElementById('btn-map-pale');
+      if (sBtn && pBtn) {
+        if (styleKey === 'pale') {
+          pBtn.className = 'map-style-btn px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium';
+          sBtn.className = 'map-style-btn px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-[11px] font-medium';
+        } else {
+          sBtn.className = 'map-style-btn px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium';
+          pBtn.className = 'map-style-btn px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-[11px] font-medium';
+        }
+      }
+    }
+
+    let userMarker = L.circleMarker([state.lat, state.lng], {
+      radius: 9,
+      color: '#ffffff',
+      fillColor: '#2563eb',
+      fillOpacity: 1,
+      weight: 3,
+      interactive: false
+    }).addTo(map);
+
+    let radiusCircle = L.circle([state.lat, state.lng], {
+      radius: state.radiusKm * 1000,
+      color: '#2563eb',
+      fillColor: '#3b82f6',
+      fillOpacity: 0.10,
+      weight: 1.5,
+      interactive: false
+    }).addTo(map);
+
+    const venueLayer = L.layerGroup().addTo(map);
+
+    map.on('click', (e) => {
+      state.lat = e.latlng.lat;
+      state.lng = e.latlng.lng;
+      const est = estimateCityFactor(state.lat, state.lng);
+      state.locName = `地図上の選択地点 (${est.label})`;
+      state.cityFactor = getAutoCityFactor(state.lat, state.lng, state.radiusKm);
+      const myBtn = document.getElementById('btn-my-location');
+      if (myBtn) myBtn.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium';
+      showGeoNotice('');
+      document.querySelectorAll('.loc-btn').forEach(b => {
+        b.classList.remove('bg-blue-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      renderAll();
+    });
+
+    function updateCalendarHighlights() {
+      const { year, month } = getViewingMonthRange();
+      const selectedDates = getSelectedRangeDates();
+      const selectedSet = new Set(selectedDates);
+      const rangeStartStr = selectedDates[0] || '';
+      const cells = document.querySelectorAll('#calendar-grid [data-date]');
+      cells.forEach(cell => {
+        const dateStr = cell.dataset.date;
+        const isFocused = dateStr === rangeStartStr;
+        const isInRange = !isFocused && selectedSet.has(dateStr);
+        const isFirst = cell.dataset.isFirst === '1';
+        const isOddMonth = cell.dataset.oddMonth === '1';
+        const hasEvent = cell.dataset.hasEvent === '1';
+        const isHoliday = cell.dataset.isHoliday === '1';
+        const isSun = cell.dataset.isSun === '1';
+        const isSat = cell.dataset.isSat === '1';
+
+        let cls = 'cal-day relative h-14 rounded-lg text-xs font-medium flex flex-col items-center justify-center border px-0.5 overflow-hidden ';
+        if (isFocused) {
+          cls += 'bg-blue-600 text-white border-blue-600 font-bold shadow-sm';
+        } else if (isInRange) {
+          cls += 'bg-blue-500 text-white border-blue-500 font-semibold shadow-sm';
+        } else if (isHoliday) {
+          // 祝日: イベント有無に関わらず濃いローズ系タイルを優先
+          cls += 'bg-rose-100 text-rose-800 border-rose-300 font-bold hover:bg-rose-200';
+        } else if (isSun) {
+          // 日曜: イベント有無に関わらず淡い赤系タイルを優先
+          cls += 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100';
+        } else if (isSat) {
+          // 土曜: イベント有無に関わらず淡い水色系タイルを優先
+          cls += 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100';
+        } else if (isOddMonth) {
+          cls += isFirst
+            ? 'bg-violet-100 text-violet-950 border-violet-300 font-bold hover:bg-violet-200'
+            : 'bg-violet-50 text-slate-800 border-violet-200 hover:bg-violet-100';
+        } else {
+          cls += isFirst
+            ? 'bg-slate-100 text-slate-900 border-slate-300 font-bold hover:bg-slate-200'
+            : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100';
+        }
+        cell.className = cls;
+
+        const isSelectedCell = isFocused || isInRange;
+        const holLabel = cell.querySelector('[data-holiday-label]');
+        if (holLabel) {
+          holLabel.className = isSelectedCell
+            ? 'max-w-full truncate text-[8.5px] leading-none font-bold text-white/90 mt-0.5'
+            : 'max-w-full truncate text-[8.5px] leading-none font-bold text-rose-700 mt-0.5';
+        }
+
+        const evTag = cell.querySelector('[data-ev-tag]');
+        if (evTag) {
+          const score = parseInt(evTag.dataset.score || '0', 10);
+          const isOnlyPre = evTag.dataset.onlyPre === '1';
+          const isHolSurge = evTag.dataset.holSurge === '1';
+          const isHolidayTag = evTag.dataset.holidayTag === '1';
+          if (isSelectedCell) {
+            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-white/25 text-white';
+          } else if (isHolSurge || isHolidayTag) {
+            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-rose-200/80 text-rose-900';
+          } else if (score >= 60) {
+            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-rose-100 text-rose-800';
+          } else if (isOnlyPre) {
+            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-amber-100 text-amber-800';
+          } else {
+            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-blue-100 text-blue-800';
+          }
+        }
+      });
+
+      const { year2, month2 } = getViewingMonthRange();
+      const firstSel = selectedDates[0];
+      const lastSel = selectedDates[selectedDates.length - 1];
+      document.getElementById('stay-summary-pill').textContent = selectedDates.length > 1
+        ? `${formatShortDate(firstSel)} 〜 ${formatShortDate(lastSel)} (${selectedDates.length}日間)`
+        : (firstSel ? `${formatShortDate(firstSel)} を表示中` : `${year}/${month} 〜 ${year2}/${month2} (未指定)`);
+    }
+
+    const calDrag = {
+      active: false,
+      longPressTimer: null,
+      anchorDate: null,
+      startX: 0,
+      startY: 0,
+      suppressNextClick: false
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      if (!calDrag.active) {
+        if (calDrag.longPressTimer) {
+          const dx = e.clientX - calDrag.startX;
+          const dy = e.clientY - calDrag.startY;
+          if (Math.hypot(dx, dy) > 10) {
+            clearTimeout(calDrag.longPressTimer);
+            calDrag.longPressTimer = null;
+          }
+        }
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const targetCell = el ? el.closest('#calendar-grid [data-date]') : null;
+      if (targetCell && targetCell.dataset.date && calDrag.anchorDate) {
+        const d1 = calDrag.anchorDate;
+        const d2 = targetCell.dataset.date;
+        const minD = d1 <= d2 ? d1 : d2;
+        const maxD = d1 <= d2 ? d2 : d1;
+        const span = listDatesInRange(minD, maxD).length;
+        const days = Math.max(1, Math.min(14, span));
+        if (state.rangeStart !== minD || state.rangeDays !== days) {
+          state.rangeStart = minD;
+          state.rangeDays = days;
+          updateCalendarHighlights();
+        }
+      }
+    }, { passive: false });
+
+    const endCalDrag = () => {
+      if (calDrag.longPressTimer) {
+        clearTimeout(calDrag.longPressTimer);
+        calDrag.longPressTimer = null;
+      }
+      if (calDrag.active) {
+        calDrag.active = false;
+        const sc = document.getElementById('calendar-scroll');
+        const gr = document.getElementById('calendar-grid');
+        if (sc) sc.style.touchAction = '';
+        if (gr) gr.style.userSelect = '';
+        renderAll();
+        setTimeout(() => { calDrag.suppressNextClick = false; }, 100);
+      }
+    };
+    window.addEventListener('pointerup', endCalDrag);
+    window.addEventListener('pointercancel', endCalDrag);
+
+    let lastRenderedCalKey = '';
+
+    function buildCalendarGrid(forceRebuild = false) {
+      const q = appliedQuery;
+      const { year, month, year2, month2, evalStartStr, monthLastStr } = getViewingMonthRange(state.monthOffset);
+      const isMonthSynced = (q.monthOffset === state.monthOffset);
+
+      document.getElementById('cal-month-label').textContent = `${year}/${month} 〜 ${year2}/${month2}`;
+      const prevBtn = document.getElementById('btn-prev-month');
+      const nextBtn = document.getElementById('btn-next-month');
+      const resetBtn = document.getElementById('btn-reset-month');
+      if (prevBtn) prevBtn.disabled = state.monthOffset <= 0;
+      if (nextBtn) nextBtn.disabled = state.monthOffset >= MAX_MONTH_OFFSET;
+      if (resetBtn) resetBtn.disabled = state.monthOffset <= 0;
+
+      const calKey = `${TODAY_STR}:${state.monthOffset}:${isMonthSynced ? 1 : 0}:${q.lat.toFixed(4)}:${q.lng.toFixed(4)}:${q.radiusKm}:${q.cityFactor}:${q.updatedAt}:${EVENTS.length}`;
+      if (!forceRebuild && calKey === lastRenderedCalKey) {
+        updateCalendarHighlights();
+        return;
+      }
+      lastRenderedCalKey = calKey;
+
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      const startD = new Date(evalStartStr + 'T00:00:00');
+      const endD = new Date(monthLastStr + 'T00:00:00');
+      const startSunday = addDays(evalStartStr, -startD.getDay());
+      const endSaturday = addDays(monthLastStr, 6 - endD.getDay());
+      const calDates = listDatesInRange(startSunday, endSaturday);
+
+      calDates.forEach(dateStr => {
+        const dObj = new Date(dateStr + 'T00:00:00');
+        const dayNum = dObj.getDate();
+        const curMonth = dObj.getMonth() + 1;
+        const isOut = dateStr < evalStartStr || dateStr > monthLastStr;
+
+        if (isOut) {
+          const pastDow = dObj.getDay();
+          const pastHoliday = getHolidayName(dateStr);
+          const pastTextCls = (pastDow === 0 || pastHoliday) ? 'text-rose-300' : (pastDow === 6 ? 'text-blue-300' : 'text-slate-300');
+          const pastCell = document.createElement('div');
+          pastCell.className = `h-14 rounded-lg bg-slate-100/60 border border-transparent flex items-center justify-center text-[11px] ${pastTextCls}`;
+          pastCell.textContent = String(dayNum);
+          grid.appendChild(pastCell);
+          return;
+        }
+
+        const isFirstOfMonth = dayNum === 1 || dateStr === evalStartStr;
+        const dayEval = isMonthSynced ? evaluateSingleDay(dateStr, q) : { score: 0, matched: [] };
+        const dow = dObj.getDay();
+        const holidayName = getHolidayName(dateStr);
+        const holSurge = getHolidaySurgeInfo(dateStr);
+        const hasEvent = isMonthSynced && dayEval.matched.length > 0;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.dataset.date = dateStr;
+        cell.dataset.isFirst = isFirstOfMonth ? '1' : '0';
+        cell.dataset.oddMonth = (curMonth % 2 === 1) ? '1' : '0';
+        cell.dataset.hasEvent = hasEvent ? '1' : '0';
+        cell.dataset.isHoliday = holidayName ? '1' : '0';
+        cell.dataset.isSun = (dow === 0 && !holidayName) ? '1' : '0';
+        cell.dataset.isSat = (dow === 6 && !holidayName) ? '1' : '0';
+
+        const tipParts = [];
+        if (holidayName) tipParts.push(holidayName);
+        if (holSurge) tipParts.push(holSurge.desc);
+        if (hasEvent) {
+          dayEval.matched.forEach(m => {
+            tipParts.push(`[${m.rel.type}] ${m.ev.title} (${m.ev.venue})`);
+          });
+        }
+        if (tipParts.length > 0) cell.title = tipParts.join('\n');
+
+        if (dateStr === TODAY_STR) {
+          const todayBarWrap = document.createElement('span');
+          todayBarWrap.className = 'absolute top-1 left-1/2 -translate-x-1/2 flex items-center justify-center w-[68%] h-1 pointer-events-none';
+          todayBarWrap.title = '今日 (現在の日付)';
+          todayBarWrap.innerHTML = '<span class="animate-ping absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex w-full h-1 rounded-full bg-emerald-500"></span>';
+          cell.appendChild(todayBarWrap);
+        }
+
+        if (isFirstOfMonth) {
+          const mLabel = document.createElement('span');
+          mLabel.className = 'text-[9px] leading-none opacity-80 mb-0.5';
+          mLabel.textContent = `${curMonth}月`;
+          cell.appendChild(mLabel);
+        }
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'leading-none';
+        numSpan.textContent = String(dayNum);
+        cell.appendChild(numSpan);
+
+        const shortHoliday = getShortHolidayName(holidayName);
+
+        if (hasEvent) {
+          if (shortHoliday) {
+            const holLabel = document.createElement('span');
+            holLabel.dataset.holidayLabel = '1';
+            holLabel.textContent = shortHoliday;
+            cell.appendChild(holLabel);
+          }
+
+          const topEv = dayEval.matched[0];
+          const isOnlyPre = dayEval.matched.every(m => m.rel.type.startsWith('前泊') || m.rel.type === '後泊');
+          const shortTag = isOnlyPre
+            ? (topEv.rel.type.startsWith('前泊') ? '前泊' : topEv.rel.type)
+            : (dayEval.matched.length > 1 ? `${topEv.ev.category}+${dayEval.matched.length - 1}` : topEv.ev.category);
+
+          const evTag = document.createElement('span');
+          evTag.dataset.evTag = '1';
+          evTag.dataset.score = String(dayEval.score);
+          evTag.dataset.onlyPre = isOnlyPre ? '1' : '0';
+          evTag.textContent = shortTag;
+          cell.appendChild(evTag);
+        } else if (shortHoliday) {
+          const holTag = document.createElement('span');
+          holTag.dataset.evTag = '1';
+          holTag.dataset.holidayTag = '1';
+          holTag.textContent = shortHoliday;
+          cell.appendChild(holTag);
+        } else if (holSurge) {
+          const holTag = document.createElement('span');
+          holTag.dataset.evTag = '1';
+          holTag.dataset.holSurge = '1';
+          holTag.textContent = holSurge.tag;
+          cell.appendChild(holTag);
+        }
+
+        cell.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (calDrag.longPressTimer) clearTimeout(calDrag.longPressTimer);
+          calDrag.anchorDate = dateStr;
+          calDrag.startX = e.clientX;
+          calDrag.startY = e.clientY;
+          calDrag.longPressTimer = setTimeout(() => {
+            calDrag.longPressTimer = null;
+            calDrag.active = true;
+            calDrag.suppressNextClick = true;
+            const sc = document.getElementById('calendar-scroll');
+            const gr = document.getElementById('calendar-grid');
+            if (sc) sc.style.touchAction = 'none';
+            if (gr) gr.style.userSelect = 'none';
+            state.rangeStart = dateStr;
+            state.rangeDays = 1;
+            updateCalendarHighlights();
+            if (navigator.vibrate) {
+              try { navigator.vibrate(15); } catch (_) {}
+            }
+          }, 320);
+        });
+
+        cell.addEventListener('click', () => {
+          if (calDrag.suppressNextClick) return;
+          const selected = getSelectedRangeDates();
+          const isInSel = selected.includes(dateStr);
+          if (state.rangeStart && !isInSel) {
+            state.rangeStart = null;
+            state.rangeDays = 1;
+            renderAll();
+            return;
+          }
+          openDayModal(dateStr);
+        });
+
+        grid.appendChild(cell);
+      });
+
+      updateCalendarHighlights();
+    }
+
+    function renderNearbyVenueTags() {
+      const wrap = document.getElementById('nearby-venue-tags');
+      const toggleBtn = document.getElementById('btn-toggle-venues');
+      if (!wrap || !toggleBtn) return;
+
+      // 現在の地図位置・検索範囲内にあるイベント会場（重複排除）を抽出
+      const seenVenues = new Map();
+      const { evalStartStr: viewStart, monthLastStr: viewEnd } = getViewingMonthRange(state.monthOffset);
+      EVENTS.forEach(ev => {
+        if (ev.status === 'cancelled' || ev.status === '中止') return;
+        if ((ev.scale || 0) < MIN_EVENT_SCALE) return;
+        const evPre = addDays(ev.startDate, -1);
+        const evPost = addDays(ev.endDate, 1);
+        if (evPost < viewStart || evPre > viewEnd) return;
+        const baseAwayDemandK = (ev.scale / 1000) * ev.awayRate;
+        if (baseAwayDemandK < MIN_IMPACT_DEMAND_K) return;
+        const distKm = haversineKm(state.lat, state.lng, ev.lat, ev.lng);
+        const effectiveRadius = ev.isWideArea ? Math.max(state.radiusKm, 40) : state.radiusKm;
+        if (distKm <= effectiveRadius && !seenVenues.has(ev.venue)) {
+          seenVenues.set(ev.venue, { venue: ev.venue, lat: ev.lat, lng: ev.lng, distKm });
+        }
+      });
+
+      toggleBtn.textContent = state.showVenueTags
+        ? `周辺会場を隠す (${seenVenues.size})`
+        : `周辺会場を表示 (${seenVenues.size})`;
+      toggleBtn.className = state.showVenueTags
+        ? 'text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-medium'
+        : 'text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 font-medium';
+
+      if (!state.showVenueTags) {
+        wrap.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = '';
+
+      if (seenVenues.size === 0) {
+        const emptySpan = document.createElement('span');
+        emptySpan.className = 'text-[11px] text-slate-400 px-1';
+        emptySpan.textContent = `${state.radiusKm}km圏内にイベント会場なし`;
+        wrap.appendChild(emptySpan);
+        return;
+      }
+
+      Array.from(seenVenues.values())
+        .sort((a, b) => a.distKm - b.distKm)
+        .forEach(v => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 border border-slate-200 font-medium transition-colors';
+          btn.textContent = `${v.venue} (${v.distKm.toFixed(1)}km)`;
+          btn.addEventListener('click', () => {
+            map.panTo([v.lat, v.lng]);
+          });
+          wrap.appendChild(btn);
+        });
+    }
+
+    let lastPinKey = '';
+    let lastVenueLayerKey = '';
+
+    function renderAll() {
+      // 地図のピン・円は座標または半径が変わった時だけ更新（更新ボタン押下時は触らない）
+      const pinKey = `${state.lat.toFixed(5)}:${state.lng.toFixed(5)}:${state.radiusKm}`;
+      if (pinKey !== lastPinKey) {
+        lastPinKey = pinKey;
+        userMarker.setLatLng([state.lat, state.lng]);
+        radiusCircle.setLatLng([state.lat, state.lng]);
+        radiusCircle.setRadius(state.radiusKm * 1000);
+      }
+      document.getElementById('selected-coords').textContent =
+        `${state.locName} (${state.lat.toFixed(4)}, ${state.lng.toFixed(4)})`;
+      document.getElementById('radius-label').textContent = `${state.radiusKm} km`;
+      const q = appliedQuery;
+      const pending = hasPendingChanges();
+      const refreshBtn = document.getElementById('btn-refresh-events');
+      const statusEl = document.getElementById('area-event-status');
+
+      document.getElementById('event-section-title').textContent =
+        `3. 根拠イベント一覧 (指定範囲 ${q.radiusKm}km・前泊/後泊含む)`;
+
+      const inAreaAll = EVENTS.filter(ev => haversineKm(q.lat, q.lng, ev.lat, ev.lng) <= q.radiusKm);
+      const loadingBanner = document.getElementById('loading-banner');
+      if (refreshStatus === 'loading') {
+        loadingBanner.classList.remove('hidden');
+        statusEl.textContent = '処理中... カレンダーと選択範囲を取得しています';
+        statusEl.className = 'text-[11px] sm:text-xs font-medium text-blue-700 truncate min-w-0';
+        refreshBtn.disabled = true;
+        refreshBtn.innerHTML = '<span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>処理中...</span>';
+        refreshBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-500 text-white cursor-wait shadow-sm';
+      } else if (refreshStatus === 'done' && !pending) {
+        loadingBanner.classList.add('hidden');
+        statusEl.textContent = `更新完了 (${q.updatedAt}) · ${getViewingMonthRange(q.monthOffset).year}/${getViewingMonthRange(q.monthOffset).month}〜${getViewingMonthRange(q.monthOffset).year2}/${getViewingMonthRange(q.monthOffset).month2} · 圏内会場 ${inAreaAll.length}件`;
+        statusEl.className = 'text-[11px] sm:text-xs font-semibold text-emerald-700 truncate min-w-0';
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = '✓ 更新完了';
+        refreshBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow-sm transition-colors';
+      } else if (pending) {
+        loadingBanner.classList.add('hidden');
+        statusEl.textContent = '地図範囲またはカレンダー月が変更されました。「イベント更新」を押してイベント情報を更新してください';
+        statusEl.className = 'text-[11px] sm:text-xs font-medium text-amber-700 truncate min-w-0';
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'イベント更新';
+        refreshBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500 text-white hover:bg-amber-600 transition-colors shadow-sm animate-pulse';
+      } else {
+        loadingBanner.classList.add('hidden');
+        statusEl.textContent = `更新済み (${q.updatedAt}) · ${getViewingMonthRange(q.monthOffset).year}/${getViewingMonthRange(q.monthOffset).month}〜${getViewingMonthRange(q.monthOffset).year2}/${getViewingMonthRange(q.monthOffset).month2} · 圏内会場 ${inAreaAll.length}件`;
+        statusEl.className = 'text-[11px] sm:text-xs text-slate-500 truncate min-w-0';
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'イベント更新';
+        refreshBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm';
+      }
+
+      renderNearbyVenueTags();
+      if (refreshStatus === 'loading') return;
+      buildCalendarGrid();
+
+      // スコアとイベント一覧は appliedQuery（更新ボタンで確定した条件と月）で計算
+      const { evalStartStr, monthLastStr } = getViewingMonthRange(q.monthOffset);
+      const appliedStayDates = listDatesInRange(evalStartStr, monthLastStr);
+      const nights = appliedStayDates.length;
+      const dayEvals = appliedStayDates.map(d => evaluateSingleDay(d, q));
+      const selectedDates = getSelectedRangeDates();
+      const targetEvals = selectedDates.map(dStr => {
+        const existing = dayEvals.find(de => de.dateStr === dStr);
+        return existing || evaluateSingleDay(dStr, q);
+      });
+      const kpiSourceEvals = targetEvals.length > 0 ? targetEvals : dayEvals;
+      const peakEval = kpiSourceEvals.reduce((best, cur) => cur.score > best.score ? cur : best, kpiSourceEvals[0]);
+
+      // 地図上の会場ピン更新（条件が変わった時だけ1回再描画し、操作ロックを防止）
+      const hitEventIds = new Set();
+      dayEvals.forEach(de => de.matched.forEach(m => hitEventIds.add(m.ev.id)));
+      const venueLayerKey = `${q.lat.toFixed(5)}:${q.lng.toFixed(5)}:${q.radiusKm}:${q.monthOffset}:${q.updatedAt}:${EVENTS.length}`;
+      if (venueLayerKey !== lastVenueLayerKey) {
+        lastVenueLayerKey = venueLayerKey;
+        map.closePopup();
+        venueLayer.clearLayers();
+
+      const venueMap = new Map();
+      EVENTS.forEach(ev => {
+        if ((ev.scale || 0) < MIN_EVENT_SCALE) return;
+        // カレンダー表示中の期間（前泊・後泊含む）に該当するイベントだけ地図に表示し、他月の会場は非表示にする
+        const evPre = addDays(ev.startDate, -1);
+        const evPost = addDays(ev.endDate, 1);
+        if (evPost < evalStartStr || evPre > monthLastStr) return;
+
+        const key = `${ev.lat.toFixed(4)},${ev.lng.toFixed(4)}`;
+        if (!venueMap.has(key)) {
+          venueMap.set(key, { venue: ev.venue, lat: ev.lat, lng: ev.lng, events: [] });
+        }
+        venueMap.get(key).events.push(ev);
+      });
+
+      venueMap.forEach(group => {
+        const distKm = haversineKm(q.lat, q.lng, group.lat, group.lng);
+        const hasHit = group.events.some(ev => {
+          const effR = ev.isWideArea ? Math.max(q.radiusKm, 40) : q.radiusKm;
+          return distKm <= effR && hitEventIds.has(ev.id);
+        });
+        const markerColor = hasHit ? '#dc2626' : '#94a3b8';
+
+        const evLines = group.events
+          .slice()
+          .sort((a, b) => a.startDate.localeCompare(b.startDate))
+          .map(ev => {
+            const isTarget = hitEventIds.has(ev.id);
+            const badge = isTarget ? '<span style="color:#dc2626;font-weight:bold;">[表示期間] </span>' : '';
+            return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:11px;line-height:1.45;">
+              <div>${badge}<strong>${ev.title}</strong></div>
+              <div style="color:#475569;">開催日: ${formatEventDateRange(ev)}</div>
+              <div style="color:#475569;">開催時間: ${getEventTimeText(ev)}</div>
+            </div>`;
+          }).join('');
+
+        const popupHtml = `<div style="min-width:210px;max-width:260px;">
+          <div style="font-size:12px;font-weight:700;color:#0f172a;">${group.venue}</div>
+          <div style="font-size:11px;color:#64748b;">現在地点からの距離: ${distKm.toFixed(1)} km</div>
+          <div style="max-height:190px;overflow-y:auto;">${evLines}</div>
+        </div>`;
+
+        L.circleMarker([group.lat, group.lng], {
+          radius: hasHit ? 8 : 6,
+          color: markerColor,
+          fillColor: markerColor,
+          fillOpacity: hasHit ? 0.85 : 0.45,
+          weight: 2
+        }).bindPopup(popupHtml).addTo(venueLayer);
+      });
+      }
+
+      // KPI更新（起動時は起動日、以後はカレンダー選択・マップ更新後の値）
+      const kpiTitleEl = document.getElementById('kpi-score-title');
+      if (kpiTitleEl) {
+        if (selectedDates.length === 1) {
+          kpiTitleEl.textContent = selectedDates[0] === TODAY_STR ? '本日のピークスコア' : '選択日のピークスコア';
+        } else if (selectedDates.length > 1) {
+          kpiTitleEl.textContent = '選択連日のピークスコア';
+        } else {
+          kpiTitleEl.textContent = '期間内 ピークスコア';
+        }
+      }
+      const score = peakEval.score;
+      document.getElementById('kpi-score').textContent = `${score} 点`;
+      document.getElementById('kpi-peak-date').textContent = `(${formatShortDate(peakEval.dateStr)})`;
+      document.getElementById('kpi-demand').textContent = `${peakEval.totalDemand.toFixed(1)} 千人泊`;
+      document.getElementById('kpi-cal').textContent = peakEval.cal.label;
+
+      const badge = document.getElementById('kpi-badge');
+      const price = document.getElementById('kpi-price');
+      const bar = document.getElementById('score-bar');
+      bar.style.width = `${score}%`;
+
+      if (score < 30) {
+        badge.textContent = '低リスク';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        price.textContent = '通常相場 (変動小)';
+        bar.className = 'h-full transition-all duration-300 bg-emerald-500';
+      } else if (score < 60) {
+        badge.textContent = '中リスク';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800';
+        price.textContent = '通常比 +15%〜40%';
+        bar.className = 'h-full transition-all duration-300 bg-blue-500';
+      } else if (score < 80) {
+        badge.textContent = '高リスク';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        price.textContent = '通常比 +40%〜80%';
+        bar.className = 'h-full transition-all duration-300 bg-amber-500';
+      } else {
+        badge.textContent = '極大リスク';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
+        price.textContent = '通常比 +80%〜・満室注意';
+        bar.className = 'h-full transition-all duration-300 bg-rose-500';
+      }
+
+      // 2ヶ月分のうちスコアが30点以上（注意日）の日別内訳ボタン
+      const selectedSet = new Set(selectedDates);
+      const breakdownEl = document.getElementById('daily-breakdown');
+      breakdownEl.innerHTML = '';
+      const alertDays = dayEvals.filter(de => de.score >= 30);
+      if (alertDays.length > 0) {
+        breakdownEl.classList.remove('hidden');
+        alertDays.forEach(de => {
+          const isSelected = selectedSet.has(de.dateStr);
+          const b = document.createElement('button');
+          b.type = 'button';
+          const riskCls = de.score >= 80
+            ? 'border-rose-300 bg-rose-50 text-rose-900'
+            : de.score >= 60
+              ? 'border-amber-300 bg-amber-50 text-amber-900'
+              : de.score >= 30
+                ? 'border-blue-300 bg-blue-50 text-blue-900'
+                : 'border-slate-200 bg-slate-50 text-slate-700';
+          b.className = `w-full flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg border text-[11px] font-medium tabular-nums ${riskCls} ${isSelected ? 'ring-2 ring-blue-600' : ''}`;
+          b.innerHTML = `<span class="truncate">${formatShortDate(de.dateStr)}</span><span class="font-bold shrink-0">${de.score}点</span>`;
+          b.addEventListener('click', () => {
+            state.rangeStart = de.dateStr;
+            renderAll();
+          });
+          breakdownEl.appendChild(b);
+        });
+      } else {
+        breakdownEl.classList.add('hidden');
+      }
+
+      // 根拠イベント一覧の描画（カレンダーで指定された日付・連日を日付ごとに区分け表示）
+
+      const titleEl = document.getElementById('event-section-title');
+      if (titleEl) {
+        if (selectedDates.length === 0) {
+          titleEl.textContent = '3. イベント詳細 (日付未指定)';
+        } else {
+          const firstSel = selectedDates[0];
+          const lastSel = selectedDates[selectedDates.length - 1];
+          titleEl.textContent = selectedDates.length > 1
+            ? `3. イベント詳細 (${formatShortDate(firstSel)} 〜 ${formatShortDate(lastSel)} · ${selectedDates.length}日間)`
+            : `3. イベント詳細 (${formatShortDate(firstSel)})`;
+        }
+      }
+
+      let totalMatched = 0;
+      targetEvals.forEach(de => { totalMatched += de.matched.length; });
+      document.getElementById('event-count').textContent = `${totalMatched}件`;
+
+      const listEl = document.getElementById('event-list');
+      listEl.innerHTML = '';
+
+      if (targetEvals.length === 0) {
+        listEl.innerHTML = '<div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-200">日付が未指定です。カレンダーの日付を長押ししてスライドで宿泊日を指定してください。</div>';
+        return;
+      }
+
+      const formatNoEventRangeText = (startStr, endStr) => {
+        const d1 = new Date(startStr + 'T00:00:00');
+        const d2 = new Date(endStr + 'T00:00:00');
+        const m1 = d1.getMonth() + 1;
+        const day1 = d1.getDate();
+        const m2 = d2.getMonth() + 1;
+        const day2 = d2.getDate();
+        if (startStr === endStr) return `${m1}月${day1}日はイベントはありません。`;
+        if (m1 === m2) return `${m1}月${day1}〜${day2}日はイベントはありません。`;
+        return `${m1}月${day1}日〜${m2}月${day2}日はイベントはありません。`;
+      };
+
+      let emptyRun = [];
+      const flushEmptyRun = () => {
+        if (emptyRun.length === 0) return;
+        const firstStr = emptyRun[0].dateStr;
+        const lastStr = emptyRun[emptyRun.length - 1].dateStr;
+        const noneBox = document.createElement('div');
+        noneBox.className = 'rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 text-xs font-bold text-slate-900';
+        noneBox.textContent = formatNoEventRangeText(firstStr, lastStr);
+        listEl.appendChild(noneBox);
+        emptyRun = [];
+      };
+
+      targetEvals.forEach(de => {
+        const holidayName = getHolidayName(de.dateStr);
+        const holSurge = getHolidaySurgeInfo(de.dateStr);
+        const sortedMatched = [...de.matched].sort((a, b) => b.demandK - a.demandK);
+
+        if (sortedMatched.length === 0 && !holidayName) {
+          emptyRun.push(de);
+          return;
+        }
+
+        flushEmptyRun();
+
+        let scoreBadgeCls = 'bg-emerald-100 text-emerald-800';
+        if (de.score >= 80) scoreBadgeCls = 'bg-rose-100 text-rose-800';
+        else if (de.score >= 60) scoreBadgeCls = 'bg-amber-100 text-amber-800';
+        else if (de.score >= 30) scoreBadgeCls = 'bg-blue-100 text-blue-800';
+
+        const dayGroup = document.createElement('div');
+        dayGroup.className = 'rounded-xl border border-slate-200 bg-white overflow-hidden';
+
+        const hasBody = sortedMatched.length > 0 || (holidayName && holSurge);
+        const dayHeader = document.createElement('div');
+        dayHeader.className = `flex flex-wrap items-center justify-between gap-2 px-3 py-2 ${holidayName ? 'bg-rose-50/80' : 'bg-slate-100/90'} ${hasBody ? 'border-b border-slate-200' : ''}`;
+        dayHeader.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-900">${formatShortDate(de.dateStr)}</span>
+            ${holidayName ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-800">${holidayName}</span>` : ''}
+            ${holSurge ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">${holSurge.tag}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${scoreBadgeCls}">${de.score}点</span>
+            ${sortedMatched.length > 0 ? `<span class="text-[11px] text-slate-500 font-medium">${sortedMatched.length}件</span>` : ''}
+          </div>
+        `;
+        dayGroup.appendChild(dayHeader);
+
+        if (hasBody) {
+          const dayBody = document.createElement('div');
+          dayBody.className = 'p-2.5 space-y-2 bg-white';
+
+          if (holSurge) {
+            const holNote = document.createElement('div');
+            holNote.className = 'text-[11px] text-rose-800 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200';
+            holNote.textContent = holSurge.desc;
+            dayBody.appendChild(holNote);
+          }
+
+          sortedMatched.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'p-2.5 rounded-lg border border-slate-200 bg-slate-50 space-y-1.5';
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-slate-900">${item.ev.title}</div>
+                  <div class="text-xs text-slate-500">${item.ev.venue} (${item.distKm.toFixed(1)} km) · ${getEventTimeText(item.ev)}</div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0"><span class="text-xs font-semibold px-2 py-0.5 rounded-full ${item.rel.badgeClass}">${item.rel.type}</span>${item.ev.status === 'postponed' ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">延期更新</span>' : ''}${item.ev.isWideArea ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">広域分散</span>' : ''}${item.ev.hasTrafficRestriction ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">交通規制</span>' : ''}</div>
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 pt-1 border-t border-slate-200">
+                <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
+                <span>遠征率: ${Math.round(item.ev.awayRate * 100)}%</span>
+                <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
+                <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
+              </div>
+              ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">移動注意: ${item.ev.trafficNote}</div>` : ''}
+            `;
+            dayBody.appendChild(card);
+          });
+
+          dayGroup.appendChild(dayBody);
+        }
+
+        listEl.appendChild(dayGroup);
+      });
+
+      flushEmptyRun();
+
+      if (totalMatched === 0 && inAreaAll.length === 0) {
+        const genWrap = document.createElement('div');
+        genWrap.className = 'pt-1';
+        const genBtn = document.createElement('button');
+        genBtn.type = 'button';
+        genBtn.className = 'w-full px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700';
+        genBtn.textContent = 'この地点の2km圏内にテストイベントを配置して試す';
+        genBtn.addEventListener('click', () => {
+          EVENTS.push({
+            id: 'custom_' + Date.now(),
+            title: '選択エリア周辺テストイベント (2Days)',
+            venue: `${state.locName} 付近ホール`,
+            lat: state.lat + 0.012,
+            lng: state.lng + 0.012,
+            startDate: addDays(TODAY_STR, 3),
+            endDate: addDays(TODAY_STR, 4),
+            scale: 12000,
+            awayRate: 0.55,
+            category: 'ライブ'
+          });
+          applyCurrentQuery();
+        });
+        genWrap.appendChild(genBtn);
+        listEl.appendChild(genWrap);
+      }
+    }
+
+    // イベントリスナー接続
+
+    document.getElementById('btn-prev-month').addEventListener('click', () => {
+      syncTodayDate();
+      if (state.monthOffset > 0) {
+        state.monthOffset--;
+        const { evalStartStr } = getViewingMonthRange(state.monthOffset);
+        state.rangeStart = evalStartStr;
+      }
+      renderAll();
+    });
+
+    document.getElementById('btn-next-month').addEventListener('click', () => {
+      syncTodayDate();
+      if (state.monthOffset < MAX_MONTH_OFFSET) {
+        state.monthOffset++;
+        const { evalStartStr } = getViewingMonthRange(state.monthOffset);
+        state.rangeStart = evalStartStr;
+      }
+      renderAll();
+    });
+
+    document.getElementById('btn-reset-month').addEventListener('click', () => {
+      const changed = syncTodayDate();
+      if (state.monthOffset !== 0 || changed || state.rangeStart !== TODAY_STR) {
+        state.monthOffset = 0;
+        state.rangeStart = TODAY_STR;
+        const sc = document.getElementById('calendar-scroll');
+        if (sc) sc.scrollTop = 0;
+        renderAll();
+      }
+    });
+
+    const radiusEl = document.getElementById('radius-range');
+    const onRadiusSlide = (e) => {
+      state.radiusKm = parseInt(e.target.value, 10);
+      state.cityFactor = getAutoCityFactor(state.lat, state.lng, state.radiusKm);
+      renderAll();
+    };
+    radiusEl.addEventListener('input', onRadiusSlide);
+    radiusEl.addEventListener('change', onRadiusSlide);
+
+
+
+
+    // 地図タイル読み込み・通信状態の正確な監視（時計マークでお知らせ）
+    let tileSafetyTimer = null;
+    let isTileLoading = false;
+    let tileErrorShown = false;
+
+    function startTileClock() {
+      if (!isTileLoading) {
+        isTileLoading = true;
+        showBusyClock('地図データを通信・読み込み中...');
+      }
+      if (tileSafetyTimer) clearTimeout(tileSafetyTimer);
+      tileSafetyTimer = setTimeout(() => {
+        if (isTileLoading) {
+          isTileLoading = false;
+          hideBusyClock();
+        }
+      }, 4000);
+    }
+
+    function stopTileClock() {
+      if (tileSafetyTimer) {
+        clearTimeout(tileSafetyTimer);
+        tileSafetyTimer = null;
+      }
+      if (isTileLoading) {
+        isTileLoading = false;
+        hideBusyClock();
+      }
+    }
+
+    tileLayer.on('loading', () => {
+      tileErrorShown = false;
+      startTileClock();
+    });
+
+    tileLayer.on('load', () => {
+      stopTileClock();
+    });
+
+    tileLayer.on('tileerror', () => {
+      stopTileClock();
+      if (!tileErrorShown) {
+        tileErrorShown = true;
+        showGeoNotice('地図タイルの通信に失敗しました。ネットワーク状況を確認してください（地点選択・計算はそのまま動作します）。', true);
+      }
+    });
+
+    // ウィンドウリサイズ時のみ地図サイズを再計算（操作中のドラッグ中断を防止）
+    window.addEventListener('resize', () => {
+      map.invalidateSize({ animate: false });
+    });
+
+    function showGeoNotice(msg, isError = true) {
+      const el = document.getElementById('geo-notice');
+      if (!el) return;
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800'
+        : 'text-xs px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800';
+    }
+
+    function moveToLocation(lat, lng, name, isMyLoc = false) {
+      state.lat = lat;
+      state.lng = lng;
+      const est = estimateCityFactor(lat, lng);
+      state.locName = isMyLoc ? `${name} (${est.label})` : name;
+      state.cityFactor = getAutoCityFactor(lat, lng, state.radiusKm);
+      document.querySelectorAll('.loc-btn').forEach(b => {
+        b.classList.remove('bg-blue-600', 'text-white');
+        b.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const myBtn = document.getElementById('btn-my-location');
+      if (myBtn) {
+        if (isMyLoc) {
+          myBtn.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-600 text-white font-medium';
+          myBtn.textContent = '自分の場所 (取得済み)';
+        } else {
+          myBtn.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium';
+        }
+      }
+      map.setView([lat, lng], 12);
+      function openDayModal(dateStr) {
+      const backdrop = document.getElementById('day-modal-backdrop');
+      const titleEl = document.getElementById('day-modal-title');
+      const subEl = document.getElementById('day-modal-subtitle');
+      const bodyEl = document.getElementById('day-modal-body');
+
+      const q = appliedQuery;
+      const isSynced = (q.monthOffset === state.monthOffset) && !hasPendingChanges();
+      const holidayName = getHolidayName(dateStr);
+      const holSurge = getHolidaySurgeInfo(dateStr);
+      const dayEval = evaluateSingleDay(dateStr, q);
+
+      titleEl.textContent = formatShortDate(dateStr) + (holidayName ? ` · ${holidayName}` : '');
+      subEl.textContent = `${q.locName} (半径 ${q.radiusKm}km)`;
+
+      bodyEl.innerHTML = '';
+
+      // スコアサマリー
+      let badgeCls = 'bg-emerald-100 text-emerald-800';
+      let riskText = '低リスク';
+      if (dayEval.score >= 80) { badgeCls = 'bg-rose-100 text-rose-800'; riskText = '極大リスク'; }
+      else if (dayEval.score >= 60) { badgeCls = 'bg-amber-100 text-amber-800'; riskText = '高リスク'; }
+      else if (dayEval.score >= 30) { badgeCls = 'bg-blue-100 text-blue-800'; riskText = '中リスク'; }
+
+      const summary = document.createElement('div');
+      summary.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200';
+      summary.innerHTML = `
+        <div>
+          <div class="text-[11px] text-slate-500">この日の高騰スコア</div>
+          <div class="text-lg font-bold text-slate-900">${dayEval.score} 点 <span class="text-xs font-normal text-slate-500">(${dayEval.cal.label})</span></div>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeCls}">${riskText}</span>
+      `;
+      bodyEl.appendChild(summary);
+
+      if (!isSynced) {
+        const warn = document.createElement('div');
+        warn.className = 'p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px]';
+        warn.textContent = '※場所または月が変更されています。「イベント更新」を押すと最新条件で再計算されます。';
+        bodyEl.appendChild(warn);
+      }
+
+      if (holSurge) {
+        const holBox = document.createElement('div');
+        holBox.className = 'p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800';
+        holBox.innerHTML = `<span class="font-bold">[${holSurge.tag}]</span> ${holSurge.desc}`;
+        bodyEl.appendChild(holBox);
+      }
+
+      if (dayEval.matched.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 font-medium';
+        empty.textContent = '情報がありません。';
+        bodyEl.appendChild(empty);
+      } else {
+        const listWrap = document.createElement('div');
+        listWrap.className = 'space-y-2';
+        dayEval.matched.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl border border-slate-200 bg-white space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">${item.ev.title}</div>
+                <div class="text-slate-500 mt-0.5">${item.ev.venue} (${item.distKm.toFixed(1)} km)</div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0"><span class="font-semibold px-2 py-0.5 rounded-full ${item.rel.badgeClass}">${item.rel.type}</span>${item.ev.hasTrafficRestriction ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">交通規制</span>' : ''}</div>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-slate-600 pt-1.5 border-t border-slate-100">
+              <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
+              <span>遠征率: ${Math.round(item.ev.awayRate * 100)}%</span>
+              <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
+              <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
+            </div>
+            ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">移動注意: ${item.ev.trafficNote}</div>` : ''}
+          `;
+          listWrap.appendChild(card);
+        });
+        bodyEl.appendChild(listWrap);
+      }
+
+      const hint = document.createElement('div');
+      hint.className = 'text-[11px] text-center text-slate-400 pt-1';
+      hint.textContent = 'ウィンドウの外側をタップすると閉じます';
+      bodyEl.appendChild(hint);
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDayModal() {
+      const backdrop = document.getElementById('day-modal-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    // ポップアップ外側タップで閉じる
+    document.getElementById('day-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeDayModal();
+      }
+    });
+    document.getElementById('day-modal-close').addEventListener('click', closeDayModal);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDayModal();
+    });
+
+    applyCurrentQuery(false);
+    }
+
+    function fetchInitialMyLocation(moveOnResult = true, isUserTriggered = false) {
+      if (!('geolocation' in navigator)) {
+        if (isUserTriggered) {
+          showGeoNotice('このブラウザは位置情報取得に対応していません。地図をタップして場所を指定してください。', true);
+        }
+        return;
+      }
+      showGeoNotice('');
+      showBusyClock('現在地を取得中...');
+      const opts = {
+        enableHighAccuracy: isTouchDevice || isUserTriggered,
+        timeout: 10000,
+        maximumAge: 60000
+      };
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          hideBusyClock();
+          myLocation = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude
+          };
+          if (moveOnResult) {
+            moveToLocation(myLocation.lat, myLocation.lng, '自分の現在地', true);
+            if (isUserTriggered) {
+              showGeoNotice('現在地を取得して地図を移動しました。', false);
+            }
+          }
+        },
+        (err) => {
+          hideBusyClock();
+          if (isUserTriggered) {
+            let reason = '現在地を取得できませんでした。';
+            if (err && err.code === 1) {
+              reason = '位置情報の利用が許可されていません。端末・ブラウザの設定で位置情報を許可するか、地図上をタップして場所を選んでください。';
+            } else if (err && err.code === 3) {
+              reason = '現在地の取得がタイムアウトしました。電波状況を確認して再試行するか、地図上をタップしてください。';
+            }
+            showGeoNotice(reason, true);
+          }
+        },
+        opts
+      );
+    }
+
+    document.getElementById('btn-map-std').addEventListener('click', () => switchMapStyle('std'));
+    document.getElementById('btn-map-pale').addEventListener('click', () => switchMapStyle('pale'));
+
+    document.getElementById('btn-toggle-venues').addEventListener('click', () => {
+      state.showVenueTags = !state.showVenueTags;
+      renderNearbyVenueTags();
+    });
+
+    document.getElementById('btn-my-location').addEventListener('click', () => {
+      if (myLocation) {
+        showGeoNotice('');
+        moveToLocation(myLocation.lat, myLocation.lng, '自分の現在地', true);
+      } else {
+        fetchInitialMyLocation(true, true);
+      }
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      const area = document.getElementById('json-paste-area');
+      if (area.classList.contains('hidden')) {
+        area.classList.remove('hidden');
+        return;
+      }
+      const raw = area.value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          lastSyncChanges = reconcileEventUpdates(parsed);
+          renderSyncSummaryBanner();
+          area.value = '';
+          area.classList.add('hidden');
+          applyCurrentQuery(true);
+        }
+      } catch (e) {
+        showGeoNotice('JSONの形式が正しくありません。配列形式で入力してください。', true);
+      }
+    });
+
+    document.getElementById('btn-refresh-events').addEventListener('click', () => {
+      if (refreshStatus === 'loading') return;
+      syncTodayDate();
+      applyCurrentQuery(true);
+    });
+
+    function openDayModal(dateStr) {
+      const backdrop = document.getElementById('day-modal-backdrop');
+      const titleEl = document.getElementById('day-modal-title');
+      const subEl = document.getElementById('day-modal-subtitle');
+      const bodyEl = document.getElementById('day-modal-body');
+
+      const q = appliedQuery;
+      const isSynced = (q.monthOffset === state.monthOffset) && !hasPendingChanges();
+      const holidayName = getHolidayName(dateStr);
+      const holSurge = getHolidaySurgeInfo(dateStr);
+      const dayEval = evaluateSingleDay(dateStr, q);
+
+      titleEl.textContent = formatShortDate(dateStr) + (holidayName ? ` · ${holidayName}` : '');
+      subEl.textContent = `${q.locName} (半径 ${q.radiusKm}km)`;
+
+      bodyEl.innerHTML = '';
+
+      // スコアサマリー
+      let badgeCls = 'bg-emerald-100 text-emerald-800';
+      let riskText = '低リスク';
+      if (dayEval.score >= 80) { badgeCls = 'bg-rose-100 text-rose-800'; riskText = '極大リスク'; }
+      else if (dayEval.score >= 60) { badgeCls = 'bg-amber-100 text-amber-800'; riskText = '高リスク'; }
+      else if (dayEval.score >= 30) { badgeCls = 'bg-blue-100 text-blue-800'; riskText = '中リスク'; }
+
+      const summary = document.createElement('div');
+      summary.className = 'flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200';
+      summary.innerHTML = `
+        <div>
+          <div class="text-[11px] text-slate-500">この日の高騰スコア</div>
+          <div class="text-lg font-bold text-slate-900">${dayEval.score} 点 <span class="text-xs font-normal text-slate-500">(${dayEval.cal.label})</span></div>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${badgeCls}">${riskText}</span>
+      `;
+      bodyEl.appendChild(summary);
+
+      if (!isSynced) {
+        const warn = document.createElement('div');
+        warn.className = 'p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px]';
+        warn.textContent = '※場所または月が変更されています。「イベント更新」を押すと最新条件で再計算されます。';
+        bodyEl.appendChild(warn);
+      }
+
+      if (holSurge) {
+        const holBox = document.createElement('div');
+        holBox.className = 'p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800';
+        holBox.innerHTML = `<span class="font-bold">[${holSurge.tag}]</span> ${holSurge.desc}`;
+        bodyEl.appendChild(holBox);
+      }
+
+      if (dayEval.matched.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 font-medium';
+        empty.textContent = '情報がありません。';
+        bodyEl.appendChild(empty);
+      } else {
+        const listWrap = document.createElement('div');
+        listWrap.className = 'space-y-2';
+        dayEval.matched.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-xl border border-slate-200 bg-white space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">${item.ev.title}</div>
+                <div class="text-slate-500 mt-0.5">${item.ev.venue} (${item.distKm.toFixed(1)} km)</div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0"><span class="font-semibold px-2 py-0.5 rounded-full ${item.rel.badgeClass}">${item.rel.type}</span>${item.ev.hasTrafficRestriction ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">交通規制</span>' : ''}</div>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-slate-600 pt-1.5 border-t border-slate-100">
+              <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
+              <span>遠征率: ${Math.round(item.ev.awayRate * 100)}%</span>
+              <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
+              <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
+            </div>
+            ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">移動注意: ${item.ev.trafficNote}</div>` : ''}
+          `;
+          listWrap.appendChild(card);
+        });
+        bodyEl.appendChild(listWrap);
+      }
+
+      const hint = document.createElement('div');
+      hint.className = 'text-[11px] text-center text-slate-400 pt-1';
+      hint.textContent = 'ウィンドウの外側をタップすると閉じます';
+      bodyEl.appendChild(hint);
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeDayModal() {
+      const backdrop = document.getElementById('day-modal-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    // ポップアップ外側タップで閉じる
+    document.getElementById('day-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeDayModal();
+      }
+    });
+    document.getElementById('day-modal-close').addEventListener('click', closeDayModal);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDayModal();
+    });
+
+    applyCurrentQuery(false);
+    // 最初だけ自分の位置情報を1回取得
+    fetchInitialMyLocation(true);
+  </script>
+</body>
+</html>
