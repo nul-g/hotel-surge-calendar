@@ -19,6 +19,24 @@
       -webkit-user-select: none;
       user-select: none;
     }
+    .venue-hit-marker {
+      cursor: default !important;
+    }
+    .leaflet-tooltip.venue-detail-tooltip {
+      background-color: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+      pointer-events: none;
+    }
+    .leaflet-tooltip-top.venue-detail-tooltip::before {
+      border-top-color: #0f172a;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
@@ -2779,13 +2797,34 @@
           <div style="max-height:190px;overflow-y:auto;">${evLines}</div>
         </div>`;
 
-        L.circleMarker([group.lat, group.lng], {
+        const visualDot = L.circleMarker([group.lat, group.lng], {
           radius: 8,
           color: '#dc2626',
           fillColor: '#dc2626',
           fillOpacity: 0.85,
-          weight: 2
-        }).bindPopup(popupHtml).addTo(venueLayer);
+          weight: 2,
+          interactive: false
+        }).addTo(venueLayer);
+
+        const hitArea = L.circleMarker([group.lat, group.lng], {
+          radius: 18,
+          color: 'transparent',
+          fillColor: '#dc2626',
+          fillOpacity: 0.001,
+          weight: 0,
+          className: 'venue-hit-marker'
+        })
+          .bindTooltip('詳細', {
+            direction: 'top',
+            offset: [0, -8],
+            opacity: 0.96,
+            className: 'venue-detail-tooltip'
+          })
+          .bindPopup(popupHtml)
+          .addTo(venueLayer);
+
+        hitArea.on('mouseover', () => visualDot.setRadius(10));
+        hitArea.on('mouseout', () => visualDot.setRadius(8));
       });
       }
 
