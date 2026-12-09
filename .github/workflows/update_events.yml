@@ -1,0 +1,32 @@
+name: Update Hotel Surge Events (4x Daily)
+
+on:
+  schedule:
+    - cron: "0 20 * * *" # JST 05:00 (早朝: 当日・直前中止/延期反映)
+    - cron: "0 2 * * *"  # JST 11:00 (午前: 自治体・公式発表反映)
+    - cron: "0 8 * * *"  # JST 17:00 (夕方: 翌日・前泊需要の最新化)
+    - cron: "0 14 * * *" # JST 23:00 (深夜: 翌日以降の全国集計確定)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-events:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run event collector (Free Public APIs)
+        env:
+          CONNPASS_API_KEY: ${{ secrets.CONNPASS_API_KEY }}
+        run: python3 scripts/collect_events.py
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/api/*.json docs/events.json
+          git diff --cached --quiet || git commit -m "chore: update regional event JSON (4x daily)"
+          git push
