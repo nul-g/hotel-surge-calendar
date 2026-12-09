@@ -141,7 +141,7 @@
             <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-slate-500 mb-1 pr-1">
               <div class="text-rose-500">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="text-blue-600">土</div>
             </div>
-            <div id="calendar-scroll" class="max-h-72 overflow-y-auto pr-1">
+            <div id="calendar-scroll" class="relative max-h-72 overflow-y-auto pr-1">
               <div id="calendar-grid" class="cal-grid grid grid-cols-7 gap-1"></div>
             </div>
           </div>
@@ -2893,26 +2893,27 @@
           b.className = `w-full flex items-center justify-between gap-1 px-2 py-1.5 rounded-lg border text-[11px] font-medium tabular-nums ${riskCls} ${isSelected ? 'ring-2 ring-blue-600' : ''}`;
           b.innerHTML = `<span class="truncate">${formatShortDate(de.dateStr)}</span><span class="font-bold shrink-0">${de.score}点</span>`;
           b.addEventListener('click', () => {
+            if (state.monthOffset !== q.monthOffset) {
+              state.monthOffset = q.monthOffset;
+            }
             state.rangeStart = de.dateStr;
             state.rangeDays = 1;
             renderAll();
-            requestAnimationFrame(() => {
-              const calScroll = document.getElementById('calendar-scroll');
-              const targetCell = document.querySelector(`#calendar-grid [data-date="${de.dateStr}"]`);
-              if (calScroll && targetCell) {
-                const scrollRect = calScroll.getBoundingClientRect();
-                const cellRect = targetCell.getBoundingClientRect();
-                const targetTop = calScroll.scrollTop + (cellRect.top - scrollRect.top) - (calScroll.clientHeight / 2) + (cellRect.height / 2);
-                calScroll.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-                const calCard = calScroll.closest('.bg-white');
-                if (calCard) {
-                  const cardRect = calCard.getBoundingClientRect();
-                  if (cardRect.top < 48 || cardRect.bottom > window.innerHeight) {
-                    window.scrollTo({ top: Math.max(0, window.scrollY + cardRect.top - 56), behavior: 'smooth' });
-                  }
+            const calScroll = document.getElementById('calendar-scroll');
+            const targetCell = document.querySelector(`#calendar-grid [data-date="${de.dateStr}"]`);
+            if (calScroll && targetCell) {
+              const scrollRect = calScroll.getBoundingClientRect();
+              const cellRect = targetCell.getBoundingClientRect();
+              const targetTop = calScroll.scrollTop + (cellRect.top - scrollRect.top) - (calScroll.clientHeight / 2) + (cellRect.height / 2);
+              calScroll.scrollTop = Math.max(0, targetTop);
+              const calCard = calScroll.closest('.bg-white');
+              if (calCard) {
+                const cardRect = calCard.getBoundingClientRect();
+                if (cardRect.top < 48 || cardRect.bottom > window.innerHeight) {
+                  window.scrollTo({ top: Math.max(0, window.scrollY + cardRect.top - 56), behavior: 'smooth' });
                 }
               }
-            });
+            }
           });
           breakdownEl.appendChild(b);
         });
