@@ -2894,7 +2894,25 @@
           b.innerHTML = `<span class="truncate">${formatShortDate(de.dateStr)}</span><span class="font-bold shrink-0">${de.score}点</span>`;
           b.addEventListener('click', () => {
             state.rangeStart = de.dateStr;
+            state.rangeDays = 1;
             renderAll();
+            requestAnimationFrame(() => {
+              const calScroll = document.getElementById('calendar-scroll');
+              const targetCell = document.querySelector(`#calendar-grid [data-date="${de.dateStr}"]`);
+              if (calScroll && targetCell) {
+                const scrollRect = calScroll.getBoundingClientRect();
+                const cellRect = targetCell.getBoundingClientRect();
+                const targetTop = calScroll.scrollTop + (cellRect.top - scrollRect.top) - (calScroll.clientHeight / 2) + (cellRect.height / 2);
+                calScroll.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                const calCard = calScroll.closest('.bg-white');
+                if (calCard) {
+                  const cardRect = calCard.getBoundingClientRect();
+                  if (cardRect.top < 48 || cardRect.bottom > window.innerHeight) {
+                    window.scrollTo({ top: Math.max(0, window.scrollY + cardRect.top - 56), behavior: 'smooth' });
+                  }
+                }
+              }
+            });
           });
           breakdownEl.appendChild(b);
         });
