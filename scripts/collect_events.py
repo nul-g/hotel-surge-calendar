@@ -411,6 +411,172 @@ def fetch_connpass_events() -> list[dict]:
     return events
 
 
+
+AIRPORT_COORDS = {
+    "羽田": (35.5494, 139.7798),
+    "成田": (35.7720, 140.3929),
+    "新千歳": (42.7752, 141.6923),
+    "札幌": (42.7752, 141.6923),
+    "稚内": (45.4042, 141.8008),
+    "女満別": (43.8806, 144.1641),
+    "釧路": (43.0410, 144.1930),
+    "帯広": (42.7333, 143.2172),
+    "函館": (41.7700, 140.8219),
+    "旭川": (43.6708, 142.4475),
+    "青森": (40.7347, 140.6908),
+    "秋田": (39.6156, 140.2186),
+    "仙台": (38.1397, 140.9169),
+    "新潟": (37.9558, 139.1114),
+    "小松": (36.3946, 136.4065),
+    "中部": (34.8584, 136.8054),
+    "伊丹": (34.7855, 135.4382),
+    "関西": (34.4273, 135.2440),
+    "広島": (34.4361, 132.9194),
+    "福岡": (33.5859, 130.4507),
+    "長崎": (32.9169, 129.9136),
+    "熊本": (32.8373, 130.8551),
+    "鹿児島": (31.8034, 130.7194),
+    "那覇": (26.1958, 127.6458),
+    "石垣": (24.3964, 124.2450),
+    "宮古": (24.7828, 125.2951),
+}
+
+def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], dict]:
+    """突発的な道路工事/通行止め・航空欠航・新幹線運休・フェリー欠航の公式状況を取得"""
+    alerts = []
+    end_1d = (date.fromisoformat(today_str) + timedelta(days=1)).isoformat()
+    status_summary = {
+        "checkedAt": datetime.now(timezone.utc).isoformat(),
+        "road": {"status": "監視中", "items": [], "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"},
+        "air": {"status": "監視中", "items": [], "url": "https://www.ana.co.jp/fs/dom/jp/"},
+        "rail": {"status": "監視中", "items": [], "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"},
+        "ferry": {"status": "監視中", "items": [], "url": "https://www.snf.jp/category/operation/"},
+    }
+
+    # 1. 航空（ANA・JAL国内線悪天候/欠航見通し）
+    air_sources = [
+        ("ANA", "https://www.ana.co.jp/fs/dom/jp/"),
+        ("JAL", "https://www.jal.co.jp/jp/ja/other/weather_info_dom/"),
+    ]
+    seen_airports = set()
+    for carrier, url in air_sources:
+        try:
+            html = fetch_text(url)
+            plain = re.sub(r"<[^>]+>", " ", html)
+            plain = re.sub(r"\s+", " ", plain)
+            for ap_name, (lat, lng) in AIRPORT_COORDS.items():
+                if ap_name in seen_airports:
+                    continue
+                if re.search(rf"{re.escape(ap_name)}[^。\n]{{0,40}}(欠航|遅延|引き返し|除雪|視界不良|強風|大雪)", plain):
+                    seen_airports.add(ap_name)
+                    msg = f"{carrier}: {ap_name}空港で悪天候等による欠航・遅延・引き返し警戒"
+                    status_summary["air"]["items"].append({"title": msg, "url": url})
+                    alerts.append({
+                        "id": f"air_disrupt_{abs(hash(ap_name + today_str)) % 1000000}",
+                        "title": f"【航空欠航・遅延警戒】{ap_name}空港 ({carrier})",
+                        "venue": f"{ap_name}空港および周辺ホテルエリア",
+                        "lat": lat,
+                        "lng": lng,
+                        "startDate": today_str,
+                        "endDate": end_1d,
+                        "scale": 12000,
+                        "awayRate": 0.75,
+                        "isWideArea": True,
+                        "earlyStart": False,
+                        "hasTrafficRestriction": True,
+                        "time": "終日 (欠航・足止め警戒)",
+                        "trafficNote": f"{carrier}公式運航見通しで{ap_name}空港の欠航・遅延・引き返し可能性が告知中。空港周辺で足止め宿泊需要が発生しやすくなります。",
+                        "category": "航空欠航",
+                        "source": url,
+                    })
+        except Exception as exc:
+            print(f"Air feed skipped ({carrier}): {exc}")
+    status_summary["air"]["status"] = f"{len(status_summary['air']['items'])}件検知" if status_summary["air"]["items"] else "平常/特記なし"
+
+    # 2. 鉄道（JR東海・JR西日本 新幹線運行情報）
+    rail_sources = [
+        ("東海道・山陽新幹線", "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html", 35.6812, 139.7671),
+        ("山陽新幹線", "https://trafficinfo.westjr.co.jp/sanyo.html", 34.7335, 135.5003),
+        ("JR東日本", "https://traininfo.jreast.co.jp/train_info/", 35.6812, 139.7671),
+    ]
+    for line_name, url, lat, lng in rail_sources:
+        try:
+            html = fetch_text(url)
+            plain = re.sub(r"<[^>]+>", " ", html)
+            plain = re.sub(r"\s+", " ", plain)
+            if any(k in plain for k in ("運転見合わせ", "区間運休", "計画運休", "運転取り止め")):
+                msg = f"{line_name}: 運転見合わせ・区間運休・計画運休の情報あり"
+                status_summary["rail"]["items"].append({"title": msg, "url": url})
+                alerts.append({
+                    "id": f"rail_disrupt_{abs(hash(line_name + today_str)) % 1000000}",
+                    "title": f"【鉄道運休警戒】{line_name}",
+                    "venue": f"{line_name} 主要ターミナル駅周辺",
+                    "lat": lat,
+                    "lng": lng,
+                    "startDate": today_str,
+                    "endDate": end_1d,
+                    "scale": 25000,
+                    "awayRate": 0.65,
+                    "isWideArea": True,
+                    "earlyStart": False,
+                    "hasTrafficRestriction": True,
+                    "time": "終日 (運休・足止め警戒)",
+                    "trafficNote": f"{line_name}公式情報で運転見合わせ・区間運休を検知。主要駅周辺の当日宿泊需要が急増する可能性があります。",
+                    "category": "鉄道運休",
+                    "source": url,
+                })
+        except Exception as exc:
+            print(f"Rail feed skipped ({line_name}): {exc}")
+    status_summary["rail"]["status"] = f"{len(status_summary['rail']['items'])}件検知" if status_summary["rail"]["items"] else "概ね平常"
+
+    # 3. 船・フェリー（新日本海フェリー・津軽海峡フェリー）
+    ferry_sources = [
+        ("新日本海フェリー", "https://www.snf.jp/category/operation/", 43.1907, 140.9947),
+        ("津軽海峡フェリー", "https://www.tsugarukaikyo.co.jp/category/unkoujoukyou/", 41.7687, 140.7288),
+    ]
+    for f_name, url, lat, lng in ferry_sources:
+        try:
+            html = fetch_text(url)
+            plain = re.sub(r"<[^>]+>", " ", html)
+            plain = re.sub(r"\s+", " ", plain)
+            if any(k in plain for k in ("欠航", "海上荒天", "運休", "抜港")):
+                msg = f"{f_name}: 欠航・海上荒天・運休情報あり"
+                status_summary["ferry"]["items"].append({"title": msg, "url": url})
+                alerts.append({
+                    "id": f"ferry_disrupt_{abs(hash(f_name + today_str)) % 1000000}",
+                    "title": f"【船・フェリー欠航警戒】{f_name}",
+                    "venue": f"{f_name} 発着港周辺",
+                    "lat": lat,
+                    "lng": lng,
+                    "startDate": today_str,
+                    "endDate": end_1d,
+                    "scale": 6000,
+                    "awayRate": 0.70,
+                    "isWideArea": True,
+                    "earlyStart": False,
+                    "hasTrafficRestriction": True,
+                    "time": "終日 (海上欠航・港湾足止め)",
+                    "trafficNote": f"{f_name}公式運航状況で欠航・海上荒天を検知。フェリーターミナル周辺での宿泊延長・振替需要が発生しやすくなります。",
+                    "category": "船・フェリー欠航",
+                    "source": url,
+                })
+        except Exception as exc:
+            print(f"Ferry feed skipped ({f_name}): {exc}")
+    status_summary["ferry"]["status"] = f"{len(status_summary['ferry']['items'])}件検知" if status_summary["ferry"]["items"] else "平常運航"
+
+    # 4. 突発道路工事・通行止め（国土交通省 道路情報提供システム）
+    road_url = "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
+    try:
+        r_html = fetch_text(road_url)
+        if "通行止(工事)" in r_html or "通行規制" in r_html:
+            status_summary["road"]["status"] = "公式システム稼働中（随時更新）"
+    except Exception as exc:
+        print(f"Road info feed skipped: {exc}")
+        status_summary["road"]["status"] = "公式ポータル参照"
+
+    return alerts, status_summary
+
+
 def fetch_public_feeds(today_str: str, limit_str: str) -> list[dict]:
     fetched = []
     fetched.extend(fetch_jma_disaster_and_infra_alerts(today_str))
@@ -433,6 +599,176 @@ def fetch_public_feeds(today_str: str, limit_str: str) -> list[dict]:
     return fetched
 
 
+
+RAKUTEN_HUBS = [
+    ("東京駅・丸の内", 35.6812, 139.7671),
+    ("横浜・みなとみらい", 35.4576, 139.6355),
+    ("大阪・梅田", 34.7024, 135.4959),
+    ("京都駅周辺", 34.9858, 135.7588),
+    ("名古屋駅周辺", 35.1709, 136.8815),
+    ("博多駅周辺", 33.5902, 130.4207),
+    ("札幌駅周辺", 43.0686, 141.3507),
+    ("仙台駅周辺", 38.2601, 140.8824),
+    ("広島駅周辺", 34.3977, 132.4754),
+    ("那覇・県庁前", 26.2124, 127.6809),
+]
+
+
+def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
+    """楽天トラベル空室検索API (無料枠: RAKUTEN_APP_ID & RAKUTEN_ACCESS_KEY 設定時のみ実行)"""
+    app_id = os.environ.get("RAKUTEN_APP_ID", "").strip()
+    access_key = os.environ.get("RAKUTEN_ACCESS_KEY", "").strip()
+    snapshot = {"updatedAt": datetime.now().isoformat(), "enabled": bool(app_id and access_key), "hubs": []}
+    if not (app_id and access_key):
+        return snapshot
+
+    checkin = today_str
+    checkout = (date.fromisoformat(today_str) + timedelta(days=1)).isoformat()
+    for i, (hub_name, lat, lng) in enumerate(RAKUTEN_HUBS):
+        if i > 0:
+            time.sleep(1.1)
+        try:
+            qs = urlencode({
+                "applicationId": app_id,
+                "accessKey": access_key,
+                "format": "json",
+                "formatVersion": 2,
+                "datumType": 1,
+                "latitude": lat,
+                "longitude": lng,
+                "searchRadius": 3.0,
+                "checkinDate": checkin,
+                "checkoutDate": checkout,
+                "adultNum": 1,
+                "hits": 20,
+            })
+            url = f"https://openapi.rakuten.co.jp/engine/api/Travel/VacantHotelSearch/20170426?{qs}"
+            data = fetch_json(url, headers={"Authorization": f"Bearer {access_key}"})
+            hotels = data.get("hotels", []) if isinstance(data, dict) else []
+            charges = []
+            top_hotels = []
+            for h in hotels:
+                info = h[0].get("hotelBasicInfo", {}) if isinstance(h, list) and h else {}
+                min_ch = info.get("hotelMinCharge")
+                if min_ch:
+                    charges.append(int(min_ch))
+                if len(top_hotels) < 3 and info.get("hotelName"):
+                    top_hotels.append({
+                        "name": info.get("hotelName"),
+                        "minCharge": int(min_ch) if min_ch else None,
+                        "url": info.get("hotelInformationUrl") or info.get("planListUrl") or "",
+                    })
+            paging = data.get("pagingInfo", {}) if isinstance(data, dict) else {}
+            snapshot["hubs"].append({
+                "hub": hub_name,
+                "lat": lat,
+                "lng": lng,
+                "checkinDate": checkin,
+                "checkoutDate": checkout,
+                "vacantCount": int(paging.get("recordCount") or len(hotels)),
+                "minCharge": min(charges) if charges else None,
+                "avgMinCharge": round(sum(charges) / len(charges)) if charges else None,
+                "topHotels": top_hotels,
+            })
+        except Exception as exc:
+            print(f"Rakuten VacantHotelSearch skipped ({hub_name}): {exc}")
+    return snapshot
+
+
+LUNAR_NEW_YEAR_TABLE = {
+    2027: ("2027-02-05", "2027-02-13"),
+    2028: ("2028-01-25", "2028-02-01"),
+    2029: ("2029-02-12", "2029-02-19"),
+    2030: ("2030-02-02", "2030-02-09"),
+    2031: ("2031-01-22", "2031-01-29"),
+    2032: ("2032-02-10", "2032-02-17"),
+}
+RECURRING_CATEGORIES = {
+    "入試", "祭り", "花火", "社寺", "競馬", "駅伝", "マラソン", "展示会",
+    "遊園地", "水族館・動物園", "航空祭・自衛隊", "学生大会",
+    "インバウンド連休", "気象・交通リスク", "国・県行事", "全国大会",
+}
+RECURRING_FESTIVAL_KEYWORDS = (
+    "サマソニ", "SUMMER SONIC", "フジロック", "FUJI ROCK", "ROCK IN JAPAN",
+    "COUNTDOWN JAPAN", "VIVA LA ROCK", "JAPAN JAM", "アニサマ",
+    "JOIN ALIVE", "RADIO CRAZY", "MERRY ROCK", "GREENROOM", "ラ・フォル・ジュルネ",
+)
+
+def _norm_annual_key(title: str) -> str:
+    t = re.sub(r"20\d{2}年\s*", "", str(title or ""))
+    t = re.sub(r"第\d+回\s*", "", t)
+    return t.strip()
+
+def _shift_date_year(date_str: str, target_year: int, match_weekday: bool) -> str:
+    src_d = date.fromisoformat(date_str)
+    day = src_d.day
+    if src_d.month == 2 and day == 29:
+        is_leap = (target_year % 4 == 0 and target_year % 100 != 0) or (target_year % 400 == 0)
+        if not is_leap:
+            day = 28
+    cand = date(target_year, src_d.month, day)
+    if not match_weekday:
+        return cand.isoformat()
+    src_dow = src_d.weekday()
+    cand_dow = cand.weekday()
+    diff = src_dow - cand_dow
+    if diff > 3:
+        diff -= 7
+    elif diff < -3:
+        diff += 7
+    return (cand + timedelta(days=diff)).isoformat()
+
+def rollover_annual_events(events_list: list[dict], today_str: str, limit_str: str) -> list[dict]:
+    start_year = int(today_str[:4])
+    end_year = int(limit_str[:4])
+    existing_keys = set()
+    for ev in events_list:
+        sd = str(ev.get("startDate") or "")
+        if len(sd) >= 4:
+            existing_keys.add((sd[:4], _norm_annual_key(ev.get("title", "")), ev.get("venue", "")))
+
+    out = list(events_list)
+    fixed_cats = {"社寺", "祭り", "花火", "気象・交通リスク", "インバウンド連休"}
+    for target_y in range(start_year, end_year + 1):
+        for ev in events_list:
+            ev_id = str(ev.get("id") or "")
+            if not ev_id or "_yr" in ev_id:
+                continue
+            title = str(ev.get("title") or "")
+            if "EXPO 2027" in title or "国際園芸博覧会" in title or ev.get("category") == "災害・インフラ":
+                continue
+            cat = ev.get("category", "")
+            if cat not in RECURRING_CATEGORIES and not any(k in title for k in RECURRING_FESTIVAL_KEYWORDS):
+                continue
+            sd = str(ev.get("startDate") or "")
+            ed = str(ev.get("endDate") or sd)
+            if len(sd) < 10:
+                continue
+            src_y = int(sd[:4])
+            if target_y <= src_y:
+                continue
+            key = (str(target_y), _norm_annual_key(title), ev.get("venue", ""))
+            if key in existing_keys:
+                continue
+            if "春節" in title and target_y in LUNAR_NEW_YEAR_TABLE:
+                new_start, new_end = LUNAR_NEW_YEAR_TABLE[target_y]
+            else:
+                match_wd = cat not in fixed_cats
+                new_start = _shift_date_year(sd, target_y, match_wd)
+                span_days = max(0, (date.fromisoformat(ed) - date.fromisoformat(sd)).days)
+                new_end = (date.fromisoformat(new_start) + timedelta(days=span_days)).isoformat()
+            if new_end < today_str or new_start > limit_str:
+                continue
+            cloned = dict(ev)
+            cloned["id"] = f"{ev_id}_yr{target_y}"
+            cloned["title"] = re.sub(r"20\d{2}年", f"{target_y}年", title)
+            cloned["startDate"] = new_start
+            cloned["endDate"] = new_end
+            cloned["statusNote"] = ev.get("statusNote") or "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
+            out.append(cloned)
+            existing_keys.add(key)
+    return out
+
 def main() -> None:
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(MASTER_PATH, "r", encoding="utf-8") as f:
@@ -441,6 +777,8 @@ def main() -> None:
     today_str = date.today().isoformat()
     limit_str = (date.today() + timedelta(days=400)).isoformat()
     feed_events = fetch_public_feeds(today_str, limit_str)
+    transport_alerts, infra_status = fetch_transport_and_road_disruptions(today_str)
+    feed_events.extend(transport_alerts)
 
     buckets = {r: [] for r in REGIONS}
     merged_map = {}
@@ -453,6 +791,8 @@ def main() -> None:
     cancelled_count = 0
     added_count = 0
     disaster_alert_count = 0
+
+    master_events = rollover_annual_events(master_events, today_str, limit_str)
 
     for source_idx, raw_list in enumerate([master_events, feed_events]):
         is_feed = source_idx == 1
@@ -528,10 +868,19 @@ def main() -> None:
         "cancelledCount": cancelled_count,
         "addedCount": added_count,
         "disasterAlertCount": disaster_alert_count,
+        "scope": "nationwide",
+        "regionsChecked": len(REGIONS),
         "outputCount": len(all_events),
     }
     with open(os.path.join(OUTPUT_DIR, "sync_report.json"), "w", encoding="utf-8") as f:
         json.dump(sync_report, f, ensure_ascii=False, indent=2)
+
+    rakuten_snapshot = fetch_rakuten_hotel_snapshots(today_str)
+    with open(os.path.join(OUTPUT_DIR, "infra_status.json"), "w", encoding="utf-8") as f:
+        json.dump(infra_status, f, ensure_ascii=False, indent=2)
+
+    with open(os.path.join(OUTPUT_DIR, "rakuten_hotels.json"), "w", encoding="utf-8") as f:
+        json.dump(rakuten_snapshot, f, ensure_ascii=False, indent=2)
 
     print(f"[{sync_report['checkedAt']}] Checked {checked_count}, fixed {fixed_count}, updated {updated_count}, disasters {disaster_alert_count}, output {len(all_events)} events across {len(REGIONS)} regions.")
 

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-10T07:23:44.899875+00:00",
+  "road": {
+    "status": "公式ポータル参照",
+    "items": [],
+    "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
+  },
+  "air": {
+    "status": "平常/特記なし",
+    "items": [],
+    "url": "https://www.ana.co.jp/fs/dom/jp/"
+  },
+  "rail": {
+    "status": "概ね平常",
+    "items": [],
+    "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
+  },
+  "ferry": {
+    "status": "平常運航",
+    "items": [],
+    "url": "https://www.snf.jp/category/operation/"
+  }
+}
