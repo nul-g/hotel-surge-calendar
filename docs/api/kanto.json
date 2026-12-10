@@ -1216,26 +1216,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_662555",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (茨城)",
-    "venue": "茨城内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 36.3418,
-    "lng": 140.4468,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-11",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_700999",
+    "id": "jma_extra_30871",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (神奈川)",
     "venue": "神奈川内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.4478,
@@ -1254,7 +1235,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_870544",
+    "id": "jma_extra_84097",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (東京)",
     "venue": "東京内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.6895,
@@ -1273,7 +1254,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_829862",
+    "id": "jma_extra_740803",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (千葉)",
     "venue": "千葉内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.6051,
@@ -1292,7 +1273,26 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_631708",
+    "id": "jma_extra_934505",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (茨城)",
+    "venue": "茨城内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 36.3418,
+    "lng": 140.4468,
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-11",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_434351",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (埼玉)",
     "venue": "埼玉内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.8574,
@@ -1311,7 +1311,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_496906",
+    "id": "jma_extra_270744",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (群馬)",
     "venue": "群馬内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.3912,
@@ -1330,7 +1330,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_812834",
+    "id": "jma_extra_268994",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (栃木)",
     "venue": "栃木内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.5657,
