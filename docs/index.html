@@ -5185,7 +5185,8 @@
     }).addTo(map);
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const ENABLE_GOOGLE_MAPS_API = false;
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 10000;
@@ -5385,6 +5386,10 @@
     }
 
     async function activateGoogleMap() {
+      if (!ENABLE_GOOGLE_MAPS_API) {
+        switchMapStyle('std', { skipSavePref: true });
+        return false;
+      }
       const cfg = loadGmapsConfig();
       const usage = syncGmapsUsageMonth();
 
@@ -6543,6 +6548,7 @@
     }
 
     // --- 楽天トラベル 空室検索API (バックグラウンド取得・ピーク反映専用) ---
+    const ENABLE_RAKUTEN_API = false;
     const RAKUTEN_STORAGE_KEY = 'hotel_surge_rakuten_keys_v1';
     const DEFAULT_RAKUTEN_APP_ID = '';
     const DEFAULT_RAKUTEN_ACCESS_KEY = '';
@@ -6587,7 +6593,7 @@
     }
 
     function getRakutenDayAdjustment(dateStr, lat, lng) {
-      if (!rakutenMarketSignal) return { scoreBoost: 0, surgePct: 0 };
+      if (!ENABLE_RAKUTEN_API || !rakutenMarketSignal) return { scoreBoost: 0, surgePct: 0 };
       const dist = haversineKm(lat, lng, rakutenMarketSignal.lat, rakutenMarketSignal.lng);
       if (dist > 35) return { scoreBoost: 0, surgePct: 0 };
       if (rakutenMarketSignal.checkinDate && rakutenMarketSignal.checkinDate !== dateStr) {
@@ -6623,6 +6629,7 @@
     }
 
     async function refreshRakutenMarketSignal(q = appliedQuery) {
+      if (!ENABLE_RAKUTEN_API) return;
       const checkin = state.rangeStart || TODAY_STR;
       const checkout = addDays(state.rangeEnd || checkin, 1);
       const radius = Math.min(3.0, Math.max(0.1, Number(q.radiusKm) || 3.0)).toFixed(1);
@@ -7152,6 +7159,14 @@
 
     // 起動時に月替わりチェック（翌月1日で自動復活）＆設定済みならGoogleマップ自動起動
     (function initGoogleMapsState() {
+      if (!ENABLE_GOOGLE_MAPS_API) {
+        const gBtn = document.getElementById('btn-map-google');
+        const gBar = document.getElementById('gmaps-remaining-bar');
+        if (gBtn) gBtn.classList.add('hidden');
+        if (gBar) gBar.classList.add('hidden');
+        switchMapStyle('std', { skipSavePref: true });
+        return;
+      }
       const cfg = loadGmapsConfig();
       const usage = syncGmapsUsageMonth();
       updateGmapsStatusUI();

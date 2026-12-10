@@ -615,7 +615,9 @@ RAKUTEN_HUBS = [
 
 
 def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
-    """楽天トラベル空室検索API (無料枠: RAKUTEN_APP_ID & RAKUTEN_ACCESS_KEY 設定時のみ実行)"""
+    """楽天トラベル空室検索API (ENABLE_RAKUTEN_API=true かつキー設定時のみ実行)"""
+    if os.environ.get("ENABLE_RAKUTEN_API", "false").strip().lower() != "true":
+        return {"updatedAt": datetime.utcnow().isoformat(), "enabled": False, "hubs": []}
     app_id = os.environ.get("RAKUTEN_APP_ID", "").strip()
     access_key = os.environ.get("RAKUTEN_ACCESS_KEY", "").strip()
     snapshot = {"updatedAt": datetime.now().isoformat(), "enabled": bool(app_id and access_key), "hubs": []}
