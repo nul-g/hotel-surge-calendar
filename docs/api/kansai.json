@@ -1,12 +1,12 @@
 [
   {
-    "id": "ev47",
+    "id": "ev47_yr2028",
     "title": "大学入学共通テスト 本試験 (京都・関西エリア)",
     "venue": "京都大学吉田キャンパス等・京都試験会場",
     "lat": 35.0262,
     "lng": 135.7808,
-    "startDate": "2027-01-16",
-    "endDate": "2027-01-17",
+    "startDate": "2028-01-15",
+    "endDate": "2028-01-16",
     "scale": 35000,
     "awayRate": 0.45,
     "isWideArea": true,
@@ -16,7 +16,7 @@
     "category": "入試",
     "hasTrafficRestriction": false,
     "status": "scheduled",
-    "statusNote": ""
+    "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
   },
   {
     "id": "ev51",
@@ -936,6 +936,25 @@
     "earlyStart": false,
     "hasTrafficRestriction": false,
     "time": "",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_49928",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (京都)",
+    "venue": "京都内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 35.0211,
+    "lng": 135.7556,
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
     "status": "scheduled",
     "statusNote": ""
   }
