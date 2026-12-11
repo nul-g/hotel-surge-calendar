@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-11T13:01:15.395961+00:00",
+  "checkedAt": "2026-12-11T14:42:33.385586+00:00",
   "road": {
-    "status": "公式ポータル参照",
+    "status": "監視中",
     "items": [],
     "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
   },
@@ -16,8 +16,13 @@
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
   },
   "ferry": {
-    "status": "平常運航",
-    "items": [],
+    "status": "1件検知",
+    "items": [
+      {
+        "title": "新日本海フェリー: 欠航・海上荒天・運休情報あり",
+        "url": "https://www.snf.jp/category/operation/"
+      }
+    ],
     "url": "https://www.snf.jp/category/operation/"
   }
 }
