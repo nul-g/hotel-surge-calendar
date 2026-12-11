@@ -285,7 +285,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_680489",
+    "id": "jma_extra_301789",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (高知)",
     "venue": "高知内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.5597,
@@ -304,7 +304,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_364203",
+    "id": "jma_extra_338693",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (愛媛)",
     "venue": "愛媛内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.8416,
@@ -323,7 +323,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_175893",
+    "id": "jma_extra_723112",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (大分)",
     "venue": "大分内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2382,
@@ -342,49 +342,11 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_548492",
+    "id": "jma_extra_989265",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山口)",
     "venue": "山口内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.1859,
     "lng": 131.4714,
-    "startDate": "2026-12-11",
-    "endDate": "2026-12-12",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_473449",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鳥取)",
-    "venue": "鳥取内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 35.5039,
-    "lng": 134.2377,
-    "startDate": "2026-12-11",
-    "endDate": "2026-12-12",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_998842",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (島根)",
-    "venue": "島根内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 35.4723,
-    "lng": 133.0505,
     "startDate": "2026-12-11",
     "endDate": "2026-12-12",
     "scale": 75000,
