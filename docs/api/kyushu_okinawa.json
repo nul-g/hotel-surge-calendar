@@ -133,13 +133,13 @@
     "statusNote": ""
   },
   {
-    "id": "ev46_yr2028",
+    "id": "ev46",
     "title": "大学入学共通テスト 本試験 (福岡・九州エリア)",
     "venue": "福岡市内・大学試験会場エリア",
     "lat": 33.5902,
     "lng": 130.4207,
-    "startDate": "2028-01-15",
-    "endDate": "2028-01-16",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-17",
     "scale": 18000,
     "awayRate": 0.4,
     "isWideArea": true,
@@ -149,7 +149,7 @@
     "category": "入試",
     "hasTrafficRestriction": false,
     "status": "scheduled",
-    "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
+    "statusNote": ""
   },
   {
     "id": "ev52",
@@ -1146,21 +1146,22 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_151691",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (沖縄)",
-    "venue": "沖縄内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 26.2124,
-    "lng": 127.6809,
-    "startDate": "2026-12-11",
-    "endDate": "2026-12-12",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
+    "id": "ev275",
+    "title": "第88回応用物理学会秋季学術講演会",
+    "venue": "熊本城ホールほか",
+    "lat": 32.8012,
+    "lng": 130.7035,
+    "startDate": "2027-09-13",
+    "endDate": "2027-09-17",
+    "scale": 8000,
+    "awayRate": 0.85,
+    "category": "学会・学術大会",
+    "source": "https://www.jsap.or.jp/jsap-meeting/future",
+    "trafficNote": "半導体関連需要で元々高稼働の熊本市街・熊本駅周辺が5日間完全満室級",
+    "isWideArea": false,
+    "earlyStart": false,
+    "hasTrafficRestriction": false,
+    "time": "",
     "status": "scheduled",
     "statusNote": ""
   }
