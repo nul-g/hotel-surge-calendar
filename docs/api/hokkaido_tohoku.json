@@ -1,12 +1,12 @@
 [
   {
-    "id": "ev48",
+    "id": "ev48_yr2028",
     "title": "大学入学共通テスト 本試験 (札幌・北海道エリア)",
     "venue": "北海道大学札幌キャンパス等・札幌試験会場",
     "lat": 43.0726,
     "lng": 141.3421,
-    "startDate": "2027-01-16",
-    "endDate": "2027-01-17",
+    "startDate": "2028-01-15",
+    "endDate": "2028-01-16",
     "scale": 16000,
     "awayRate": 0.55,
     "isWideArea": true,
@@ -16,16 +16,16 @@
     "category": "入試",
     "hasTrafficRestriction": false,
     "status": "scheduled",
-    "statusNote": ""
+    "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
   },
   {
-    "id": "ev49",
+    "id": "ev49_yr2028",
     "title": "大学入学共通テスト 本試験 (仙台・東北エリア)",
     "venue": "仙台市内・東北大学等試験会場エリア",
     "lat": 38.2601,
     "lng": 140.8824,
-    "startDate": "2027-01-16",
-    "endDate": "2027-01-17",
+    "startDate": "2028-01-15",
+    "endDate": "2028-01-16",
     "scale": 12000,
     "awayRate": 0.55,
     "isWideArea": true,
@@ -35,7 +35,7 @@
     "category": "入試",
     "hasTrafficRestriction": false,
     "status": "scheduled",
-    "statusNote": ""
+    "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
   },
   {
     "id": "ev56",
@@ -457,13 +457,13 @@
     "statusNote": ""
   },
   {
-    "id": "ev253",
+    "id": "ev253_yr2028",
     "title": "冬季大雪・空港/JR運休警戒期（新千歳・札幌圏）",
     "venue": "新千歳空港・札幌駅周辺",
     "lat": 42.7752,
     "lng": 141.6923,
-    "startDate": "2027-01-15",
-    "endDate": "2027-02-20",
+    "startDate": "2028-01-15",
+    "endDate": "2028-02-20",
     "scale": 12000,
     "awayRate": 0.55,
     "category": "気象・交通リスク",
@@ -474,16 +474,16 @@
     "earlyStart": false,
     "time": "",
     "status": "scheduled",
-    "statusNote": ""
+    "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）"
   },
   {
-    "id": "jma_extra_992440",
+    "id": "jma_extra_714538",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
     "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2688,
     "lng": 140.8721,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-11",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -496,13 +496,13 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_394793",
+    "id": "jma_extra_512457",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (青森)",
     "venue": "青森内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 40.8244,
     "lng": 140.74,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-11",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -515,13 +515,13 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_758177",
+    "id": "jma_extra_97262",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山形)",
     "venue": "山形内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2404,
     "lng": 140.3636,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-11",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -534,13 +534,13 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_329953",
+    "id": "ferry_disrupt_756662",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
     "lng": 140.9947,
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-11",
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-12",
     "scale": 6000,
     "awayRate": 0.7,
     "isWideArea": true,
