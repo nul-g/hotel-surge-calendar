@@ -4729,6 +4729,14 @@
       return `${formatFullDate(ev.startDate)} 〜 ${formatFullDate(ev.endDate)}`;
     }
 
+    function getEventSourceUrl(ev) {
+      if (ev && typeof ev.source === 'string' && /^https?:\/\//i.test(ev.source.trim())) {
+        return ev.source.trim();
+      }
+      const q = `${ev && ev.title ? ev.title : ''} ${ev && ev.venue ? ev.venue : ''}`.trim();
+      return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+    }
+
     function getEventTimeText(ev) {
       if (ev.time) return ev.time;
       const cat = ev.category || '';
@@ -5209,7 +5217,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -6167,6 +6175,7 @@
               <div>${areaTag}${stayBadge}<strong>${ev.title}</strong></div>
               <div style="color:#475569;">開催日: ${formatEventDateRange(ev)}</div>
               <div style="color:#475569;">開催時間: ${getEventTimeText(ev)}</div>
+              <div style="margin-top:4px;"><a href="${getEventSourceUrl(ev)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 7px;border-radius:4px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:10px;font-weight:600;text-decoration:none;">情報元リンク ↗</a></div>
             </div>`;
           }).join('');
 
@@ -6428,7 +6437,7 @@
                 <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
               </div>
               ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
-              ${item.ev.source ? `<div class="text-[10px] text-right"><a href="${item.ev.source}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">公式・情報元を見る ↗</a></div>` : ''}
+              <div class="mt-1 flex justify-end"><a href="${getEventSourceUrl(item.ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a></div>
             `;
             dayBody.appendChild(card);
           });
@@ -7120,7 +7129,7 @@
               <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
             </div>
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
-            ${item.ev.source ? `<div class="text-[10px] text-right"><a href="${item.ev.source}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">公式・情報元を見る ↗</a></div>` : ''}
+            <div class="mt-1 flex justify-end"><a href="${getEventSourceUrl(item.ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a></div>
           `;
           listWrap.appendChild(card);
         });
