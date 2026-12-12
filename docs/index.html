@@ -14,6 +14,32 @@
     .leaflet-container { font-family: inherit; }
     .cal-grid { user-select: none; -webkit-user-select: none; touch-action: pan-y; }
     .cal-day { transition: background-color 0.1s ease, color 0.1s ease; }
+    .cal-today-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+      padding-top: 1px;
+      border-radius: 9999px;
+      background-color: #10b981;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+      font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+    .cal-today-badge > span {
+      display: block;
+      line-height: 1;
+    }
     input[type="range"] { touch-action: pan-x; cursor: pointer; height: 28px; }
       .cal-day {
       -webkit-touch-callout: none;
@@ -6998,7 +7024,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -7653,14 +7679,6 @@
         }
         if (tipParts.length > 0) cell.title = tipParts.join('\n');
 
-        if (dateStr === TODAY_STR) {
-          const todayBarWrap = document.createElement('span');
-          todayBarWrap.className = 'absolute top-1 left-1/2 -translate-x-1/2 flex items-center justify-center w-[68%] h-1 pointer-events-none';
-          todayBarWrap.title = '今日 (現在の日付)';
-          todayBarWrap.innerHTML = '<span class="animate-ping absolute inline-flex w-full h-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex w-full h-1 rounded-full bg-emerald-500"></span>';
-          cell.appendChild(todayBarWrap);
-        }
-
         if (isFirstOfMonth) {
           const mLabel = document.createElement('span');
           mLabel.className = 'text-[9px] leading-none opacity-80 mb-0.5';
@@ -7669,8 +7687,16 @@
         }
 
         const numSpan = document.createElement('span');
-        numSpan.className = 'leading-none';
-        numSpan.textContent = String(dayNum);
+        if (dateStr === TODAY_STR) {
+          numSpan.className = 'cal-today-badge';
+          numSpan.title = '今日 (現在の日付)';
+          const innerNum = document.createElement('span');
+          innerNum.textContent = String(dayNum);
+          numSpan.appendChild(innerNum);
+        } else {
+          numSpan.className = 'leading-none';
+          numSpan.textContent = String(dayNum);
+        }
         cell.appendChild(numSpan);
 
         const shortHoliday = getShortHolidayName(holidayName);
@@ -8816,18 +8842,92 @@
       return raw;
     }
 
+    const JALAN_PREF_TABLE = [
+      { cd: '010000', keys: ['北海道', '札幌', '函館', '旭川', '小樽', '帯広', '釧路', '千歳'], lat: 43.0642, lng: 141.3469 },
+      { cd: '020000', keys: ['青森', '弘前', '八戸'], lat: 40.8244, lng: 140.7400 },
+      { cd: '030000', keys: ['岩手', '盛岡'], lat: 39.7036, lng: 141.1527 },
+      { cd: '040000', keys: ['宮城', '仙台'], lat: 38.2688, lng: 140.8721 },
+      { cd: '050000', keys: ['秋田'], lat: 39.7186, lng: 140.1024 },
+      { cd: '060000', keys: ['山形'], lat: 38.2404, lng: 140.3636 },
+      { cd: '070000', keys: ['福島', '郡山', 'いわき'], lat: 37.7503, lng: 140.4676 },
+      { cd: '080000', keys: ['茨城', '水戸', 'つくば'], lat: 36.3418, lng: 140.4468 },
+      { cd: '090000', keys: ['栃木', '宇都宮', '日光', '那須'], lat: 36.5657, lng: 139.8836 },
+      { cd: '100000', keys: ['群馬', '前橋', '高崎', '草津'], lat: 36.3907, lng: 139.0604 },
+      { cd: '110000', keys: ['埼玉', '大宮', 'さいたま', '所沢'], lat: 35.8570, lng: 139.6489 },
+      { cd: '120000', keys: ['千葉', '幕張', '舞浜', '成田', '船橋'], lat: 35.6051, lng: 140.1233 },
+      { cd: '130000', keys: ['東京', '新宿', '渋谷', '品川', '池袋', '銀座', '丸の内', '秋葉原', '上野', '有明', 'お台場', '羽田', '立川', '調布'], lat: 35.6895, lng: 139.6917 },
+      { cd: '140000', keys: ['神奈川', '横浜', '川崎', '新横浜', 'みなとみらい', '箱根', '鎌倉'], lat: 35.4478, lng: 139.6425 },
+      { cd: '150000', keys: ['新潟', '長岡'], lat: 37.9026, lng: 139.0231 },
+      { cd: '160000', keys: ['富山'], lat: 36.6953, lng: 137.2113 },
+      { cd: '170000', keys: ['石川', '金沢'], lat: 36.5947, lng: 136.6256 },
+      { cd: '180000', keys: ['福井'], lat: 36.0652, lng: 136.2216 },
+      { cd: '190000', keys: ['山梨', '甲府', '河口湖'], lat: 35.6642, lng: 138.5684 },
+      { cd: '200000', keys: ['長野', '松本', '軽井沢'], lat: 36.6513, lng: 138.1810 },
+      { cd: '210000', keys: ['岐阜', '高山'], lat: 35.3912, lng: 136.7223 },
+      { cd: '220000', keys: ['静岡', '浜松', '熱海', '伊豆'], lat: 34.9769, lng: 138.3831 },
+      { cd: '230000', keys: ['愛知', '名古屋', '栄', '名駅', '常滑'], lat: 35.1802, lng: 136.9066 },
+      { cd: '240000', keys: ['三重', '津', '伊勢', '鈴鹿'], lat: 34.7303, lng: 136.5086 },
+      { cd: '250000', keys: ['滋賀', '大津'], lat: 35.0045, lng: 135.8686 },
+      { cd: '260000', keys: ['京都', '烏丸', '河原町'], lat: 35.0214, lng: 135.7556 },
+      { cd: '270000', keys: ['大阪', '梅田', '難波', 'なんば', '心斎橋', '新大阪', '天王寺', '舞洲'], lat: 34.6863, lng: 135.5200 },
+      { cd: '280000', keys: ['兵庫', '神戸', '三宮', '姫路', '有馬'], lat: 34.6913, lng: 135.1830 },
+      { cd: '290000', keys: ['奈良'], lat: 34.6853, lng: 135.8327 },
+      { cd: '300000', keys: ['和歌山', '白浜'], lat: 34.2260, lng: 135.1675 },
+      { cd: '310000', keys: ['鳥取'], lat: 35.5039, lng: 134.2377 },
+      { cd: '320000', keys: ['島根', '松江', '出雲'], lat: 35.4723, lng: 133.0505 },
+      { cd: '330000', keys: ['岡山', '倉敷'], lat: 34.6618, lng: 133.9344 },
+      { cd: '340000', keys: ['広島', '宮島', '福山'], lat: 34.3966, lng: 132.4596 },
+      { cd: '350000', keys: ['山口', '下関'], lat: 34.1861, lng: 131.4705 },
+      { cd: '360000', keys: ['徳島'], lat: 34.0658, lng: 134.5593 },
+      { cd: '370000', keys: ['香川', '高松'], lat: 34.3401, lng: 134.0434 },
+      { cd: '380000', keys: ['愛媛', '松山'], lat: 33.8416, lng: 132.7654 },
+      { cd: '390000', keys: ['高知'], lat: 33.5597, lng: 133.5311 },
+      { cd: '400000', keys: ['福岡', '博多', '天神', '小倉', '北九州', '久留米'], lat: 33.6064, lng: 130.4183 },
+      { cd: '410000', keys: ['佐賀', '鳥栖'], lat: 33.2494, lng: 130.2988 },
+      { cd: '420000', keys: ['長崎', '佐世保'], lat: 32.7448, lng: 129.8738 },
+      { cd: '430000', keys: ['熊本'], lat: 32.7898, lng: 130.7417 },
+      { cd: '440000', keys: ['大分', '別府', '湯布院', '由布'], lat: 33.2382, lng: 131.6126 },
+      { cd: '450000', keys: ['宮崎'], lat: 31.9111, lng: 131.4239 },
+      { cd: '460000', keys: ['鹿児島', '奄美'], lat: 31.5602, lng: 130.5581 },
+      { cd: '470000', keys: ['沖縄', '那覇', '宜野湾', '石垣', '宮古'], lat: 26.2124, lng: 127.6809 }
+    ];
+
+    function getJalanKenCd(q, areaQuery) {
+      const text = `${(q && q.locName) || ''} ${areaQuery || ''}`;
+      for (const pref of JALAN_PREF_TABLE) {
+        if (pref.keys.some(k => text.includes(k))) return pref.cd;
+      }
+      if (q && Number.isFinite(q.lat) && Number.isFinite(q.lng)) {
+        let bestCd = '130000';
+        let bestDist = Infinity;
+        for (const pref of JALAN_PREF_TABLE) {
+          const d = haversineKm(q.lat, q.lng, pref.lat, pref.lng);
+          if (d < bestDist) {
+            bestDist = d;
+            bestCd = pref.cd;
+          }
+        }
+        return bestCd;
+      }
+      return '130000';
+    }
+
     function buildHotelSearchLinksHtml(checkInStr, checkOutStr, q) {
       const areaQuery = extractHotelSearchAreaName(q);
       const [y1, m1, d1] = checkInStr.split('-').map(n => parseInt(n, 10));
       const [y2, m2, d2] = checkOutStr.split('-').map(n => parseInt(n, 10));
+      const stayCount = Math.max(1, Math.round((new Date(checkOutStr + 'T00:00:00') - new Date(checkInStr + 'T00:00:00')) / 86400000));
+      const jalanKenCd = getJalanKenCd(q, areaQuery);
       const googleHotelsUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(checkInStr)}&checkout=${encodeURIComponent(checkOutStr)}&adults=1&hl=ja&gl=jp`;
       const rakutenUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${y1}&f_tuki1=${m1}&f_hi1=${d1}&f_nen2=${y2}&f_tuki2=${m2}&f_hi2=${d2}&f_otona_su=1&f_heya_su=1`;
+      const jalanUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanKenCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&stayCount=${stayCount}&adultNum=1&roomCount=1&distCd=01`;
       return `
         <div class="pt-2 mt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${areaQuery} · ${checkInStr}〜${checkOutStr})</span>
           <div class="flex flex-wrap items-center gap-1.5">
             <a href="${googleHotelsUrl}" target="_blank" rel="noopener noreferrer" class="source-link-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">Googleホテル ↗</a>
             <a href="${rakutenUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">楽天トラベル ↗</a>
+            <a href="${jalanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">じゃらん ↗</a>
           </div>
         </div>
       `;
