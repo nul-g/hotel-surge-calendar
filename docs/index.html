@@ -9169,7 +9169,7 @@
     // 最初だけ自分の位置情報を1回取得
     fetchInitialMyLocation(true);
 
-    // 30分に1回、バックグラウンドで最新JSON（イベント・インフラ・楽天相場）を再取得
+    // 1時間に1回、バックグラウンドで最新JSON（イベント・インフラ・楽天相場）を再取得
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
       setInterval(() => {
         if (document.hidden || refreshStatus === 'loading') return;
@@ -9177,7 +9177,7 @@
         rakutenLastFetchKey = '';
         loadInfraStatusSnapshot();
         applyCurrentQuery(false, { backgroundSync: true });
-      }, 30 * 60 * 1000);
+      }, 60 * 60 * 1000);
     }
 
     // ダークモード切替＆状態保存（未保存時はiPhone等のOS設定に自動追従）
