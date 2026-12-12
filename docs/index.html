@@ -21130,15 +21130,175 @@
 
     // 全国座標からホテル供給キャパシティ定数 C を自動推定
     const MAJOR_METRO_HUBS = [
-      { name: '東京23区', lat: 35.6812, lng: 139.7671, r: 25, c: 2.0 },
-      { name: '大阪中心部', lat: 34.6937, lng: 135.5023, r: 18, c: 2.5 },
-      { name: '名古屋中心部', lat: 35.1709, lng: 136.8815, r: 15, c: 3.5 },
-      { name: '福岡都市圏', lat: 33.5902, lng: 130.4207, r: 18, c: 4.0 },
-      { name: '札幌中心部', lat: 43.0687, lng: 141.3508, r: 15, c: 4.0 },
-      { name: '京都中心部', lat: 35.0116, lng: 135.7681, r: 12, c: 4.0 },
-      { name: '仙台中心部', lat: 38.2601, lng: 140.8824, r: 12, c: 4.5 },
-      { name: '広島中心部', lat: 34.3977, lng: 132.4754, r: 12, c: 4.5 }
+      { name: '東京23区', lat: 35.6812, lng: 139.7671, r: 25, c: 2.0, roomsK: 160, basePriceYen: 12500 },
+      { name: '大阪中心部', lat: 34.6937, lng: 135.5023, r: 18, c: 2.5, roomsK: 85, basePriceYen: 10000 },
+      { name: '名古屋中心部', lat: 35.1709, lng: 136.8815, r: 15, c: 3.5, roomsK: 38, basePriceYen: 9000 },
+      { name: '福岡都市圏', lat: 33.5902, lng: 130.4207, r: 18, c: 4.0, roomsK: 36, basePriceYen: 9000 },
+      { name: '札幌中心部', lat: 43.0687, lng: 141.3508, r: 15, c: 4.0, roomsK: 34, basePriceYen: 9500 },
+      { name: '京都中心部', lat: 35.0116, lng: 135.7681, r: 12, c: 4.0, roomsK: 45, basePriceYen: 11000 },
+      { name: '仙台中心部', lat: 38.2601, lng: 140.8824, r: 12, c: 4.5, roomsK: 18, basePriceYen: 8500 },
+      { name: '広島中心部', lat: 34.3977, lng: 132.4754, r: 12, c: 4.5, roomsK: 16, basePriceYen: 8500 }
     ];
+
+    // 47都道府県の都市規模・鉄道/高速道路インフラプロファイル
+    const PREF_INFRA_47 = [
+      { name: '北海道', lat: 43.0642, lng: 141.3469, c: 5.5, rail: 0.55, car: 0.90, island: false, roomsK: 24, basePriceYen: 8500 },
+      { name: '青森', lat: 40.8244, lng: 140.7400, c: 6.8, rail: 0.45, car: 0.85, island: false, roomsK: 7, basePriceYen: 7000 },
+      { name: '岩手', lat: 39.7036, lng: 141.1527, c: 6.8, rail: 0.45, car: 0.85, island: false, roomsK: 7, basePriceYen: 7000 },
+      { name: '宮城', lat: 38.2688, lng: 140.8721, c: 4.8, rail: 0.72, car: 0.80, island: false, roomsK: 18, basePriceYen: 8500 },
+      { name: '秋田', lat: 39.7186, lng: 140.1024, c: 7.2, rail: 0.38, car: 0.88, island: false, roomsK: 5, basePriceYen: 6800 },
+      { name: '山形', lat: 38.2404, lng: 140.3636, c: 7.0, rail: 0.42, car: 0.88, island: false, roomsK: 5.5, basePriceYen: 7000 },
+      { name: '福島', lat: 37.7503, lng: 140.4676, c: 6.2, rail: 0.52, car: 0.85, island: false, roomsK: 9, basePriceYen: 7200 },
+      { name: '茨城', lat: 36.3418, lng: 140.4468, c: 5.8, rail: 0.60, car: 0.85, island: false, roomsK: 10, basePriceYen: 7500 },
+      { name: '栃木', lat: 36.5657, lng: 139.8836, c: 5.6, rail: 0.62, car: 0.85, island: false, roomsK: 10, basePriceYen: 7800 },
+      { name: '群馬', lat: 36.3912, lng: 139.0609, c: 5.8, rail: 0.58, car: 0.88, island: false, roomsK: 9, basePriceYen: 7500 },
+      { name: '埼玉', lat: 35.8574, lng: 139.6489, c: 3.4, rail: 0.92, car: 0.65, island: false, roomsK: 14, basePriceYen: 8500 },
+      { name: '千葉', lat: 35.6051, lng: 140.1233, c: 3.4, rail: 0.90, car: 0.68, island: false, roomsK: 26, basePriceYen: 9500 },
+      { name: '東京', lat: 35.6895, lng: 139.6917, c: 2.2, rail: 1.00, car: 0.45, island: false, roomsK: 160, basePriceYen: 12500 },
+      { name: '神奈川', lat: 35.4478, lng: 139.6425, c: 2.8, rail: 0.96, car: 0.55, island: false, roomsK: 28, basePriceYen: 10000 },
+      { name: '新潟', lat: 37.9026, lng: 139.0236, c: 5.8, rail: 0.55, car: 0.85, island: false, roomsK: 10, basePriceYen: 7500 },
+      { name: '富山', lat: 36.6953, lng: 137.2113, c: 6.4, rail: 0.55, car: 0.85, island: false, roomsK: 6.5, basePriceYen: 7500 },
+      { name: '石川', lat: 36.5947, lng: 136.6256, c: 5.4, rail: 0.60, car: 0.82, island: false, roomsK: 11, basePriceYen: 8800 },
+      { name: '福井', lat: 36.0652, lng: 136.2216, c: 6.6, rail: 0.52, car: 0.85, island: false, roomsK: 5.5, basePriceYen: 7500 },
+      { name: '山梨', lat: 35.6642, lng: 138.5684, c: 6.5, rail: 0.48, car: 0.88, island: false, roomsK: 6, basePriceYen: 8000 },
+      { name: '長野', lat: 36.6513, lng: 138.1810, c: 6.2, rail: 0.50, car: 0.88, island: false, roomsK: 10, basePriceYen: 8200 },
+      { name: '岐阜', lat: 35.3912, lng: 136.7223, c: 5.8, rail: 0.62, car: 0.85, island: false, roomsK: 8, basePriceYen: 7600 },
+      { name: '静岡', lat: 34.9769, lng: 138.3831, c: 5.0, rail: 0.70, car: 0.82, island: false, roomsK: 14, basePriceYen: 8000 },
+      { name: '愛知', lat: 35.1802, lng: 136.9066, c: 3.5, rail: 0.88, car: 0.72, island: false, roomsK: 38, basePriceYen: 9000 },
+      { name: '三重', lat: 34.7303, lng: 136.5086, c: 6.0, rail: 0.58, car: 0.85, island: false, roomsK: 8, basePriceYen: 7500 },
+      { name: '滋賀', lat: 35.0045, lng: 135.8686, c: 5.4, rail: 0.74, car: 0.80, island: false, roomsK: 8, basePriceYen: 8000 },
+      { name: '京都', lat: 35.0211, lng: 135.7556, c: 3.8, rail: 0.88, car: 0.62, island: false, roomsK: 45, basePriceYen: 11000 },
+      { name: '大阪', lat: 34.6863, lng: 135.5200, c: 2.5, rail: 0.98, car: 0.50, island: false, roomsK: 85, basePriceYen: 10000 },
+      { name: '兵庫', lat: 34.6913, lng: 135.1830, c: 3.6, rail: 0.88, car: 0.65, island: false, roomsK: 24, basePriceYen: 9200 },
+      { name: '奈良', lat: 34.6853, lng: 135.8327, c: 5.5, rail: 0.74, car: 0.75, island: false, roomsK: 6, basePriceYen: 8200 },
+      { name: '和歌山', lat: 34.2260, lng: 135.1675, c: 6.8, rail: 0.42, car: 0.85, island: false, roomsK: 5.5, basePriceYen: 7500 },
+      { name: '鳥取', lat: 35.5039, lng: 134.2377, c: 7.4, rail: 0.30, car: 0.90, island: false, roomsK: 4, basePriceYen: 6800 },
+      { name: '島根', lat: 35.4723, lng: 133.0505, c: 7.4, rail: 0.30, car: 0.90, island: false, roomsK: 4.5, basePriceYen: 7000 },
+      { name: '岡山', lat: 34.6618, lng: 133.9344, c: 5.2, rail: 0.68, car: 0.82, island: false, roomsK: 10, basePriceYen: 7800 },
+      { name: '広島', lat: 34.3966, lng: 132.4596, c: 4.6, rail: 0.72, car: 0.78, island: false, roomsK: 16, basePriceYen: 8500 },
+      { name: '山口', lat: 34.1859, lng: 131.4714, c: 6.2, rail: 0.52, car: 0.85, island: false, roomsK: 7, basePriceYen: 7200 },
+      { name: '徳島', lat: 34.0658, lng: 134.5593, c: 7.0, rail: 0.32, car: 0.90, island: false, roomsK: 4.5, basePriceYen: 7200 },
+      { name: '香川', lat: 34.3401, lng: 134.0434, c: 6.0, rail: 0.55, car: 0.85, island: false, roomsK: 7, basePriceYen: 7800 },
+      { name: '愛媛', lat: 33.8416, lng: 132.7657, c: 6.2, rail: 0.45, car: 0.85, island: false, roomsK: 7.5, basePriceYen: 7500 },
+      { name: '高知', lat: 33.5597, lng: 133.5311, c: 7.2, rail: 0.32, car: 0.90, island: false, roomsK: 4.5, basePriceYen: 7200 },
+      { name: '福岡', lat: 33.6064, lng: 130.4183, c: 3.8, rail: 0.86, car: 0.70, island: false, roomsK: 36, basePriceYen: 9000 },
+      { name: '佐賀', lat: 33.2494, lng: 130.2988, c: 6.8, rail: 0.48, car: 0.88, island: false, roomsK: 4.5, basePriceYen: 6800 },
+      { name: '長崎', lat: 32.7448, lng: 129.8737, c: 6.0, rail: 0.50, car: 0.82, island: false, roomsK: 8, basePriceYen: 7800 },
+      { name: '熊本', lat: 32.7898, lng: 130.7417, c: 5.6, rail: 0.56, car: 0.85, island: false, roomsK: 10, basePriceYen: 7800 },
+      { name: '大分', lat: 33.2382, lng: 131.6126, c: 6.2, rail: 0.46, car: 0.85, island: false, roomsK: 9, basePriceYen: 7600 },
+      { name: '宮崎', lat: 31.9111, lng: 131.4239, c: 6.8, rail: 0.35, car: 0.90, island: false, roomsK: 6, basePriceYen: 7000 },
+      { name: '鹿児島', lat: 31.5602, lng: 130.5581, c: 6.0, rail: 0.48, car: 0.85, island: false, roomsK: 10, basePriceYen: 7500 },
+      { name: '沖縄', lat: 26.2124, lng: 127.6809, c: 5.2, rail: 0.30, car: 0.88, island: true, roomsK: 35, basePriceYen: 10500 }
+    ];
+
+    const SHINKANSEN_STATIONS = [
+      [35.6812, 139.7671], [35.6285, 139.7388], [35.5075, 139.6176], [35.2562, 139.1554],
+      [35.1032, 139.0777], [35.1264, 138.9107], [34.9717, 138.3891], [34.7037, 137.7347],
+      [34.7629, 137.3819], [35.1709, 136.8815], [35.3158, 136.2896], [34.9858, 135.7588],
+      [34.7335, 135.5003], [34.7064, 135.1956], [34.8271, 134.6908], [34.6662, 133.9185],
+      [34.4892, 133.3612], [34.3977, 132.4754], [34.0928, 131.3944], [33.8868, 130.8826],
+      [33.5902, 130.4207], [33.3702, 130.4912], [33.3198, 130.5211], [32.7905, 130.6889],
+      [31.5838, 130.5416], [35.9063, 139.6237], [36.5591, 139.8984], [37.3982, 140.3886],
+      [37.7549, 140.4592], [38.2601, 140.8824], [39.7016, 141.1362], [40.5096, 141.4312],
+      [40.8275, 140.6934], [41.9045, 140.6484], [36.3220, 139.0127], [36.6431, 138.1886],
+      [36.7014, 137.2131], [36.5781, 136.6482], [36.0613, 136.2233], [35.6451, 136.0764],
+      [37.9122, 139.0614], [38.2486, 140.3276], [39.7172, 140.1296], [32.7524, 129.8705]
+    ];
+
+    function getNearestPrefInfra(lat, lng) {
+      let best = PREF_INFRA_47[0];
+      let bestDist = Infinity;
+      for (const p of PREF_INFRA_47) {
+        const d = haversineKm(lat, lng, p.lat, p.lng);
+        if (d < bestDist) {
+          bestDist = d;
+          best = p;
+        }
+      }
+      return best;
+    }
+
+    function isNearShinkansen(lat, lng, maxKm = 12) {
+      return SHINKANSEN_STATIONS.some(st => haversineKm(lat, lng, st[0], st[1]) <= maxKm);
+    }
+
+    function evaluateAccessRoute(hotelLat, hotelLng, evLat, evLng, ev, distKm) {
+      if (distKm <= 10) {
+        return { mode: 'local', label: '徒歩・市内交通', factor: 1.00 };
+      }
+      const hPref = getNearestPrefInfra(hotelLat, hotelLng);
+      const ePref = getNearestPrefInfra(evLat, evLng);
+      // 海峡・離島分断（沖縄本島と先島諸島など、島嶼間・本土離島間の海路/空路制約）
+      const crossesSea = (hPref.island !== ePref.island) || (hPref.island && distKm > 60);
+      if (crossesSea) {
+        return { mode: 'sea_air', label: '空路・フェリー連絡', factor: 0.15 };
+      }
+      // 双方とも新幹線駅12km圏内で直結
+      if (isNearShinkansen(hotelLat, hotelLng, 12) && isNearShinkansen(evLat, evLng, 12)) {
+        return { mode: 'shinkansen', label: '新幹線直結', factor: 1.10 };
+      }
+      const avgRail = (hPref.rail + ePref.rail) / 2;
+      if (avgRail >= 0.80) {
+        return {
+          mode: 'metro_rail',
+          label: '都市快速・私鉄特急',
+          factor: distKm <= 25 ? 0.90 : 0.75
+        };
+      }
+      if (avgRail >= 0.50 || ev.earlyStart) {
+        return {
+          mode: 'highway_car',
+          label: ev.earlyStart ? '早朝・高速道路車移動' : '幹線鉄道・高速道路',
+          factor: distKm <= 30 ? (ev.earlyStart ? 0.70 : 0.60) : 0.40
+        };
+      }
+      return {
+        mode: 'rural_local',
+        label: 'ローカル線・一般道',
+        factor: distKm <= 25 ? 0.45 : 0.25
+      };
+    }
+
+    function estimateBaseHotelPrice(lat, lng) {
+      for (const hub of MAJOR_METRO_HUBS) {
+        if (haversineKm(lat, lng, hub.lat, hub.lng) <= hub.r) {
+          return { priceYen: hub.basePriceYen || 9000, label: hub.name };
+        }
+      }
+      const pref = getNearestPrefInfra(lat, lng);
+      return { priceYen: pref.basePriceYen || 7500, label: `${pref.name}エリア` };
+    }
+
+    function getLiveRakutenHubSignal(lat, lng) {
+      if (!rakutenHubSnapshot || !rakutenHubSnapshot.enabled || !Array.isArray(rakutenHubSnapshot.hubs)) return null;
+      let nearest = null;
+      let bestDist = Infinity;
+      rakutenHubSnapshot.hubs.forEach(h => {
+        const d = haversineKm(lat, lng, h.lat, h.lng);
+        if (d < bestDist) { bestDist = d; nearest = h; }
+      });
+      return (nearest && bestDist <= 30) ? { ...nearest, distKm: bestDist } : null;
+    }
+
+    function buildVenueHotelLinks(ev, stayInStr) {
+      const stayOutStr = addDays(stayInStr, 1);
+      const qVenue = encodeURIComponent(`${ev.venue || ev.title} ホテル`);
+      const gUrl = `https://www.google.com/travel/hotels?q=${qVenue}&dates=${stayInStr}_${stayOutStr}`;
+      const [y1, m1, d1] = stayInStr.split('-');
+      const [y2, m2, d2] = stayOutStr.split('-');
+      const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(ev.venue || ev.title)}&f_nen1=${y1}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${y2}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1`;
+      return { gUrl, rUrl };
+    }
+
+    function estimateVenueHotelCapacity(lat, lng) {
+      for (const hub of MAJOR_METRO_HUBS) {
+        if (haversineKm(lat, lng, hub.lat, hub.lng) <= hub.r) {
+          return { roomsK: hub.roomsK, label: hub.name };
+        }
+      }
+      const pref = getNearestPrefInfra(lat, lng);
+      return { roomsK: pref.roomsK || 8, label: `${pref.name}エリア` };
+    }
 
     function estimateCityFactor(lat, lng) {
       for (const hub of MAJOR_METRO_HUBS) {
@@ -21146,7 +21306,8 @@
           return { c: hub.c, label: hub.name };
         }
       }
-      return { c: 7.5, label: '地方・観光地モデル' };
+      const pref = getNearestPrefInfra(lat, lng);
+      return { c: pref.c, label: `${pref.name}エリアモデル` };
     }
 
     // マップの指定範囲（座標・半径）とカレンダー時期（繁忙期・連休）から定数Cを自動調整
@@ -21169,11 +21330,20 @@
       return Math.round(Math.max(1.5, Math.min(9.0, adjusted)) * 10) / 10;
     }
 
-    function getDistanceWeight(km, radiusKm) {
-      if (km > radiusKm) return 0;
-      if (km <= radiusKm * 0.35) return 1.0;
-      if (km <= radiusKm * 0.70) return 0.8;
-      return 0.6;
+    function getDistanceWeight(km, radiusKm, isWideArea = false) {
+      const limit = isWideArea ? Math.max(radiusKm, 40) : radiusKm;
+      if (km > limit) return 0;
+      if (isWideArea) {
+        if (km <= 10) return 1.0;
+        if (km <= 20) return 0.70;
+        if (km <= 35) return 0.40;
+        if (km <= 50) return 0.20;
+        return 0.10;
+      }
+      if (km <= 10) return 1.0;
+      if (km <= 20) return 0.55;
+      if (km <= 35) return 0.25;
+      return 0.10;
     }
 
     // 2027年・2028年 国民の祝日・休日（内閣府公表値）
@@ -21470,6 +21640,7 @@
 
     function evaluateSingleDay(dateStr, q = appliedQuery) {
       const matched = [];
+      const cal = getCalendarFactor(dateStr);
       const { evalStartStr: viewStart, monthLastStr: viewEnd } = getViewingMonthRange(state.monthOffset);
       EVENTS.forEach(ev => {
         if (ev.status === 'cancelled' || ev.status === '中止') return;
@@ -21486,18 +21657,30 @@
 
         const rel = getStayRelation(dateStr, ev);
         if (!rel) return;
-        const wDist = ev.isWideArea ? 0.9 : getDistanceWeight(distKm, q.radiusKm);
-        const demandK = baseAwayDemandK * rel.weight * wDist;
-        matched.push({ ev, distKm, rel, wDist, demandK, dateStr });
+        const wDist = getDistanceWeight(distKm, q.radiusKm, Boolean(ev.isWideArea));
+        const access = evaluateAccessRoute(q.lat, q.lng, ev.lat, ev.lng, ev, distKm);
+        const venueCap = estimateVenueHotelCapacity(ev.lat, ev.lng);
+        const freeRate = cal.factor >= 1.25 ? 0.22 : 0.35;
+        const venueFreeK = Math.max(1.0, venueCap.roomsK * freeRate);
+        const overflowRatio = baseAwayDemandK / venueFreeK;
+        const spillover = distKm <= 10
+          ? 1.00
+          : Math.max(0.15, Math.min(1.00, 0.15 + 0.85 * Math.min(1.0, overflowRatio / 1.5)));
+        const demandK = baseAwayDemandK * rel.weight * wDist * access.factor * spillover;
+        matched.push({ ev, distKm, rel, wDist, access, venueRoomsK: venueCap.roomsK, spillover, demandK, dateStr });
       });
 
       matched.sort((a, b) => b.demandK - a.demandK);
       const baseDemand = matched.reduce((acc, item) => acc + item.demandK, 0);
-      const overlapMult = matched.length > 1 ? (1 + 0.15 * (matched.length - 1)) : 1.0;
+      const sigCount = matched.filter(item => item.demandK >= 0.8).length;
+      const overlapMult = sigCount > 1 ? Math.min(1.45, 1 + 0.08 * (sigCount - 1)) : 1.0;
       const totalDemand = baseDemand * overlapMult;
-      const cal = getCalendarFactor(dateStr);
-      const autoC = getAutoCityFactor(q.lat, q.lng, q.radiusKm, dateStr);
-      const rawScore = totalDemand * cal.factor * autoC;
+      const weightedCitySum = matched.reduce((acc, item) => {
+        const effR = Math.max(q.radiusKm, Math.min(50, Math.round(item.distKm)));
+        const itemC = getAutoCityFactor(q.lat, q.lng, effR, dateStr);
+        return acc + item.demandK * itemC;
+      }, 0);
+      const rawScore = weightedCitySum * overlapMult * cal.factor;
       const eventOnlyScore = Math.min(100, Math.round(rawScore));
       const ext = evaluateExternalFactors(dateStr, q.lat, q.lng, eventOnlyScore);
       const score = Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0));
@@ -21548,7 +21731,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22725,12 +22908,44 @@
           const dExt = de.ext || evaluateExternalFactors(de.dateStr, q.lat, q.lng, de.score);
           const extBox = document.createElement('div');
           extBox.className = 'text-[11px] text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 space-y-0.5';
+          const ptBase = estimateBaseHotelPrice(q.lat, q.lng);
+          const ptEstYen = Math.round(ptBase.priceYen * (1 + dExt.totalSurgePct / 100));
+          const ptLive = getLiveRakutenHubSignal(q.lat, q.lng);
+          let venueCmpHtml = '';
+          if (sortedMatched.length > 0) {
+            const topItem = sortedMatched[0];
+            const vBase = estimateBaseHotelPrice(topItem.ev.lat, topItem.ev.lng);
+            const vDirectDemandK = (topItem.ev.scale / 1000) * topItem.ev.awayRate * topItem.rel.weight;
+            const vAutoC = getAutoCityFactor(topItem.ev.lat, topItem.ev.lng, 6, de.dateStr);
+            const vScore = Math.min(100, Math.round(vDirectDemandK * de.cal.factor * vAutoC));
+            const vExt = evaluateExternalFactors(de.dateStr, topItem.ev.lat, topItem.ev.lng, vScore);
+            const vEstYen = Math.round(vBase.priceYen * (1 + vExt.totalSurgePct / 100));
+            const vLive = getLiveRakutenHubSignal(topItem.ev.lat, topItem.ev.lng);
+            const vLiveText = (vLive && vLive.avgMinCharge)
+              ? ` <span class="text-emerald-700 font-semibold">(楽天実勢¥${vLive.avgMinCharge.toLocaleString('ja-JP')}${vLive.deviationPct != null ? ` / 標準比${vLive.deviationPct >= 0 ? '+' : ''}${vLive.deviationPct}%` : ''})</span>`
+              : '';
+            venueCmpHtml = `
+              <div class="p-1.5 rounded bg-white border border-slate-200">
+                <div class="text-[10px] text-slate-500">会場付近 (${topItem.ev.venue.slice(0, 14)}${topItem.ev.venue.length > 14 ? '…' : ''})</div>
+                <div class="font-semibold text-slate-800">標準¥${vBase.priceYen.toLocaleString('ja-JP')} → 想定¥${vEstYen.toLocaleString('ja-JP')} <span class="text-rose-700">(+${vExt.totalSurgePct}%)</span>${vLiveText}</div>
+              </div>`;
+          }
+          const ptLiveText = (ptLive && ptLive.avgMinCharge)
+            ? ` <span class="text-emerald-700 font-semibold">(楽天実勢¥${ptLive.avgMinCharge.toLocaleString('ja-JP')}${ptLive.deviationPct != null ? ` / 標準比${ptLive.deviationPct >= 0 ? '+' : ''}${ptLive.deviationPct}%` : ''})</span>`
+            : '';
           extBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-1 font-semibold text-slate-800">
               <span>想定暴騰率: +${dExt.totalSurgePct}% (×${dExt.multiplier}倍)</span>
               <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
             </div>
-            <div class="text-[10px] text-slate-500">宿泊税(${dExt.tax.area}): ${dExt.tax.text} · ${dExt.structuralCostNote}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+              <div class="p-1.5 rounded bg-white border border-slate-200">
+                <div class="text-[10px] text-slate-500">指定ポイント (${ptBase.label})</div>
+                <div class="font-semibold text-slate-800">標準¥${ptBase.priceYen.toLocaleString('ja-JP')} → 想定¥${ptEstYen.toLocaleString('ja-JP')} <span class="text-blue-700">(+${dExt.totalSurgePct}%)</span>${ptLiveText}</div>
+              </div>
+              ${venueCmpHtml}
+            </div>
+            <div class="text-[10px] text-slate-500">宿泊税(${dExt.tax.area}): ${dExt.tax.text} · ${dExt.structuralCostNote}${rakutenHubSnapshot && rakutenHubSnapshot.enabled ? ' · 楽天実勢比較稼働中' : ' · 楽天API待機中(標準相場モデル比較)'}</div>
           `;
           dayBody.appendChild(extBox);
 
@@ -22773,12 +22988,21 @@
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 pt-1 border-t border-slate-200">
                 <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
-                <span>遠征率: ${Math.round(item.ev.awayRate * 100)}%</span>
+                <span>地点遠征率: ${(item.ev.awayRate * item.wDist * (item.access ? item.access.factor : 1) * (item.spillover ?? 1) * 100).toFixed(1).replace(/\.0$/, '')}%（元${Math.round(item.ev.awayRate * 100)}%×距離${item.wDist.toFixed(2)}×経路${(item.access ? item.access.factor : 1).toFixed(2)}×溢れ${(item.spillover ?? 1).toFixed(2)}）</span>
+                <span>経路: ${item.access ? item.access.label : '市内交通'} / 会場受け皿: 約${item.venueRoomsK || '-'}千室</span>
                 <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
-                <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
+                <span class="font-semibold text-slate-800">地点寄与: ${item.demandK.toFixed(1)} 千人泊</span>
               </div>
               ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
-              ${getEventSourceUrl(item.ev) ? `<div class="mt-1 flex justify-end"><a href="${getEventSourceUrl(item.ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a></div>` : ""}
+              ${(() => {
+                const vLinks = buildVenueHotelLinks(item.ev, de.dateStr);
+                const srcUrl = getEventSourceUrl(item.ev);
+                return `<div class="mt-1 flex flex-wrap justify-end gap-1.5">
+                  <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">会場周辺ホテル(Google) ↗</a>
+                  <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">会場周辺(楽天) ↗</a>
+                  ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
+                </div>`;
+              })()}
             `;
             dayBody.appendChild(card);
           });
@@ -23004,7 +23228,8 @@
     }
 
     async function refreshRakutenMarketSignal(q = appliedQuery) {
-      if (!ENABLE_RAKUTEN_API) return;
+      const canCheckServerSnapshot = (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+      if (!ENABLE_RAKUTEN_API && !canCheckServerSnapshot) return;
       const checkin = state.rangeStart || TODAY_STR;
       const checkout = addDays(state.rangeEnd || checkin, 1);
       const radius = Math.min(3.0, Math.max(0.1, Number(q.radiusKm) || 3.0)).toFixed(1);
@@ -23015,7 +23240,7 @@
 
       try {
         const keys = getRakutenKeys();
-        if (keys.appId && keys.accessKey) {
+        if (ENABLE_RAKUTEN_API && keys.appId && keys.accessKey) {
           const params = new URLSearchParams({
             applicationId: keys.appId,
             accessKey: keys.accessKey,
@@ -23070,7 +23295,7 @@
             const r = await fetch('./api/rakuten_hotels.json?t=' + Date.now(), { cache: 'no-store' });
             if (r.ok) rakutenHubSnapshot = await r.json();
           }
-          if (rakutenHubSnapshot && Array.isArray(rakutenHubSnapshot.hubs) && rakutenHubSnapshot.hubs.length > 0) {
+          if (rakutenHubSnapshot && rakutenHubSnapshot.enabled && Array.isArray(rakutenHubSnapshot.hubs) && rakutenHubSnapshot.hubs.length > 0) {
             let nearest = null;
             let bestDist = Infinity;
             rakutenHubSnapshot.hubs.forEach(h => {
@@ -23581,9 +23806,10 @@
             </div>
             <div class="flex flex-wrap gap-x-3 gap-y-1 text-slate-600 pt-1.5 border-t border-slate-100">
               <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
-              <span>遠征率: ${Math.round(item.ev.awayRate * 100)}%</span>
+              <span>地点遠征率: ${(item.ev.awayRate * item.wDist * (item.access ? item.access.factor : 1) * (item.spillover ?? 1) * 100).toFixed(1).replace(/\.0$/, '')}%（元${Math.round(item.ev.awayRate * 100)}%×距離${item.wDist.toFixed(2)}×経路${(item.access ? item.access.factor : 1).toFixed(2)}×溢れ${(item.spillover ?? 1).toFixed(2)}）</span>
+              <span>経路: ${item.access ? item.access.label : '市内交通'} / 会場受け皿: 約${item.venueRoomsK || '-'}千室</span>
               <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
-              <span class="font-semibold text-slate-800">寄与: ${item.demandK.toFixed(1)} 千人泊</span>
+              <span class="font-semibold text-slate-800">地点寄与: ${item.demandK.toFixed(1)} 千人泊</span>
             </div>
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
             ${getEventSourceUrl(item.ev) ? `<div class="mt-1 flex justify-end"><a href="${getEventSourceUrl(item.ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a></div>` : ""}

@@ -607,15 +607,73 @@ def fetch_public_feeds(today_str: str, limit_str: str) -> list[dict]:
 
 RAKUTEN_HUBS = [(f"{pref}中心部", lat, lng) for pref, (lat, lng) in PREF_COORDS.items()]
 
+def _pick_baseline_weekday(today_str: str) -> str:
+    d = date.fromisoformat(today_str) + timedelta(days=14)
+    while d.weekday() not in (1, 2):  # 火曜または水曜（通常平日の標準時）
+        d += timedelta(days=1)
+    return d.isoformat()
+
+
+def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, checkin: str, checkout: str) -> dict | None:
+    qs = urlencode({
+        "applicationId": app_id,
+        "accessKey": access_key,
+        "format": "json",
+        "formatVersion": 2,
+        "datumType": 1,
+        "latitude": lat,
+        "longitude": lng,
+        "searchRadius": 3.0,
+        "checkinDate": checkin,
+        "checkoutDate": checkout,
+        "adultNum": 1,
+        "hits": 20,
+    })
+    url = f"https://openapi.rakuten.co.jp/engine/api/Travel/VacantHotelSearch/20170426?{qs}"
+    data = fetch_json(url, headers={"Authorization": f"Bearer {access_key}"})
+    hotels = data.get("hotels", []) if isinstance(data, dict) else []
+    charges = []
+    top_hotels = []
+    for h in hotels:
+        info = h[0].get("hotelBasicInfo", {}) if isinstance(h, list) and h else {}
+        min_ch = info.get("hotelMinCharge")
+        if min_ch:
+            charges.append(int(min_ch))
+        if len(top_hotels) < 3 and info.get("hotelName"):
+            top_hotels.append({
+                "name": info.get("hotelName"),
+                "minCharge": int(min_ch) if min_ch else None,
+                "url": info.get("hotelInformationUrl") or info.get("planListUrl") or "",
+            })
+    paging = data.get("pagingInfo", {}) if isinstance(data, dict) else {}
+    return {
+        "vacantCount": int(paging.get("recordCount") or len(hotels)),
+        "minCharge": min(charges) if charges else None,
+        "avgMinCharge": round(sum(charges) / len(charges)) if charges else None,
+        "topHotels": top_hotels,
+    }
+
+
 def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
-    """楽天トラベル空室検索API (ENABLE_RAKUTEN_API=true かつキー設定時のみ実行)"""
-    if os.environ.get("ENABLE_RAKUTEN_API", "false").strip().lower() != "true":
-        return {"updatedAt": datetime.utcnow().isoformat(), "enabled": False, "hubs": []}
+    """楽天トラベル空室検索API (ENABLE_RAKUTEN_API=true またはキー設定時の手動有効化で標準時比較まで実行)"""
     app_id = os.environ.get("RAKUTEN_APP_ID", "").strip()
     access_key = os.environ.get("RAKUTEN_ACCESS_KEY", "").strip()
-    snapshot = {"updatedAt": datetime.now().isoformat(), "enabled": bool(app_id and access_key), "hubs": []}
-    if not (app_id and access_key):
-        return snapshot
+    enabled_flag = os.environ.get("ENABLE_RAKUTEN_API", "false").strip().lower() == "true"
+    if not enabled_flag or not (app_id and access_key):
+        return {
+            "updatedAt": datetime.utcnow().isoformat(),
+            "enabled": False,
+            "mode": "standby_missing_key" if not (app_id and access_key) else "standby_disabled",
+            "baselineWeekday": _pick_baseline_weekday(today_str),
+            "hubs": [],
+        }
+    snapshot = {
+        "updatedAt": datetime.now().isoformat(),
+        "enabled": True,
+        "mode": "live_with_baseline",
+        "baselineWeekday": _pick_baseline_weekday(today_str),
+        "hubs": [],
+    }
 
     checkin = today_str
     checkout = (date.fromisoformat(today_str) + timedelta(days=1)).isoformat()
@@ -623,47 +681,27 @@ def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
         if i > 0:
             time.sleep(1.1)
         try:
-            qs = urlencode({
-                "applicationId": app_id,
-                "accessKey": access_key,
-                "format": "json",
-                "formatVersion": 2,
-                "datumType": 1,
-                "latitude": lat,
-                "longitude": lng,
-                "searchRadius": 3.0,
-                "checkinDate": checkin,
-                "checkoutDate": checkout,
-                "adultNum": 1,
-                "hits": 20,
-            })
-            url = f"https://openapi.rakuten.co.jp/engine/api/Travel/VacantHotelSearch/20170426?{qs}"
-            data = fetch_json(url, headers={"Authorization": f"Bearer {access_key}"})
-            hotels = data.get("hotels", []) if isinstance(data, dict) else []
-            charges = []
-            top_hotels = []
-            for h in hotels:
-                info = h[0].get("hotelBasicInfo", {}) if isinstance(h, list) and h else {}
-                min_ch = info.get("hotelMinCharge")
-                if min_ch:
-                    charges.append(int(min_ch))
-                if len(top_hotels) < 3 and info.get("hotelName"):
-                    top_hotels.append({
-                        "name": info.get("hotelName"),
-                        "minCharge": int(min_ch) if min_ch else None,
-                        "url": info.get("hotelInformationUrl") or info.get("planListUrl") or "",
-                    })
-            paging = data.get("pagingInfo", {}) if isinstance(data, dict) else {}
+            cur = _query_rakuten_vacant(app_id, access_key, lat, lng, checkin, checkout)
+            base_in = snapshot["baselineWeekday"]
+            base_out = (date.fromisoformat(base_in) + timedelta(days=1)).isoformat()
+            time.sleep(1.1)
+            base = _query_rakuten_vacant(app_id, access_key, lat, lng, base_in, base_out)
+            cur_avg = cur.get("avgMinCharge") if cur else None
+            base_avg = base.get("avgMinCharge") if base else None
+            dev_pct = round(((cur_avg - base_avg) / base_avg) * 100) if (cur_avg and base_avg and base_avg > 0) else None
             snapshot["hubs"].append({
                 "hub": hub_name,
                 "lat": lat,
                 "lng": lng,
                 "checkinDate": checkin,
                 "checkoutDate": checkout,
-                "vacantCount": int(paging.get("recordCount") or len(hotels)),
-                "minCharge": min(charges) if charges else None,
-                "avgMinCharge": round(sum(charges) / len(charges)) if charges else None,
-                "topHotels": top_hotels,
+                "baselineDate": base_in,
+                "baselineAvgMinCharge": base_avg,
+                "deviationPct": dev_pct,
+                "vacantCount": cur.get("vacantCount", 0) if cur else 0,
+                "minCharge": cur.get("minCharge") if cur else None,
+                "avgMinCharge": cur_avg,
+                "topHotels": cur.get("topHotels", []) if cur else [],
             })
         except Exception as exc:
             print(f"Rakuten VacantHotelSearch skipped ({hub_name}): {exc}")
