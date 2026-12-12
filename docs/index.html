@@ -7024,7 +7024,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -8842,74 +8842,94 @@
       return raw;
     }
 
-    const JALAN_PREF_TABLE = [
-      { cd: '010000', keys: ['北海道', '札幌', '函館', '旭川', '小樽', '帯広', '釧路', '千歳'], lat: 43.0642, lng: 141.3469 },
-      { cd: '020000', keys: ['青森', '弘前', '八戸'], lat: 40.8244, lng: 140.7400 },
-      { cd: '030000', keys: ['岩手', '盛岡'], lat: 39.7036, lng: 141.1527 },
-      { cd: '040000', keys: ['宮城', '仙台'], lat: 38.2688, lng: 140.8721 },
-      { cd: '050000', keys: ['秋田'], lat: 39.7186, lng: 140.1024 },
-      { cd: '060000', keys: ['山形'], lat: 38.2404, lng: 140.3636 },
-      { cd: '070000', keys: ['福島', '郡山', 'いわき'], lat: 37.7503, lng: 140.4676 },
-      { cd: '080000', keys: ['茨城', '水戸', 'つくば'], lat: 36.3418, lng: 140.4468 },
-      { cd: '090000', keys: ['栃木', '宇都宮', '日光', '那須'], lat: 36.5657, lng: 139.8836 },
-      { cd: '100000', keys: ['群馬', '前橋', '高崎', '草津'], lat: 36.3907, lng: 139.0604 },
-      { cd: '110000', keys: ['埼玉', '大宮', 'さいたま', '所沢'], lat: 35.8570, lng: 139.6489 },
-      { cd: '120000', keys: ['千葉', '幕張', '舞浜', '成田', '船橋'], lat: 35.6051, lng: 140.1233 },
-      { cd: '130000', keys: ['東京', '新宿', '渋谷', '品川', '池袋', '銀座', '丸の内', '秋葉原', '上野', '有明', 'お台場', '羽田', '立川', '調布'], lat: 35.6895, lng: 139.6917 },
-      { cd: '140000', keys: ['神奈川', '横浜', '川崎', '新横浜', 'みなとみらい', '箱根', '鎌倉'], lat: 35.4478, lng: 139.6425 },
-      { cd: '150000', keys: ['新潟', '長岡'], lat: 37.9026, lng: 139.0231 },
-      { cd: '160000', keys: ['富山'], lat: 36.6953, lng: 137.2113 },
-      { cd: '170000', keys: ['石川', '金沢'], lat: 36.5947, lng: 136.6256 },
-      { cd: '180000', keys: ['福井'], lat: 36.0652, lng: 136.2216 },
-      { cd: '190000', keys: ['山梨', '甲府', '河口湖'], lat: 35.6642, lng: 138.5684 },
-      { cd: '200000', keys: ['長野', '松本', '軽井沢'], lat: 36.6513, lng: 138.1810 },
-      { cd: '210000', keys: ['岐阜', '高山'], lat: 35.3912, lng: 136.7223 },
-      { cd: '220000', keys: ['静岡', '浜松', '熱海', '伊豆'], lat: 34.9769, lng: 138.3831 },
-      { cd: '230000', keys: ['愛知', '名古屋', '栄', '名駅', '常滑'], lat: 35.1802, lng: 136.9066 },
-      { cd: '240000', keys: ['三重', '津', '伊勢', '鈴鹿'], lat: 34.7303, lng: 136.5086 },
-      { cd: '250000', keys: ['滋賀', '大津'], lat: 35.0045, lng: 135.8686 },
-      { cd: '260000', keys: ['京都', '烏丸', '河原町'], lat: 35.0214, lng: 135.7556 },
-      { cd: '270000', keys: ['大阪', '梅田', '難波', 'なんば', '心斎橋', '新大阪', '天王寺', '舞洲'], lat: 34.6863, lng: 135.5200 },
-      { cd: '280000', keys: ['兵庫', '神戸', '三宮', '姫路', '有馬'], lat: 34.6913, lng: 135.1830 },
-      { cd: '290000', keys: ['奈良'], lat: 34.6853, lng: 135.8327 },
-      { cd: '300000', keys: ['和歌山', '白浜'], lat: 34.2260, lng: 135.1675 },
-      { cd: '310000', keys: ['鳥取'], lat: 35.5039, lng: 134.2377 },
-      { cd: '320000', keys: ['島根', '松江', '出雲'], lat: 35.4723, lng: 133.0505 },
-      { cd: '330000', keys: ['岡山', '倉敷'], lat: 34.6618, lng: 133.9344 },
-      { cd: '340000', keys: ['広島', '宮島', '福山'], lat: 34.3966, lng: 132.4596 },
-      { cd: '350000', keys: ['山口', '下関'], lat: 34.1861, lng: 131.4705 },
-      { cd: '360000', keys: ['徳島'], lat: 34.0658, lng: 134.5593 },
-      { cd: '370000', keys: ['香川', '高松'], lat: 34.3401, lng: 134.0434 },
-      { cd: '380000', keys: ['愛媛', '松山'], lat: 33.8416, lng: 132.7654 },
-      { cd: '390000', keys: ['高知'], lat: 33.5597, lng: 133.5311 },
-      { cd: '400000', keys: ['福岡', '博多', '天神', '小倉', '北九州', '久留米'], lat: 33.6064, lng: 130.4183 },
-      { cd: '410000', keys: ['佐賀', '鳥栖'], lat: 33.2494, lng: 130.2988 },
-      { cd: '420000', keys: ['長崎', '佐世保'], lat: 32.7448, lng: 129.8738 },
-      { cd: '430000', keys: ['熊本'], lat: 32.7898, lng: 130.7417 },
-      { cd: '440000', keys: ['大分', '別府', '湯布院', '由布'], lat: 33.2382, lng: 131.6126 },
-      { cd: '450000', keys: ['宮崎'], lat: 31.9111, lng: 131.4239 },
-      { cd: '460000', keys: ['鹿児島', '奄美'], lat: 31.5602, lng: 130.5581 },
-      { cd: '470000', keys: ['沖縄', '那覇', '宜野湾', '石垣', '宮古'], lat: 26.2124, lng: 127.6809 }
+    const JALAN_AREA_TABLE = [
+      { cd: '010000', lrg: '010200', keys: ['札幌', '北海道'], lat: 43.0642, lng: 141.3469 },
+      { cd: '010000', lrg: '011400', keys: ['函館'], lat: 41.7687, lng: 140.7288 },
+      { cd: '010000', lrg: '012000', keys: ['旭川'], lat: 43.7706, lng: 142.3649 },
+      { cd: '010000', lrg: '012900', keys: ['千歳'], lat: 42.8210, lng: 141.6512 },
+      { cd: '020000', lrg: '020200', keys: ['青森', '弘前', '八戸'], lat: 40.8244, lng: 140.7400 },
+      { cd: '030000', lrg: '030200', keys: ['岩手', '盛岡'], lat: 39.7036, lng: 141.1527 },
+      { cd: '040000', lrg: '040200', keys: ['宮城', '仙台'], lat: 38.2688, lng: 140.8721 },
+      { cd: '050000', lrg: '050200', keys: ['秋田'], lat: 39.7186, lng: 140.1024 },
+      { cd: '060000', lrg: '060200', keys: ['山形'], lat: 38.2404, lng: 140.3636 },
+      { cd: '070000', lrg: '070200', keys: ['福島'], lat: 37.7503, lng: 140.4676 },
+      { cd: '070000', lrg: '072500', keys: ['郡山'], lat: 37.4005, lng: 140.3597 },
+      { cd: '080000', lrg: '080200', keys: ['栃木', '宇都宮', '日光', '那須'], lat: 36.5657, lng: 139.8836 },
+      { cd: '090000', lrg: '091400', keys: ['群馬', '前橋', '高崎', '草津'], lat: 36.3907, lng: 139.0604 },
+      { cd: '100000', lrg: '100500', keys: ['茨城', '水戸'], lat: 36.3418, lng: 140.4468 },
+      { cd: '100000', lrg: '100800', keys: ['つくば'], lat: 36.0835, lng: 140.0766 },
+      { cd: '110000', lrg: '110200', keys: ['埼玉', '大宮', 'さいたま', '所沢'], lat: 35.8570, lng: 139.6489 },
+      { cd: '120000', lrg: '120500', keys: ['幕張', '舞浜', '浦安', '船橋'], lat: 35.6475, lng: 140.0365 },
+      { cd: '120000', lrg: '120800', keys: ['成田'], lat: 35.7767, lng: 140.3188 },
+      { cd: '120000', lrg: '120200', keys: ['千葉'], lat: 35.6051, lng: 140.1233 },
+      { cd: '130000', lrg: '137100', keys: ['お台場', '有明', '品川', '新橋'], lat: 35.6298, lng: 139.7760 },
+      { cd: '130000', lrg: '137400', keys: ['上野', '浅草', '両国'], lat: 35.7138, lng: 139.7773 },
+      { cd: '130000', lrg: '137700', keys: ['池袋'], lat: 35.7295, lng: 139.7109 },
+      { cd: '130000', lrg: '138000', keys: ['新宿'], lat: 35.6896, lng: 139.7006 },
+      { cd: '130000', lrg: '138300', keys: ['渋谷', '恵比寿'], lat: 35.6580, lng: 139.7016 },
+      { cd: '130000', lrg: '138600', keys: ['羽田', '蒲田'], lat: 35.5622, lng: 139.7160 },
+      { cd: '130000', lrg: '136200', keys: ['東京', '銀座', '日本橋', '丸の内', '秋葉原'], lat: 35.6812, lng: 139.7671 },
+      { cd: '140000', lrg: '140100', keys: ['川崎'], lat: 35.5308, lng: 139.7030 },
+      { cd: '140000', lrg: '140200', keys: ['神奈川', '横浜', '新横浜', 'みなとみらい', '鎌倉'], lat: 35.4478, lng: 139.6425 },
+      { cd: '150000', lrg: '150100', keys: ['山梨', '甲府', '河口湖'], lat: 35.6642, lng: 138.5684 },
+      { cd: '160000', lrg: '160200', keys: ['長野', '軽井沢'], lat: 36.6513, lng: 138.1810 },
+      { cd: '160000', lrg: '162200', keys: ['松本'], lat: 36.2380, lng: 137.9720 },
+      { cd: '170000', lrg: '170200', keys: ['新潟', '長岡'], lat: 37.9026, lng: 139.0231 },
+      { cd: '180000', lrg: '180500', keys: ['富山'], lat: 36.6953, lng: 137.2113 },
+      { cd: '190000', lrg: '192000', keys: ['石川', '金沢'], lat: 36.5947, lng: 136.6256 },
+      { cd: '200000', lrg: '200300', keys: ['福井'], lat: 36.0652, lng: 136.2216 },
+      { cd: '210000', lrg: '213500', keys: ['浜松'], lat: 34.7108, lng: 137.7261 },
+      { cd: '210000', lrg: '210200', keys: ['静岡', '熱海', '伊豆'], lat: 35.0962, lng: 139.0717 },
+      { cd: '220000', lrg: '220200', keys: ['岐阜', '高山'], lat: 35.3912, lng: 136.7223 },
+      { cd: '230000', lrg: '230200', keys: ['愛知', '名古屋', '栄', '名駅', '常滑'], lat: 35.1802, lng: 136.9066 },
+      { cd: '240000', lrg: '240800', keys: ['三重', '津', '伊勢', '鈴鹿'], lat: 34.7303, lng: 136.5086 },
+      { cd: '250000', lrg: '251700', keys: ['滋賀', '大津'], lat: 35.0045, lng: 135.8686 },
+      { cd: '260000', lrg: '260200', keys: ['烏丸', '河原町'], lat: 35.0037, lng: 135.7594 },
+      { cd: '260000', lrg: '260500', keys: ['京都'], lat: 34.9858, lng: 135.7588 },
+      { cd: '270000', lrg: '271700', keys: ['新大阪'], lat: 34.7335, lng: 135.5003 },
+      { cd: '270000', lrg: '272000', keys: ['大阪', '梅田', '難波', 'なんば', '心斎橋', '天王寺', '舞洲'], lat: 34.7025, lng: 135.4959 },
+      { cd: '280000', lrg: '280200', keys: ['兵庫', '神戸', '三宮', '姫路', '有馬'], lat: 34.6913, lng: 135.1830 },
+      { cd: '290000', lrg: '290200', keys: ['奈良'], lat: 34.6853, lng: 135.8327 },
+      { cd: '300000', lrg: '300200', keys: ['和歌山', '白浜'], lat: 34.2260, lng: 135.1675 },
+      { cd: '310000', lrg: '310200', keys: ['鳥取'], lat: 35.5039, lng: 134.2377 },
+      { cd: '320000', lrg: '320100', keys: ['島根', '松江', '出雲'], lat: 35.4723, lng: 133.0505 },
+      { cd: '330000', lrg: '330200', keys: ['岡山', '倉敷'], lat: 34.6618, lng: 133.9344 },
+      { cd: '340000', lrg: '340900', keys: ['広島', '宮島', '福山'], lat: 34.3966, lng: 132.4596 },
+      { cd: '350000', lrg: '351300', keys: ['下関'], lat: 33.9578, lng: 130.9415 },
+      { cd: '350000', lrg: '350600', keys: ['山口'], lat: 34.1861, lng: 131.4705 },
+      { cd: '360000', lrg: '360200', keys: ['徳島'], lat: 34.0658, lng: 134.5593 },
+      { cd: '370000', lrg: '370200', keys: ['香川', '高松'], lat: 34.3401, lng: 134.0434 },
+      { cd: '380000', lrg: '380200', keys: ['愛媛', '松山'], lat: 33.8416, lng: 132.7654 },
+      { cd: '390000', lrg: '390200', keys: ['高知'], lat: 33.5597, lng: 133.5311 },
+      { cd: '400000', lrg: '400100', keys: ['福岡', '博多', '天神', '小倉', '北九州', '久留米'], lat: 33.5902, lng: 130.4207 },
+      { cd: '410000', lrg: '410200', keys: ['佐賀', '鳥栖'], lat: 33.2494, lng: 130.2988 },
+      { cd: '420000', lrg: '420200', keys: ['長崎', '佐世保'], lat: 32.7448, lng: 129.8738 },
+      { cd: '430000', lrg: '430200', keys: ['熊本'], lat: 32.7898, lng: 130.7417 },
+      { cd: '440000', lrg: '440500', keys: ['別府'], lat: 33.2846, lng: 131.4910 },
+      { cd: '440000', lrg: '440200', keys: ['大分', '湯布院', '由布'], lat: 33.2382, lng: 131.6126 },
+      { cd: '450000', lrg: '450200', keys: ['宮崎'], lat: 31.9111, lng: 131.4239 },
+      { cd: '460000', lrg: '460200', keys: ['鹿児島', '奄美'], lat: 31.5602, lng: 130.5581 },
+      { cd: '470000', lrg: '470200', keys: ['沖縄', '那覇', '宜野湾', '石垣', '宮古'], lat: 26.2124, lng: 127.6809 }
     ];
 
-    function getJalanKenCd(q, areaQuery) {
+    function getJalanAreaCodes(q, areaQuery) {
       const text = `${(q && q.locName) || ''} ${areaQuery || ''}`;
-      for (const pref of JALAN_PREF_TABLE) {
-        if (pref.keys.some(k => text.includes(k))) return pref.cd;
+      for (const area of JALAN_AREA_TABLE) {
+        if (area.keys.some(k => text.includes(k))) return { kenCd: area.cd, lrgCd: area.lrg };
       }
       if (q && Number.isFinite(q.lat) && Number.isFinite(q.lng)) {
-        let bestCd = '130000';
+        let best = JALAN_AREA_TABLE[0];
         let bestDist = Infinity;
-        for (const pref of JALAN_PREF_TABLE) {
-          const d = haversineKm(q.lat, q.lng, pref.lat, pref.lng);
+        for (const area of JALAN_AREA_TABLE) {
+          const d = haversineKm(q.lat, q.lng, area.lat, area.lng);
           if (d < bestDist) {
             bestDist = d;
-            bestCd = pref.cd;
+            best = area;
           }
         }
-        return bestCd;
+        return { kenCd: best.cd, lrgCd: best.lrg };
       }
-      return '130000';
+      return { kenCd: '130000', lrgCd: '136200' };
     }
 
     function buildHotelSearchLinksHtml(checkInStr, checkOutStr, q) {
@@ -8917,10 +8937,10 @@
       const [y1, m1, d1] = checkInStr.split('-').map(n => parseInt(n, 10));
       const [y2, m2, d2] = checkOutStr.split('-').map(n => parseInt(n, 10));
       const stayCount = Math.max(1, Math.round((new Date(checkOutStr + 'T00:00:00') - new Date(checkInStr + 'T00:00:00')) / 86400000));
-      const jalanKenCd = getJalanKenCd(q, areaQuery);
+      const jalanArea = getJalanAreaCodes(q, areaQuery);
       const googleHotelsUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(checkInStr)}&checkout=${encodeURIComponent(checkOutStr)}&adults=1&hl=ja&gl=jp`;
       const rakutenUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${y1}&f_tuki1=${m1}&f_hi1=${d1}&f_nen2=${y2}&f_tuki2=${m2}&f_hi2=${d2}&f_otona_su=1&f_heya_su=1`;
-      const jalanUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanKenCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&stayCount=${stayCount}&adultNum=1&roomCount=1&distCd=01`;
+      const jalanUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&stayCount=${stayCount}&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
       return `
         <div class="pt-2 mt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${areaQuery} · ${checkInStr}〜${checkOutStr})</span>
