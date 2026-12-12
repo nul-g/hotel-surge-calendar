@@ -270,7 +270,26 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_735960",
+    "id": "jma_extra_981238",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (広島)",
+    "venue": "広島内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 34.3966,
+    "lng": 132.4596,
+    "startDate": "2026-12-12",
+    "endDate": "2026-12-13",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_809257",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鳥取)",
     "venue": "鳥取内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.5039,
@@ -289,7 +308,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_234158",
+    "id": "jma_extra_184133",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (島根)",
     "venue": "島根内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.4723,
