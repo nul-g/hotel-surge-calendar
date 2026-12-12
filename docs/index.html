@@ -6081,18 +6081,38 @@
             existing.status = incStatus === 'cancelled' ? 'cancelled' : (incStatus === 'postponed' ? 'postponed' : 'scheduled');
             existing.statusNote = inc.statusNote || `${formatShortDate(existing.originalStartDate)} → ${formatShortDate(nextStart)} へ日程更新`;
             changes.push({ type: existing.status === 'postponed' ? '延期' : '更新', title: existing.title, detail: existing.statusNote });
-          } else if (existing.status !== incStatus) {
+          } else if (normalizeEventStatus(existing.status) !== incStatus) {
             existing.status = incStatus;
             existing.statusNote = inc.statusNote || '';
             changes.push({ type: '更新', title: existing.title, detail: '開催ステータスを最新化' });
           }
 
           const syncFields = ['title', 'venue', 'lat', 'lng', 'scale', 'awayRate', 'isWideArea', 'earlyStart', 'hasTrafficRestriction', 'trafficNote', 'time', 'category'];
+          const boolFields = new Set(['isWideArea', 'earlyStart', 'hasTrafficRestriction']);
+          const numFields = new Set(['lat', 'lng', 'scale', 'awayRate']);
           let fieldUpdated = false;
           syncFields.forEach(f => {
-            if (inc[f] !== undefined && inc[f] !== null && inc[f] !== existing[f]) {
-              existing[f] = (f === 'lat' || f === 'lng' || f === 'scale' || f === 'awayRate') ? Number(inc[f]) : inc[f];
-              fieldUpdated = true;
+            if (inc[f] === undefined || inc[f] === null) return;
+            if (boolFields.has(f)) {
+              const nextVal = Boolean(inc[f]);
+              if (nextVal !== Boolean(existing[f])) {
+                existing[f] = nextVal;
+                fieldUpdated = true;
+              }
+            } else if (numFields.has(f)) {
+              const nextNum = Number(inc[f]);
+              const curNum = Number(existing[f] ?? 0);
+              if (Number.isFinite(nextNum) && Math.abs(nextNum - curNum) > 1e-5) {
+                existing[f] = nextNum;
+                fieldUpdated = true;
+              }
+            } else {
+              const nextStr = String(inc[f]);
+              const curStr = String(existing[f] ?? '');
+              if (nextStr !== curStr) {
+                existing[f] = nextStr;
+                fieldUpdated = true;
+              }
             }
           });
           if (fieldUpdated && !changes.some(c => c.title === existing.title)) {
@@ -6247,12 +6267,12 @@
               lastSyncChanges = reconcileEventUpdates(list);
               ensureAnnualEventsForHorizon(TODAY_STR);
               const audit = auditAndRepairAllEvents();
-              if (Array.isArray(lastSyncChanges) && lastSyncChanges.length > 0) {
-                hasNewEventUpdates = true;
-                lastNewUpdateCount = lastSyncChanges.length;
-              } else if (withLoading) {
+              if (withLoading) {
                 hasNewEventUpdates = false;
                 lastNewUpdateCount = 0;
+              } else if (isBackgroundSync && Array.isArray(lastSyncChanges) && lastSyncChanges.length > 0) {
+                hasNewEventUpdates = true;
+                lastNewUpdateCount = lastSyncChanges.length;
               }
               lastAuditSummary = {
                 ...audit,
@@ -6978,7 +6998,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -8676,7 +8696,13 @@
       renderAll();
     };
     radiusEl.addEventListener('input', onRadiusSlide);
-    radiusEl.addEventListener('change', onRadiusSlide);
+    radiusEl.addEventListener('change', (e) => {
+      onRadiusSlide(e);
+      if (refreshStatus !== 'loading') {
+        syncTodayDate();
+        applyCurrentQuery(true);
+      }
+    });
 
 
 
