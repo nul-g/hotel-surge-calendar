@@ -1,8 +1,8 @@
-name: Update Hotel Surge Events (Every 15 Minutes)
+name: Update Hotel Surge Events (Every 1 Hour)
 
 on:
   schedule:
-    - cron: "*/15 * * * *" # 15分に1回 (24時間自動更新: 突発インフラ・欠航・イベント変更を即座に反映)
+    - cron: "0 * * * *" # 1時間に1回 (24時間自動更新: 突発インフラ・欠航・イベント変更を即座に反映)
   workflow_dispatch:
 
 concurrency:
@@ -32,7 +32,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/api/*.json docs/events.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update regional event JSON (15m schedule)"
+            git commit -m "chore: update regional event JSON (1h schedule)"
             git pull --rebase --autostash
             git push
           fi
