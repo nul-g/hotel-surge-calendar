@@ -1,13 +1,13 @@
 # 日本全国 ホテル高騰予測カレンダー（GitHub Actions + GitHub Pages 配布キット）
 
-このキット一式をそのまま GitHub リポジトリへアップロードし、GitHub Pages（`docs/` フォルダ）を有効にするだけで、15分に1回自動更新される全国ホテル高騰予測アプリを公開できます。
+このキット一式をそのまま GitHub リポジトリへアップロードし、GitHub Pages（`docs/` フォルダ）を有効にするだけで、1時間に1回自動更新される全国ホテル高騰予測アプリを公開できます。
 
 ## 含まれるファイル
 - `docs/index.html` : メインWebアプリ（国土地理院地図・2ヶ月カレンダー・長押しスライド連日指定・大学受験／要人警備イベント対応）
 - `docs/events.json` / `docs/api/*.json` : 自動生成される全国／地方別イベントJSON
 - `data/annual_master.json` : 全国マスターイベントデータ（大学入試・要人警備・音楽・スポーツ・社寺・祭り等）
 - `scripts/collect_events.py` : 無料公開API（東京都オープンデータAPI・川崎市イベントAPI・connpass API v2等）＋マスター統合スクリプト
-- `.github/workflows/update_events.yml` : **15分に1回（`*/15 * * * *`・24時間）** 自動実行ワークフロー
+- `.github/workflows/update_events.yml` : **1時間に1回（`0 * * * *`・24時間）** 自動実行ワークフロー
 
 ## GitHub へのアップロード手順
 1. GitHub で新しいリポジトリを作成し、このZIPの中身をすべてアップロード（または `git push`）します。
