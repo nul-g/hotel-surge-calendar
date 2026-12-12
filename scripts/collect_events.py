@@ -7,7 +7,8 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 
-MIN_SCALE = 5000
+MIN_SCALE = 1000
+FEED_MIN_SCALE = 5000
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER_PATH = os.path.join(BASE_DIR, "data", "annual_master.json")
 OUTPUT_DIR = os.path.join(BASE_DIR, "docs", "api")
@@ -387,7 +388,7 @@ def fetch_connpass_events() -> list[dict]:
                 if not (lat and lng):
                     continue
                 cap = int(ev.get("limit") or ev.get("accepted") or 0)
-                if cap < MIN_SCALE:
+                if cap < FEED_MIN_SCALE:
                     continue
                 start = (ev.get("started_at") or "")[:10]
                 end = (ev.get("ended_at") or start)[:10]
@@ -413,32 +414,32 @@ def fetch_connpass_events() -> list[dict]:
 
 
 AIRPORT_COORDS = {
-    "羽田": (35.5494, 139.7798),
-    "成田": (35.7720, 140.3929),
-    "新千歳": (42.7752, 141.6923),
-    "札幌": (42.7752, 141.6923),
-    "稚内": (45.4042, 141.8008),
-    "女満別": (43.8806, 144.1641),
-    "釧路": (43.0410, 144.1930),
-    "帯広": (42.7333, 143.2172),
-    "函館": (41.7700, 140.8219),
-    "旭川": (43.6708, 142.4475),
-    "青森": (40.7347, 140.6908),
-    "秋田": (39.6156, 140.2186),
-    "仙台": (38.1397, 140.9169),
-    "新潟": (37.9558, 139.1114),
-    "小松": (36.3946, 136.4065),
-    "中部": (34.8584, 136.8054),
-    "伊丹": (34.7855, 135.4382),
-    "関西": (34.4273, 135.2440),
-    "広島": (34.4361, 132.9194),
-    "福岡": (33.5859, 130.4507),
-    "長崎": (32.9169, 129.9136),
-    "熊本": (32.8373, 130.8551),
-    "鹿児島": (31.8034, 130.7194),
-    "那覇": (26.1958, 127.6458),
-    "石垣": (24.3964, 124.2450),
-    "宮古": (24.7828, 125.2951),
+    "羽田": (35.5494, 139.7798), "成田": (35.7720, 140.3929), "茨城": (36.1811, 140.4153),
+    "新千歳": (42.7752, 141.6923), "札幌": (42.7752, 141.6923), "稚内": (45.4042, 141.8008),
+    "女満別": (43.8806, 144.1641), "紋別": (44.3039, 143.4042), "根室中標津": (43.5775, 144.9600),
+    "釧路": (43.0410, 144.1930), "帯広": (42.7333, 143.2172), "函館": (41.7700, 140.8219),
+    "旭川": (43.6708, 142.4475), "利尻": (45.2419, 141.1864),
+    "青森": (40.7347, 140.6908), "三沢": (40.7032, 141.3683), "花巻": (39.4286, 141.1353),
+    "秋田": (39.6156, 140.2186), "大館能代": (40.1919, 140.3717),
+    "山形": (38.4119, 140.3711), "庄内": (38.8122, 139.7872),
+    "仙台": (38.1397, 140.9169), "福島": (37.2275, 140.4281),
+    "新潟": (37.9558, 139.1114), "富山": (36.6483, 137.1875),
+    "小松": (36.3946, 136.4065), "能登": (37.2933, 136.9622),
+    "松本": (36.1668, 137.9227), "静岡": (34.7961, 138.1894),
+    "中部": (34.8584, 136.8054), "県営名古屋": (35.2550, 136.9244),
+    "伊丹": (34.7855, 135.4382), "関西": (34.4273, 135.2440), "神戸": (34.6328, 135.2239),
+    "南紀白浜": (33.6622, 135.3644),
+    "鳥取": (35.5301, 134.1665), "米子": (35.4922, 133.2364), "出雲": (35.4136, 132.8900),
+    "隠岐": (36.1783, 133.3247), "岡山": (34.7569, 133.8553),
+    "広島": (34.4361, 132.9194), "岩国": (34.1439, 132.2356), "山口宇部": (33.9300, 131.2786),
+    "徳島": (34.1328, 134.6067), "高松": (34.2142, 134.0156),
+    "松山": (33.8272, 132.6997), "高知": (33.5461, 133.6694),
+    "福岡": (33.5859, 130.4507), "北九州": (33.8459, 131.0347), "佐賀": (33.1497, 130.3022),
+    "長崎": (32.9169, 129.9136), "対馬": (34.2849, 129.3306), "五島福江": (32.6663, 128.8328),
+    "熊本": (32.8373, 130.8551), "大分": (33.4794, 131.7372), "宮崎": (31.8772, 131.4486),
+    "鹿児島": (31.8034, 130.7194), "奄美": (28.4306, 129.7125),
+    "那覇": (26.1958, 127.6458), "久米島": (26.3635, 126.7138),
+    "宮古": (24.7828, 125.2951), "石垣": (24.3964, 124.2450), "与那国": (24.4675, 122.9789),
 }
 
 def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], dict]:
@@ -495,9 +496,12 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
 
     # 2. 鉄道（JR東海・JR西日本 新幹線運行情報）
     rail_sources = [
-        ("東海道・山陽新幹線", "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html", 35.6812, 139.7671),
-        ("山陽新幹線", "https://trafficinfo.westjr.co.jp/sanyo.html", 34.7335, 135.5003),
+        ("JR北海道", "https://www3.jrhokkaido.co.jp/webunkou/", 43.0686, 141.3507),
         ("JR東日本", "https://traininfo.jreast.co.jp/train_info/", 35.6812, 139.7671),
+        ("東海道・山陽新幹線", "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html", 35.1709, 136.8815),
+        ("山陽新幹線・JR西日本", "https://trafficinfo.westjr.co.jp/sanyo.html", 34.7335, 135.5003),
+        ("JR四国", "https://www.jr-shikoku.co.jp/info/", 34.3512, 134.0465),
+        ("JR九州・九州新幹線", "https://www.jrkyushu.co.jp/trains/info/", 33.5902, 130.4207),
     ]
     for line_name, url, lat, lng in rail_sources:
         try:
@@ -533,6 +537,7 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
     ferry_sources = [
         ("新日本海フェリー", "https://www.snf.jp/category/operation/", 43.1907, 140.9947),
         ("津軽海峡フェリー", "https://www.tsugarukaikyo.co.jp/category/unkoujoukyou/", 41.7687, 140.7288),
+        ("商船三井さんふらわあ", "https://booking.shosenmitsuiferry.jp/web/yoyaku/", 36.3130, 140.5760),
     ]
     for f_name, url, lat, lng in ferry_sources:
         try:
@@ -600,19 +605,7 @@ def fetch_public_feeds(today_str: str, limit_str: str) -> list[dict]:
 
 
 
-RAKUTEN_HUBS = [
-    ("東京駅・丸の内", 35.6812, 139.7671),
-    ("横浜・みなとみらい", 35.4576, 139.6355),
-    ("大阪・梅田", 34.7024, 135.4959),
-    ("京都駅周辺", 34.9858, 135.7588),
-    ("名古屋駅周辺", 35.1709, 136.8815),
-    ("博多駅周辺", 33.5902, 130.4207),
-    ("札幌駅周辺", 43.0686, 141.3507),
-    ("仙台駅周辺", 38.2601, 140.8824),
-    ("広島駅周辺", 34.3977, 132.4754),
-    ("那覇・県庁前", 26.2124, 127.6809),
-]
-
+RAKUTEN_HUBS = [(f"{pref}中心部", lat, lng) for pref, (lat, lng) in PREF_COORDS.items()]
 
 def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
     """楽天トラベル空室検索API (ENABLE_RAKUTEN_API=true かつキー設定時のみ実行)"""
@@ -808,7 +801,7 @@ def main() -> None:
             if ev["endDate"] < today_str or ev["startDate"] > limit_str:
                 continue
 
-            dedup_key = (ev["title"], ev["venue"], round(float(ev["lat"]), 3))
+            dedup_key = (ev["title"], ev["venue"], round(float(ev["lat"]), 3), ev["startDate"][:4])
             match_key = id_to_key.get(ev["id"]) or (dedup_key if dedup_key in merged_map else None)
 
             if match_key and match_key in merged_map:
