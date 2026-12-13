@@ -7,8 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 
-MIN_SCALE = 1000
-FEED_MIN_SCALE = 5000
+MIN_SCALE = 5000
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER_PATH = os.path.join(BASE_DIR, "data", "annual_master.json")
 OUTPUT_DIR = os.path.join(BASE_DIR, "docs", "api")
@@ -388,7 +387,7 @@ def fetch_connpass_events() -> list[dict]:
                 if not (lat and lng):
                     continue
                 cap = int(ev.get("limit") or ev.get("accepted") or 0)
-                if cap < FEED_MIN_SCALE:
+                if cap < MIN_SCALE:
                     continue
                 start = (ev.get("started_at") or "")[:10]
                 end = (ev.get("ended_at") or start)[:10]
@@ -717,7 +716,7 @@ LUNAR_NEW_YEAR_TABLE = {
     2032: ("2032-02-10", "2032-02-17"),
 }
 RECURRING_CATEGORIES = {
-    "入試", "祭り", "花火", "社寺", "競馬", "駅伝", "マラソン", "展示会",
+    "入試", "祭り", "花火", "社寺", "競馬", "駅伝", "マラソン", "展示会", "アニメ・サブカル",
     "遊園地", "水族館・動物園", "航空祭・自衛隊", "学生大会",
     "インバウンド連休", "気象・交通リスク", "国・県行事", "全国大会",
 }
@@ -786,7 +785,7 @@ def rollover_annual_events(events_list: list[dict], today_str: str, limit_str: s
             if "春節" in title and target_y in LUNAR_NEW_YEAR_TABLE:
                 new_start, new_end = LUNAR_NEW_YEAR_TABLE[target_y]
             else:
-                match_wd = cat not in fixed_cats
+                match_wd = (cat not in fixed_cats) and not (int(sd[5:7]) == 1 and int(sd[8:10]) <= 3)
                 new_start = _shift_date_year(sd, target_y, match_wd)
                 span_days = max(0, (date.fromisoformat(ed) - date.fromisoformat(sd)).days)
                 new_end = (date.fromisoformat(new_start) + timedelta(days=span_days)).isoformat()
