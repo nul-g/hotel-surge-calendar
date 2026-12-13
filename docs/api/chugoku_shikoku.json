@@ -2889,7 +2889,26 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_282616",
+    "id": "jma_extra_162695",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (島根)",
+    "venue": "島根内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 35.4723,
+    "lng": 133.0505,
+    "startDate": "2026-12-13",
+    "endDate": "2026-12-14",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_857116",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (愛媛)",
     "venue": "愛媛内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.8416,
@@ -2908,7 +2927,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_934371",
+    "id": "jma_extra_963699",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (高知)",
     "venue": "高知内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.5597,
@@ -2927,7 +2946,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_301430",
+    "id": "jma_extra_323339",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (大分)",
     "venue": "大分内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2382,
