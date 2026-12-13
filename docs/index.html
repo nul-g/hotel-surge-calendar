@@ -384,7 +384,7 @@
               </div>
             </div>
             <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-w-0">
-              <div class="text-xs text-slate-500">最大リスク判定</div>
+              <div class="text-xs text-slate-500">最大判定</div>
               <div class="mt-1"><span id="kpi-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full">--</span></div>
             </div>
             <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 min-w-0">
@@ -21317,7 +21317,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22358,19 +22358,19 @@
       }
 
       if (score < 30) {
-        badge.textContent = '低リスク';
+        badge.textContent = '低';
         badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
         bar.className = 'h-full transition-all duration-300 bg-emerald-500';
       } else if (score < 60) {
-        badge.textContent = '中リスク';
+        badge.textContent = '中';
         badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800';
         bar.className = 'h-full transition-all duration-300 bg-blue-500';
       } else if (score < 80) {
-        badge.textContent = '高リスク';
+        badge.textContent = '高';
         badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
         bar.className = 'h-full transition-all duration-300 bg-amber-500';
       } else {
-        badge.textContent = '極大リスク';
+        badge.textContent = '最大';
         badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800';
         bar.className = 'h-full transition-all duration-300 bg-rose-500';
       }
@@ -23294,10 +23294,10 @@
 
       // スコアサマリー
       let badgeCls = 'bg-emerald-100 text-emerald-800';
-      let riskText = '低リスク';
-      if (dayEval.score >= 80) { badgeCls = 'bg-rose-100 text-rose-800'; riskText = '極大リスク'; }
-      else if (dayEval.score >= 60) { badgeCls = 'bg-amber-100 text-amber-800'; riskText = '高リスク'; }
-      else if (dayEval.score >= 30) { badgeCls = 'bg-blue-100 text-blue-800'; riskText = '中リスク'; }
+      let riskText = '低';
+      if (dayEval.score >= 80) { badgeCls = 'bg-rose-100 text-rose-800'; riskText = '最大'; }
+      else if (dayEval.score >= 60) { badgeCls = 'bg-amber-100 text-amber-800'; riskText = '高'; }
+      else if (dayEval.score >= 30) { badgeCls = 'bg-blue-100 text-blue-800'; riskText = '中'; }
 
       const mExt = dayEval.ext || evaluateExternalFactors(dateStr, q.lat, q.lng, dayEval.score);
       const summary = document.createElement('div');
