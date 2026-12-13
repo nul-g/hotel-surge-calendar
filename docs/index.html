@@ -20787,7 +20787,9 @@
       const [y1, m1, d1] = stayInStr.split('-');
       const [y2, m2, d2] = stayOutStr.split('-');
       const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(ev.venue || ev.title)}&f_nen1=${y1}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${y2}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1`;
-      return { gUrl, rUrl };
+      const jalanArea = getJalanAreaCodes({ lat: ev.lat, lng: ev.lng, locName: ev.venue || ev.title }, ev.venue || ev.title);
+      const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${Number(y1)}&stayMonth=${Number(m1)}&stayDay=${Number(d1)}&stayCount=1&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
+      return { gUrl, rUrl, jUrl };
     }
 
     function estimateVenueHotelCapacity(lat, lng) {
@@ -21317,7 +21319,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22557,15 +22559,10 @@
                 </div>
                 <div class="flex flex-col items-end gap-1 shrink-0"><span class="text-xs font-semibold px-2 py-0.5 rounded-full ${item.rel.badgeClass}">${item.rel.type}</span>${item.rel.certaintyLabel ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.rel.certaintyBadgeClass}">${item.rel.certaintyLabel}${item.rel.isEndDay ? ` ${item.rel.certaintyPct}%` : ''}</span>` : ''}${item.ev.status === 'postponed' ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">延期更新</span>' : ''}${item.ev.isWideArea ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">広域影響</span>' : ''}${item.ev.hasTrafficRestriction ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">交通・運休警戒</span>' : ''}</div>
               </div>
-              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 pt-1 border-t border-slate-200">
-                <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
-                <span>地点遠征率: ${(item.ev.awayRate * item.wDist * (item.access ? item.access.factor : 1) * (item.spillover ?? 1) * 100).toFixed(1).replace(/\.0$/, '')}%（元${Math.round(item.ev.awayRate * 100)}%×距離${item.wDist.toFixed(2)}×経路${(item.access ? item.access.factor : 1).toFixed(2)}×溢れ${(item.spillover ?? 1).toFixed(2)}）</span>
-                <span>経路: ${item.access ? item.access.label : '市内交通'} / 会場受け皿: 約${item.venueRoomsK || '-'}千室</span>
-                <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
+              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-slate-600 pt-1.5 border-t border-slate-200">
+                <span>規模: <strong class="text-slate-800">${item.ev.scale.toLocaleString('ja-JP')}人</strong></span>
                 <span class="font-semibold text-slate-800">地点寄与: ${item.demandK.toFixed(1)} 千人泊</span>
               </div>
-              ${item.rel.stayNote ? `<div class="text-[11px] text-slate-700 bg-slate-100 px-2 py-1 rounded border border-slate-200">帰宅/宿泊判定: ${item.rel.stayNote}</div>` : ''}
-              ${item.rel.stayNote ? `<div class="text-[11px] text-slate-700 bg-slate-100 px-2 py-1 rounded border border-slate-200">帰宅/宿泊判定: ${item.rel.stayNote}</div>` : ''}
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
               ${(() => {
                 const vLinks = buildVenueHotelLinks(item.ev, de.dateStr);
@@ -22573,6 +22570,7 @@
                 return `<div class="mt-1 flex flex-wrap justify-end gap-1.5">
                   <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">会場周辺ホテル(Google) ↗</a>
                   <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">会場周辺(楽天) ↗</a>
+                  <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">会場周辺(じゃらん) ↗</a>
                   ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
                 </div>`;
               })()}
@@ -23377,11 +23375,8 @@
               </div>
               <div class="flex flex-col items-end gap-1 shrink-0"><span class="font-semibold px-2 py-0.5 rounded-full ${item.rel.badgeClass}">${item.rel.type}</span>${item.rel.certaintyLabel ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.rel.certaintyBadgeClass}">${item.rel.certaintyLabel}${item.rel.isEndDay ? ` ${item.rel.certaintyPct}%` : ''}</span>` : ''}${item.ev.hasTrafficRestriction ? '<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">交通・運休警戒</span>' : ''}</div>
             </div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1 text-slate-600 pt-1.5 border-t border-slate-100">
-              <span>規模: ${item.ev.scale.toLocaleString('ja-JP')}人</span>
-              <span>地点遠征率: ${(item.ev.awayRate * item.wDist * (item.access ? item.access.factor : 1) * (item.spillover ?? 1) * 100).toFixed(1).replace(/\.0$/, '')}%（元${Math.round(item.ev.awayRate * 100)}%×距離${item.wDist.toFixed(2)}×経路${(item.access ? item.access.factor : 1).toFixed(2)}×溢れ${(item.spillover ?? 1).toFixed(2)}）</span>
-              <span>経路: ${item.access ? item.access.label : '市内交通'} / 会場受け皿: 約${item.venueRoomsK || '-'}千室</span>
-              <span>宿泊重み: ×${item.rel.weight.toFixed(2)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-slate-600 pt-1.5 border-t border-slate-100">
+              <span>規模: <strong class="text-slate-800">${item.ev.scale.toLocaleString('ja-JP')}人</strong></span>
               <span class="font-semibold text-slate-800">地点寄与: ${item.demandK.toFixed(1)} 千人泊</span>
             </div>
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
