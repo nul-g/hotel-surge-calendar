@@ -21197,12 +21197,31 @@
 
       const rakutenAdj = (typeof getRakutenDayAdjustment === 'function')
         ? getRakutenDayAdjustment(dateStr, lat, lng)
-        : { scoreBoost: 0, surgePct: 0 };
+        : { scoreBoost: 0, surgePct: 0, under10kBizCount: 0, fromLive: false };
       const weatherAdj = (typeof getOpenMeteoDayAdjustment === 'function')
         ? getOpenMeteoDayAdjustment(dateStr, lat, lng)
         : { scoreBoost: 0, surgePct: 0, label: '' };
 
-      const totalSurgePct = eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct;
+      // 1万円以下のビジネスホテル残存監視（実測API待機時は推定相場ベースで残存余地を判定しピークを抑制）
+      let modelUnder10kScore = 0;
+      let modelUnder10kSurge = 0;
+      if (!rakutenAdj.fromLive && eventScore > 0 && eventScore < 65) {
+        const basePriceYen = estimateBaseHotelPrice(lat, lng).priceYen || 8500;
+        const prelimEstYen = Math.round(basePriceYen * (1 + (eventSurgePct + clusterPct) / 100));
+        if (prelimEstYen <= 10000) {
+          modelUnder10kScore = prelimEstYen <= 8800 ? 6 : 3;
+          modelUnder10kSurge = prelimEstYen <= 8800 ? 10 : 5;
+        }
+      }
+      const under10kBizCount = rakutenAdj.under10kBizCount || 0;
+      let under10kNote = '';
+      if (under10kBizCount > 0) {
+        under10kNote = `1万円以下ビジホ${under10kBizCount}軒残存(ピーク抑制)`;
+      } else if (modelUnder10kScore > 0) {
+        under10kNote = `1万円以下帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
+      }
+
+      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct - modelUnder10kSurge);
       const multiplier = (1 + totalSurgePct / 100).toFixed(2);
       const clusterBonusScore = Math.round(clusterPct * 0.65);
 
@@ -21214,6 +21233,10 @@
         clusterBonusScore,
         rakutenScoreBoost: rakutenAdj.scoreBoost,
         rakutenSurgePct: rakutenAdj.surgePct,
+        under10kBizCount,
+        modelUnder10kScore,
+        modelUnder10kSurge,
+        under10kNote,
         weatherScoreBoost: weatherAdj.scoreBoost,
         weatherSurgePct: weatherAdj.surgePct,
         weatherLabel: weatherAdj.label || '',
@@ -21271,7 +21294,7 @@
       const eventOnlyScore = Math.min(100, Math.round(rawScore));
       const surgeContext = buildSurgeContextFromMatched(matched, q.lat, q.lng);
       const ext = evaluateExternalFactors(dateStr, q.lat, q.lng, eventOnlyScore, surgeContext);
-      const score = Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0));
+      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) - (ext.modelUnder10kScore || 0)));
       return { dateStr, score, eventOnlyScore, totalDemand, cal, matched, ext };
     }
 
@@ -21319,7 +21342,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22355,6 +22378,7 @@
       if (extEl) {
         const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
         if (peakExt.weatherLabel && peakExt.weatherSurgePct > 0) parts.unshift(`気象リスク: ${peakExt.weatherLabel} (+${peakExt.weatherSurgePct}%)`);
+        if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
         if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
         extEl.textContent = parts.join(' · ');
       }
@@ -22406,12 +22430,14 @@
         return;
       }
 
-      const rangeInStr = targetEvals[0].dateStr;
-      const rangeOutStr = addDays(targetEvals[targetEvals.length - 1].dateStr, 1);
-      const searchBar = document.createElement('div');
-      searchBar.className = 'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2';
-      searchBar.innerHTML = buildHotelSearchLinksHtml(rangeInStr, rangeOutStr, q).replace('pt-2 mt-2 border-t border-slate-200 ', '');
-      listEl.appendChild(searchBar);
+      if (totalMatched === 0) {
+        const rangeInStr = targetEvals[0].dateStr;
+        const rangeOutStr = addDays(targetEvals[targetEvals.length - 1].dateStr, 1);
+        const searchBar = document.createElement('div');
+        searchBar.className = 'rounded-xl border border-slate-200 bg-slate-50 px-3 py-2';
+        searchBar.innerHTML = buildHotelSearchLinksHtml(rangeInStr, rangeOutStr, q).replace('pt-2 mt-2 border-t border-slate-200 ', '');
+        listEl.appendChild(searchBar);
+      }
 
       const formatNoEventRangeText = (startStr, endStr) => {
         const d1 = new Date(startStr + 'T00:00:00');
@@ -22509,7 +22535,7 @@
           extBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-1 font-semibold text-slate-800">
               <span>想定暴騰率: +${dExt.totalSurgePct}% (×${dExt.multiplier}倍)</span>
-              <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
+              <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
               <div class="p-1.5 rounded bg-white border border-slate-200">
@@ -22741,10 +22767,15 @@
     }
 
     function computeRakutenMarketImpact(data) {
-      if (!data) return { scoreBoost: 0, surgePct: 0 };
+      if (!data) return { scoreBoost: 0, surgePct: 0, under10kBizCount: 0 };
       const count = Number(data.vacantCount ?? 99);
       const minCh = Number(data.minCharge || 0);
       const avgCh = Number(data.avgMinCharge || 0);
+      const under10kBizCount = Number(
+        data.under10kBizCount !== undefined
+          ? data.under10kBizCount
+          : (minCh > 0 && minCh <= 10000 ? 1 : 0)
+      );
       let boost = 0;
       let surge = 0;
       if (count <= 0) { boost += 18; surge += 35; }
@@ -22756,22 +22787,33 @@
       else if (minCh >= 20000 || avgCh >= 28000) { boost += 8; surge += 15; }
       else if (minCh >= 15000 || avgCh >= 20000) { boost += 4; surge += 8; }
 
+      // 10,000円以下のビジネスホテルが残っている場合はピーク値を抑制
+      if (under10kBizCount >= 5) { boost -= 12; surge -= 18; }
+      else if (under10kBizCount >= 2) { boost -= 8; surge -= 12; }
+      else if (under10kBizCount === 1) { boost -= 4; surge -= 6; }
+
       return {
-        scoreBoost: Math.min(25, boost),
-        surgePct: Math.min(55, surge)
+        scoreBoost: Math.max(-15, Math.min(25, boost)),
+        surgePct: Math.max(-20, Math.min(55, surge)),
+        under10kBizCount
       };
     }
 
     function getRakutenDayAdjustment(dateStr, lat, lng) {
-      if (!ENABLE_RAKUTEN_API || !rakutenMarketSignal) return { scoreBoost: 0, surgePct: 0 };
+      const hasServerSnap = !!(rakutenHubSnapshot && rakutenHubSnapshot.enabled);
+      if ((!ENABLE_RAKUTEN_API && !hasServerSnap) || !rakutenMarketSignal) {
+        return { scoreBoost: 0, surgePct: 0, under10kBizCount: 0, fromLive: false };
+      }
       const dist = haversineKm(lat, lng, rakutenMarketSignal.lat, rakutenMarketSignal.lng);
-      if (dist > 35) return { scoreBoost: 0, surgePct: 0 };
+      if (dist > 35) return { scoreBoost: 0, surgePct: 0, under10kBizCount: 0, fromLive: false };
       if (rakutenMarketSignal.checkinDate && rakutenMarketSignal.checkinDate !== dateStr) {
-        return { scoreBoost: 0, surgePct: 0 };
+        return { scoreBoost: 0, surgePct: 0, under10kBizCount: 0, fromLive: false };
       }
       return {
         scoreBoost: rakutenMarketSignal.scoreBoost || 0,
-        surgePct: rakutenMarketSignal.surgePct || 0
+        surgePct: rakutenMarketSignal.surgePct || 0,
+        under10kBizCount: rakutenMarketSignal.under10kBizCount || 0,
+        fromLive: true
       };
     }
 
@@ -22838,13 +22880,20 @@
           if (data && !data.error) {
             const hotels = Array.isArray(data.hotels) ? data.hotels : [];
             const charges = [];
+            let under10kBizCount = 0;
             hotels.forEach(h => {
               const info = Array.isArray(h) && h[0] ? (h[0].hotelBasicInfo || {}) : (h?.hotelBasicInfo || {});
               const minCh = Number(info.hotelMinCharge || 0);
-              if (minCh > 0) charges.push(minCh);
+              const hName = String(info.hotelName || '');
+              const isNonBiz = /カプセル|ホステル|ドミトリー|ゲストハウス|ネットカフェ|マンガ喫茶/.test(hName);
+              if (minCh > 0) {
+                charges.push(minCh);
+                if (minCh <= 10000 && !isNonBiz) under10kBizCount += 1;
+              }
             });
             const summary = {
               vacantCount: Number(data.pagingInfo?.recordCount ?? hotels.length),
+              under10kBizCount,
               minCharge: charges.length ? Math.min(...charges) : null,
               avgMinCharge: charges.length ? Math.round(charges.reduce((a, b) => a + b, 0) / charges.length) : null
             };
@@ -22880,6 +22929,7 @@
                 lng: nearest.lng,
                 checkinDate: nearest.checkinDate || checkin,
                 vacantCount: nearest.vacantCount,
+                under10kBizCount: nearest.under10kBizCount,
                 minCharge: nearest.minCharge,
                 avgMinCharge: nearest.avgMinCharge,
                 ...impact
@@ -22895,6 +22945,96 @@
     }
 
     let infraStatusSnapshot = null;
+
+    function getLocalInfraProfile(lat, lng) {
+      const pref = getNearestPrefInfra(lat, lng).name;
+      if (pref === '北海道') {
+        return {
+          regionLabel: '北海道エリア',
+          railKeys: ['JR北海道', '北海道'],
+          ferryKeys: ['新日本海', '津軽海峡'],
+          railLinks: [{ name: 'JR北海道 ↗', url: 'https://www3.jrhokkaido.co.jp/webunkou/' }]
+        };
+      }
+      if (['青森', '岩手', '宮城', '秋田', '山形', '福島'].includes(pref)) {
+        return {
+          regionLabel: '東北エリア',
+          railKeys: ['JR東日本', '東北新幹線', '秋田新幹線', '山形新幹線', '北海道'],
+          ferryKeys: ['津軽海峡', 'さんふらわあ'],
+          railLinks: [{ name: 'JR東日本 ↗', url: 'https://traininfo.jreast.co.jp/train_info/' }]
+        };
+      }
+      if (['茨城', '栃木', '群馬', '埼玉', '千葉', '東京', '神奈川', '新潟', '山梨', '長野'].includes(pref)) {
+        return {
+          regionLabel: '関東・甲信越エリア',
+          railKeys: ['JR東日本', '東海道・山陽新幹線', '東海道新幹線', '上越新幹線', '北陸新幹線'],
+          ferryKeys: ['さんふらわあ', '新日本海'],
+          railLinks: [
+            { name: 'JR東日本 ↗', url: 'https://traininfo.jreast.co.jp/train_info/' },
+            { name: '東海道新幹線 ↗', url: 'https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html' }
+          ]
+        };
+      }
+      if (['富山', '石川', '福井', '岐阜', '静岡', '愛知', '三重'].includes(pref)) {
+        return {
+          regionLabel: '東海・北陸エリア',
+          railKeys: ['東海道・山陽新幹線', '東海道新幹線', 'JR東海', 'JR西日本', 'JR東日本'],
+          ferryKeys: ['新日本海', 'さんふらわあ'],
+          railLinks: [
+            { name: 'JR東海/新幹線 ↗', url: 'https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html' },
+            { name: 'JR西日本 ↗', url: 'https://trafficinfo.westjr.co.jp/sanyo.html' }
+          ]
+        };
+      }
+      if (['滋賀', '京都', '大阪', '兵庫', '奈良', '和歌山', '鳥取', '島根', '岡山', '広島', '山口'].includes(pref)) {
+        return {
+          regionLabel: '近畿・中国エリア',
+          railKeys: ['山陽新幹線', 'JR西日本', '東海道・山陽新幹線'],
+          ferryKeys: ['新日本海', 'さんふらわあ'],
+          railLinks: [
+            { name: 'JR西日本/山陽 ↗', url: 'https://trafficinfo.westjr.co.jp/sanyo.html' },
+            { name: '東海道・山陽新幹線 ↗', url: 'https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html' }
+          ]
+        };
+      }
+      if (['徳島', '香川', '愛媛', '高知'].includes(pref)) {
+        return {
+          regionLabel: '四国エリア',
+          railKeys: ['JR四国', '山陽新幹線', 'JR西日本'],
+          ferryKeys: ['さんふらわあ'],
+          railLinks: [
+            { name: 'JR四国 ↗', url: 'https://www.jr-shikoku.co.jp/info/' },
+            { name: 'JR西日本/山陽 ↗', url: 'https://trafficinfo.westjr.co.jp/sanyo.html' }
+          ]
+        };
+      }
+      return {
+        regionLabel: '九州・沖縄エリア',
+        railKeys: ['JR九州', '九州新幹線', '山陽新幹線', 'JR西日本'],
+        ferryKeys: ['さんふらわあ'],
+        railLinks: [
+          { name: 'JR九州・新幹線 ↗', url: 'https://www.jrkyushu.co.jp/trains/info/' },
+          { name: '山陽新幹線/JR西日本 ↗', url: 'https://trafficinfo.westjr.co.jp/sanyo.html' }
+        ]
+      };
+    }
+
+    function splitInfraItemsByPoint(items, keys, lat, lng) {
+      const localItems = [];
+      const nationwideItems = [];
+      (items || []).forEach(it => {
+        const title = String(it.title || '');
+        const hasCoord = Number.isFinite(it.lat) && Number.isFinite(it.lng);
+        const nearCoord = hasCoord ? haversineKm(lat, lng, it.lat, it.lng) <= 250 : false;
+        const matchesKey = Array.isArray(keys) && keys.length > 0 ? keys.some(k => title.includes(k)) : true;
+        if (nearCoord || matchesKey) {
+          localItems.push(it);
+        } else {
+          nationwideItems.push(it);
+        }
+      });
+      return { localItems, nationwideItems };
+    }
 
     function renderInfraDisruptionPanel(q = appliedQuery) {
       const panel = document.getElementById('infra-disruption-panel');
@@ -22914,12 +23054,16 @@
         checkedEl.textContent = `最終確認: ${String(snap.checkedAt).slice(0, 16).replace('T', ' ')} UTC`;
       }
 
+      const profile = getLocalInfraProfile(q.lat, q.lng);
+      const railSplit = splitInfraItemsByPoint(snap.rail && snap.rail.items, profile.railKeys, q.lat, q.lng);
+      const ferrySplit = splitInfraItemsByPoint(snap.ferry && snap.ferry.items, profile.ferryKeys, q.lat, q.lng);
+
       const cards = [
         {
           key: 'road',
           label: '道路工事・インフラ切断',
-          status: (snap.road && snap.road.status) || '公式システム参照',
-          items: (snap.road && snap.road.items) || [],
+          localItems: (snap.road && snap.road.items) || [],
+          nationwideItems: [],
           localAlerts: activeInfraEvents.filter(e => ['交通規制', '災害・インフラ'].includes(e.category)),
           links: [
             { name: '国交省 道路情報 ↗', url: 'https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/' }
@@ -22928,8 +23072,8 @@
         {
           key: 'air',
           label: '飛行機 欠航・遅延',
-          status: (snap.air && snap.air.status) || '公式運航状況参照',
-          items: (snap.air && snap.air.items) || [],
+          localItems: (snap.air && snap.air.items) || [],
+          nationwideItems: [],
           localAlerts: activeInfraEvents.filter(e => e.category === '航空欠航' || (e.category === '気象・交通リスク' && (e.title.includes('空港') || e.title.includes('欠航')))),
           links: [
             { name: 'ANA運航 ↗', url: 'https://www.ana.co.jp/fs/dom/jp/' },
@@ -22938,21 +23082,17 @@
         },
         {
           key: 'rail',
-          label: '電車・新幹線 運休',
-          status: (snap.rail && snap.rail.status) || '公式運行情報参照',
-          items: (snap.rail && snap.rail.items) || [],
+          label: `電車・新幹線 運休 (${profile.regionLabel})`,
+          localItems: railSplit.localItems,
+          nationwideItems: railSplit.nationwideItems,
           localAlerts: activeInfraEvents.filter(e => e.category === '鉄道運休' || (e.category === '気象・交通リスク' && (e.title.includes('新幹線') || e.title.includes('JR')))),
-          links: [
-            { name: 'JR東海/山陽 ↗', url: 'https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html' },
-            { name: 'JR東日本 ↗', url: 'https://traininfo.jreast.co.jp/train_info/' },
-            { name: 'JR西日本 ↗', url: 'https://trafficinfo.westjr.co.jp/sanyo.html' }
-          ]
+          links: profile.railLinks
         },
         {
           key: 'ferry',
-          label: '船・フェリー 欠航',
-          status: (snap.ferry && snap.ferry.status) || '公式運航状況参照',
-          items: (snap.ferry && snap.ferry.items) || [],
+          label: `船・フェリー 欠航 (${profile.regionLabel})`,
+          localItems: ferrySplit.localItems,
+          nationwideItems: ferrySplit.nationwideItems,
           localAlerts: activeInfraEvents.filter(e => e.category === '船・フェリー欠航' || (e.category === '気象・交通リスク' && e.title.includes('フェリー'))),
           links: [
             { name: '新日本海 ↗', url: 'https://www.snf.jp/category/operation/' },
@@ -22961,7 +23101,11 @@
         }
       ];
 
-      const activeCards = cards.filter(c => (c.items && c.items.length > 0) || (c.localAlerts && c.localAlerts.length > 0));
+      const activeCards = cards.filter(c =>
+        (c.localItems && c.localItems.length > 0) ||
+        (c.localAlerts && c.localAlerts.length > 0) ||
+        (c.nationwideItems && c.nationwideItems.length > 0)
+      );
       if (activeCards.length === 0) {
         grid.innerHTML = '';
         panel.classList.add('hidden');
@@ -22971,19 +23115,33 @@
       panel.classList.remove('hidden');
       grid.innerHTML = '';
       activeCards.forEach(c => {
+        const hasLocal = (c.localItems && c.localItems.length > 0) || (c.localAlerts && c.localAlerts.length > 0);
         const box = document.createElement('div');
-        box.className = 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
+        box.className = hasLocal
+          ? 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1'
+          : 'p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1';
         const alertLines = [
-          ...(c.items || []).slice(0, 2).map(it => it.title),
+          ...(c.localItems || []).slice(0, 2).map(it => it.title),
           ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${ev.startDate})`)
         ];
+        const nationwideLinksHtml = (c.nationwideItems || []).map(it => {
+          const shortName = String(it.title || '全国情報').split(':')[0].trim();
+          return it.url
+            ? `<a href="${it.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${shortName} ↗</a>`
+            : `<span class="text-slate-600">${shortName}</span>`;
+        }).join(' · ');
         const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
         box.innerHTML = `
           <div class="flex items-center justify-between gap-1">
             <span class="font-bold text-slate-800">${c.label}</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
+            ${hasLocal
+              ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>'
+              : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">周辺平常</span>'}
           </div>
-          <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
+          ${hasLocal
+            ? `<div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>`
+            : '<div class="text-[10px] text-emerald-800 leading-snug">指定ポイント周辺は平常運行です</div>'}
+          ${nationwideLinksHtml ? `<div class="text-[10px] text-amber-800 leading-snug">全国他地域の情報リンク: ${nationwideLinksHtml}</div>` : ''}
           <div class="text-[10px] text-slate-500">${linksHtml}</div>
         `;
         grid.appendChild(box);

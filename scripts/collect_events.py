@@ -509,7 +509,7 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
             plain = re.sub(r"\s+", " ", plain)
             if any(k in plain for k in ("運転見合わせ", "区間運休", "計画運休", "運転取り止め")):
                 msg = f"{line_name}: 運転見合わせ・区間運休・計画運休の情報あり"
-                status_summary["rail"]["items"].append({"title": msg, "url": url})
+                status_summary["rail"]["items"].append({"title": msg, "url": url, "lat": lat, "lng": lng})
                 alerts.append({
                     "id": f"rail_disrupt_{abs(hash(line_name + today_str)) % 1000000}",
                     "title": f"【鉄道運休警戒】{line_name}",
@@ -545,7 +545,7 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
             plain = re.sub(r"\s+", " ", plain)
             if any(k in plain for k in ("欠航", "海上荒天", "運休", "抜港")):
                 msg = f"{f_name}: 欠航・海上荒天・運休情報あり"
-                status_summary["ferry"]["items"].append({"title": msg, "url": url})
+                status_summary["ferry"]["items"].append({"title": msg, "url": url, "lat": lat, "lng": lng})
                 alerts.append({
                     "id": f"ferry_disrupt_{abs(hash(f_name + today_str)) % 1000000}",
                     "title": f"【船・フェリー欠航警戒】{f_name}",
@@ -632,21 +632,28 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
     data = fetch_json(url, headers={"Authorization": f"Bearer {access_key}"})
     hotels = data.get("hotels", []) if isinstance(data, dict) else []
     charges = []
+    under_10k_biz_count = 0
     top_hotels = []
     for h in hotels:
         info = h[0].get("hotelBasicInfo", {}) if isinstance(h, list) and h else {}
         min_ch = info.get("hotelMinCharge")
+        h_name = str(info.get("hotelName") or "")
+        is_budget_non_biz = any(k in h_name for k in ("カプセル", "ホステル", "ドミトリー", "ゲストハウス", "ネットカフェ", "マンガ喫茶"))
         if min_ch:
-            charges.append(int(min_ch))
-        if len(top_hotels) < 3 and info.get("hotelName"):
+            ch_int = int(min_ch)
+            charges.append(ch_int)
+            if 0 < ch_int <= 10000 and not is_budget_non_biz:
+                under_10k_biz_count += 1
+        if len(top_hotels) < 3 and h_name:
             top_hotels.append({
-                "name": info.get("hotelName"),
+                "name": h_name,
                 "minCharge": int(min_ch) if min_ch else None,
                 "url": info.get("hotelInformationUrl") or info.get("planListUrl") or "",
             })
     paging = data.get("pagingInfo", {}) if isinstance(data, dict) else {}
     return {
         "vacantCount": int(paging.get("recordCount") or len(hotels)),
+        "under10kBizCount": under_10k_biz_count,
         "minCharge": min(charges) if charges else None,
         "avgMinCharge": round(sum(charges) / len(charges)) if charges else None,
         "topHotels": top_hotels,
@@ -698,6 +705,7 @@ def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
                 "baselineAvgMinCharge": base_avg,
                 "deviationPct": dev_pct,
                 "vacantCount": cur.get("vacantCount", 0) if cur else 0,
+                "under10kBizCount": cur.get("under10kBizCount", 0) if cur else 0,
                 "minCharge": cur.get("minCharge") if cur else None,
                 "avgMinCharge": cur_avg,
                 "topHotels": cur.get("topHotels", []) if cur else [],
