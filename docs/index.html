@@ -21426,7 +21426,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22447,50 +22447,60 @@
       renderGoogleMapVenues(gmapVenueEntries);
       }
 
-      // KPI更新（起動時は起動日、以後はカレンダー選択・マップ更新後の値）
+      // KPI更新（起動時は起動日、以後はカレンダー選択・マップ更新後の値、未指定時は0点）
       const kpiTitleEl = document.getElementById('kpi-score-title');
+      const hasSelectedDate = selectedDates.length > 0;
       if (kpiTitleEl) {
         if (selectedDates.length === 1) {
           kpiTitleEl.textContent = selectedDates[0] === TODAY_STR ? '本日のピークスコア' : '選択日のピークスコア';
         } else if (selectedDates.length > 1) {
           kpiTitleEl.textContent = '選択連日のピークスコア';
         } else {
-          kpiTitleEl.textContent = '期間内 ピークスコア';
+          kpiTitleEl.textContent = 'ピークスコア (日付未指定)';
         }
       }
-      const score = peakEval.score;
-      document.getElementById('kpi-score').textContent = `${score} 点`;
-      document.getElementById('kpi-peak-date').textContent = `(${formatShortDate(peakEval.dateStr)})`;
-      document.getElementById('kpi-demand').textContent = `${peakEval.totalDemand.toFixed(1)} 千人泊`;
-      document.getElementById('kpi-cal').textContent = peakEval.cal.label;
+      const score = hasSelectedDate ? peakEval.score : 0;
+      document.getElementById('kpi-score').textContent = hasSelectedDate ? `${score} 点` : '--';
+      document.getElementById('kpi-peak-date').textContent = hasSelectedDate ? `(${formatShortDate(peakEval.dateStr)})` : '(日付未指定)';
+      document.getElementById('kpi-demand').textContent = hasSelectedDate ? `${peakEval.totalDemand.toFixed(1)} 千人泊` : '--';
+      document.getElementById('kpi-cal').textContent = hasSelectedDate ? peakEval.cal.label : '--';
 
       const badge = document.getElementById('kpi-badge');
       const price = document.getElementById('kpi-price');
       const bar = document.getElementById('score-bar');
       bar.style.width = `${score}%`;
 
-      const peakExt = peakEval.ext || evaluateExternalFactors(peakEval.dateStr, q.lat, q.lng, score);
-      price.textContent = peakExt.totalSurgePct > 0
-        ? `通常比 +${peakExt.totalSurgePct}% (×${peakExt.multiplier}倍)`
-        : '通常相場 (×1.00倍)';
       const extEl = document.getElementById('kpi-external-summary');
-      if (extEl) {
-        const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
-        if (peakExt.disasterRank >= 2) {
-          const dPct = peakExt.disasterSurgePct > 0 ? ` (+${peakExt.disasterSurgePct}%)` : '';
-          parts.unshift(`実災害ランク: ${peakExt.disasterRank}/10(${peakExt.disasterLabel})${dPct}`);
+      if (!hasSelectedDate) {
+        price.textContent = '--';
+        if (extEl) extEl.textContent = 'カレンダーの日付を指定すると高騰予測・周辺相場要因を表示します';
+      } else {
+        const peakExt = peakEval.ext || evaluateExternalFactors(peakEval.dateStr, q.lat, q.lng, score);
+        price.textContent = peakExt.totalSurgePct > 0
+          ? `通常比 +${peakExt.totalSurgePct}% (×${peakExt.multiplier}倍)`
+          : '通常相場 (×1.00倍)';
+        if (extEl) {
+          const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
+          if (peakExt.disasterRank >= 2) {
+            const dPct = peakExt.disasterSurgePct > 0 ? ` (+${peakExt.disasterSurgePct}%)` : '';
+            parts.unshift(`実災害ランク: ${peakExt.disasterRank}/10(${peakExt.disasterLabel})${dPct}`);
+          }
+          if (peakExt.weatherLabel) {
+            const sign = peakExt.weatherSurgePct >= 0 ? '+' : '';
+            parts.unshift(`気象影響: ${peakExt.weatherLabel} (${sign}${peakExt.weatherSurgePct}%)`);
+          }
+          if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
+          if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
+          if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
+          extEl.textContent = parts.join(' · ');
         }
-        if (peakExt.weatherLabel) {
-          const sign = peakExt.weatherSurgePct >= 0 ? '+' : '';
-          parts.unshift(`気象影響: ${peakExt.weatherLabel} (${sign}${peakExt.weatherSurgePct}%)`);
-        }
-        if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
-        if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
-        if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
-        extEl.textContent = parts.join(' · ');
       }
 
-      if (score < 30) {
+      if (!hasSelectedDate) {
+        badge.textContent = '--';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500';
+        bar.className = 'h-full transition-all duration-300 bg-slate-300';
+      } else if (score < 30) {
         badge.textContent = '低';
         badge.className = 'inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
         bar.className = 'h-full transition-all duration-300 bg-emerald-500';
