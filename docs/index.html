@@ -20829,14 +20829,15 @@
       return (nearest && bestDist <= 30) ? { ...nearest, distKm: bestDist } : null;
     }
 
-    function buildVenueHotelLinks(ev, stayInStr) {
+    function buildVenueHotelLinks(ev, stayInStr, q = appliedQuery) {
+      const targetQ = q || appliedQuery;
       const stayOutStr = addDays(stayInStr, 1);
-      const qVenue = encodeURIComponent(`${ev.venue || ev.title} ホテル`);
-      const gUrl = `https://www.google.com/travel/hotels?q=${qVenue}&dates=${stayInStr}_${stayOutStr}`;
+      const areaQuery = extractHotelSearchAreaName(targetQ);
       const [y1, m1, d1] = stayInStr.split('-');
       const [y2, m2, d2] = stayOutStr.split('-');
-      const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(ev.venue || ev.title)}&f_nen1=${y1}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${y2}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1`;
-      const jalanArea = getJalanAreaCodes({ lat: ev.lat, lng: ev.lng, locName: ev.venue || ev.title }, ev.venue || ev.title);
+      const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(stayInStr)}&checkout=${encodeURIComponent(stayOutStr)}&adults=1&hl=ja&gl=jp`;
+      const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${Number(y1)}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${Number(y2)}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1&f_heya_su=1`;
+      const jalanArea = getJalanAreaCodes(targetQ, areaQuery);
       const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${Number(y1)}&stayMonth=${Number(m1)}&stayDay=${Number(d1)}&stayCount=1&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
       return { gUrl, rUrl, jUrl };
     }
@@ -21425,7 +21426,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22697,12 +22698,12 @@
               </div>
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
               ${(() => {
-                const vLinks = buildVenueHotelLinks(item.ev, de.dateStr);
+                const vLinks = buildVenueHotelLinks(item.ev, de.dateStr, q);
                 const srcUrl = getEventSourceUrl(item.ev);
                 return `<div class="mt-1 flex flex-wrap justify-end gap-1.5">
-                  <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">会場周辺ホテル(Google) ↗</a>
-                  <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">会場周辺(楽天) ↗</a>
-                  <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">会場周辺(じゃらん) ↗</a>
+                  <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">周辺ホテル(Google) ↗</a>
+                  <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">周辺(楽天) ↗</a>
+                  <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">周辺(じゃらん) ↗</a>
                   ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
                 </div>`;
               })()}
@@ -23828,7 +23829,7 @@
       if (!state.rangeStart || calDrag.suppressNextClick) return;
       const target = e.target;
       if (!target || typeof target.closest !== 'function') return;
-      if (target.closest('#calendar-grid [data-date], #day-modal-backdrop, #btn-prev-month, #btn-next-month, a, button, input, select, textarea, label')) {
+      if (target.closest('#calendar-grid [data-date], #day-modal-backdrop, #btn-prev-month, #btn-next-month, #map, .leaflet-container, .leaflet-popup, a, button, input, select, textarea, label')) {
         return;
       }
       state.rangeStart = '';
