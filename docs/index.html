@@ -21425,7 +21425,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22166,16 +22166,31 @@
 
         cell.addEventListener('click', () => {
           if (calDrag.suppressNextClick) return;
-          const { evalStartStr } = getViewingMonthRange(state.monthOffset);
+          const isMobileSmall = (window.innerWidth <= 767) && (
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) ||
+            /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent || '') ||
+            ('ontouchstart' in window)
+          );
           const selected = getSelectedRangeDates();
-          const isInSel = selected.includes(dateStr);
-          const isSingleDefault = (selected.length <= 1 && (selected[0] === TODAY_STR || selected[0] === evalStartStr));
-          if (!isInSel && !isSingleDefault) {
-            state.rangeStart = dateStr;
-            state.rangeDays = 1;
-            renderAll();
+          if (isMobileSmall) {
+            // スマホ・小画面: 1回目のタップで指定日にして詳細ウインドウを即表示
+            if (!selected.includes(dateStr)) {
+              state.rangeStart = dateStr;
+              state.rangeDays = 1;
+              renderAll();
+            }
+            openDayModal(dateStr);
+            return;
           }
-          openDayModal(dateStr);
+          if (selected.includes(dateStr)) {
+            // PC等: 2回目（同じ日付をタップ）で詳細情報ウインドウを表示
+            openDayModal(dateStr);
+            return;
+          }
+          // PC等: 1回目タップで指定日にして「3. イベント詳細」へ詳細表示
+          state.rangeStart = dateStr;
+          state.rangeDays = 1;
+          renderAll();
         });
 
         grid.appendChild(cell);
@@ -23808,6 +23823,18 @@
       }
     });
     document.getElementById('day-modal-close').addEventListener('click', closeDayModal);
+
+    document.addEventListener('click', (e) => {
+      if (!state.rangeStart || calDrag.suppressNextClick) return;
+      const target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
+      if (target.closest('#calendar-grid [data-date], #day-modal-backdrop, #btn-prev-month, #btn-next-month, a, button, input, select, textarea, label')) {
+        return;
+      }
+      state.rangeStart = '';
+      state.rangeDays = 1;
+      renderAll();
+    });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeDayModal();
     });
