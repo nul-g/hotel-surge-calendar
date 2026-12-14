@@ -578,7 +578,142 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
         print(f"Road info feed skipped: {exc}")
         status_summary["road"]["status"] = "公式ポータル参照"
 
+    status_summary["disasterStatus"] = compute_jma_disaster_status(alerts, status_summary)
     return alerts, status_summary
+
+
+
+DISASTER_RANK_LABELS = {
+    1: "平常",
+    2: "軽微・注意報級",
+    3: "局地警戒",
+    4: "複数交通障害",
+    5: "広域警報・震度5弱",
+    6: "交通網寸断・震度5強",
+    7: "災害救助法・特別警報級",
+    8: "広域重大災害・震度6強",
+    9: "激甚災害・震度7級",
+    10: "国家非常事態級",
+}
+
+
+def compute_jma_disaster_status(infra_alerts: list[dict], status_summary: dict) -> dict:
+    """気象庁JSON/XMLと交通インフラ障害から実災害10段階ランク(1〜10)を算出"""
+    now_utc = datetime.now(timezone.utc)
+    rank = 1
+    active_items = []
+    max_shindo = ""
+
+    # 1. 気象庁 地震情報 JSON (直近72時間の有感地震・最大震度を確認)
+    try:
+        quakes = fetch_json("https://www.jma.go.jp/bosai/quake/data/list.json")
+        if isinstance(quakes, list):
+            shindo_rank_map = {
+                "1": (1, 1), "2": (1, 1), "3": (2, 2), "4": (3, 3),
+                "5弱": (5, 5), "5-": (5, 5), "5強": (6, 6), "5+": (6, 6),
+                "6弱": (7, 7), "6-": (7, 7), "6強": (8, 8), "6+": (8, 8), "7": (9, 9),
+            }
+            for q in quakes[:40]:
+                if not isinstance(q, dict):
+                    continue
+                at_str = str(q.get("at") or "")
+                try:
+                    at_dt = datetime.fromisoformat(at_str.replace("Z", "+00:00"))
+                    age_h = (now_utc - at_dt).total_seconds() / 3600.0
+                    if age_h > 72:
+                        continue
+                except ValueError:
+                    continue
+                maxi = str(q.get("maxi") or "").strip()
+                r_val, _ = shindo_rank_map.get(maxi, (1, 1))
+                if maxi in ("3", "4", "5弱", "5-", "5強", "5+", "6弱", "6-", "6強", "6+", "7"):
+                    coords = parse_jma_cod(q.get("cod", ""))
+                    anm = str(q.get("anm") or "国内震源域")
+                    mag = str(q.get("mag") or "")
+                    rank = max(rank, r_val)
+                    if not max_shindo or r_val >= shindo_rank_map.get(max_shindo, (0, 0))[0]:
+                        max_shindo = maxi
+                    item = {
+                        "title": f"地震: {anm} M{mag} 最大震度{maxi} ({at_str[:16].replace('T', ' ')})",
+                        "level": r_val,
+                        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+                    }
+                    if coords:
+                        item["lat"], item["lng"] = coords[0], coords[1]
+                    if len(active_items) < 6:
+                        active_items.append(item)
+    except Exception as exc:
+        print(f"Disaster rank quake check skipped: {exc}")
+
+    # 2. 気象庁 防災情報XML (特別警報・警報・噴火・大雪等)
+    try:
+        xml_text = fetch_text("https://www.data.jma.go.jp/developer/xml/feed/extra.xml")
+        root = ET.fromstring(xml_text)
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        seen_titles = set()
+        for entry in root.findall("atom:entry", ns)[:80]:
+            title_el = entry.find("atom:title", ns)
+            content_el = entry.find("atom:content", ns)
+            title = (title_el.text if title_el is not None else "") or ""
+            content = (content_el.text if content_el is not None else "") or ""
+            blob = f"{title} {content}"
+            lvl = 1
+            if "大津波警報" in blob or "南海トラフ地震臨時情報" in blob:
+                lvl = 9
+            elif "特別警報" in blob or "津波警報" in blob or "噴火警報（居住地域）" in blob:
+                lvl = 7
+            elif "線状降水帯" in blob or "記録的短時間大雨情報" in blob:
+                lvl = 6
+            elif any(w in blob for w in ("暴風雪警報", "暴風警報", "大雪警報", "大雨警報", "津波注意報")):
+                lvl = 4
+            elif any(w in blob for w in ("噴火警戒レベル３", "噴火警戒レベル3", "火口周辺警報")):
+                lvl = 2
+            elif any(w in blob for w in ("大雪", "暴風", "落雷", "突風", "土砂災害")):
+                lvl = 2
+            if lvl >= 2:
+                rank = max(rank, lvl)
+                short_txt = re.sub(r"\s+", " ", (content or title)).strip()[:64]
+                if short_txt and short_txt not in seen_titles and len(active_items) < 8:
+                    seen_titles.add(short_txt)
+                    active_items.append({
+                        "title": short_txt,
+                        "level": lvl,
+                        "url": "https://www.jma.go.jp/bosai/",
+                    })
+    except Exception as exc:
+        print(f"Disaster rank XML check skipped: {exc}")
+
+    # 3. 交通インフラ障害件数による押し上げ
+    disrupt_count = (
+        len(status_summary.get("air", {}).get("items", []))
+        + len(status_summary.get("rail", {}).get("items", []))
+        + len(status_summary.get("ferry", {}).get("items", []))
+    )
+    if disrupt_count >= 4:
+        rank = max(rank, 6)
+    elif disrupt_count >= 2:
+        rank = max(rank, 4)
+    elif disrupt_count == 1:
+        rank = max(rank, 3)
+
+    if rank >= 9 and disrupt_count >= 4:
+        rank = 10
+
+    rank = max(1, min(10, rank))
+    label = DISASTER_RANK_LABELS.get(rank, "平常")
+    summary_parts = [it["title"] for it in active_items[:3]]
+    summary = " / ".join(summary_parts) if summary_parts else "全国的に大きな実災害・広域交通麻痺は確認されていません。"
+
+    return {
+        "rank": rank,
+        "maxRank": 10,
+        "label": label,
+        "maxShindo": max_shindo or "震度2以下",
+        "updatedAt": now_utc.isoformat(),
+        "summary": summary,
+        "activeItems": active_items,
+        "sourceUrl": "https://www.jma.go.jp/bosai/",
+    }
 
 
 def fetch_public_feeds(today_str: str, limit_str: str) -> list[dict]:

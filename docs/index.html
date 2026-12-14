@@ -20705,6 +20705,33 @@
       [37.9122, 139.0614], [38.2486, 140.3276], [39.7172, 140.1296], [32.7524, 129.8705]
     ];
 
+    const MAJOR_AIRPORT_HUBS = [
+      [42.7752, 141.6923], // 新千歳
+      [35.5494, 139.7798], // 羽田
+      [35.7720, 140.3929], // 成田
+      [34.8584, 136.8054], // 中部
+      [34.7855, 135.4382], // 伊丹
+      [34.4320, 135.2304], // 関西
+      [33.5859, 130.4507], // 福岡
+      [26.1958, 127.6459], // 那覇
+      [38.1397, 140.9169], // 仙台
+      [34.4361, 132.9194], // 広島
+      [31.8034, 130.7194], // 鹿児島
+      [32.8373, 130.8551], // 熊本
+      [37.9558, 139.1114], // 新潟
+      [33.8272, 132.6997]  // 松山
+    ];
+
+    function isTransportHub(lat, lng) {
+      for (const [sLat, sLng] of SHINKANSEN_STATIONS) {
+        if (haversineKm(lat, lng, sLat, sLng) <= 22) return true;
+      }
+      for (const [aLat, aLng] of MAJOR_AIRPORT_HUBS) {
+        if (haversineKm(lat, lng, aLat, aLng) <= 25) return true;
+      }
+      return false;
+    }
+
     function getNearestPrefInfra(lat, lng) {
       let best = PREF_INFRA_47[0];
       let bestDist = Infinity;
@@ -21223,6 +21250,9 @@
       const weatherAdj = (typeof getOpenMeteoDayAdjustment === 'function')
         ? getOpenMeteoDayAdjustment(dateStr, lat, lng)
         : { scoreBoost: 0, surgePct: 0, label: '' };
+      const disasterAdj = (typeof getDisasterRankAdjustment === 'function')
+        ? getDisasterRankAdjustment(dateStr, lat, lng)
+        : { rank: 1, label: '平常', scoreBoost: 0, surgePct: 0, summary: '' };
       const googleHotelsAdj = (typeof getGoogleHotelsDayAdjustment === 'function')
         ? getGoogleHotelsDayAdjustment(dateStr, lat, lng, eventScore)
         : { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: null };
@@ -21263,7 +21293,7 @@
         under10kNote = `1万円以下帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
       }
 
-      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
+      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct + (disasterAdj.surgePct || 0) + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
       const multiplier = (1 + totalSurgePct / 100).toFixed(2);
       const clusterBonusScore = Math.round(clusterPct * 0.65);
 
@@ -21285,6 +21315,11 @@
         weatherScoreBoost: weatherAdj.scoreBoost,
         weatherSurgePct: weatherAdj.surgePct,
         weatherLabel: weatherAdj.label || '',
+        disasterRank: disasterAdj.rank,
+        disasterLabel: disasterAdj.label,
+        disasterScoreBoost: disasterAdj.scoreBoost,
+        disasterSurgePct: disasterAdj.surgePct,
+        disasterSummary: disasterAdj.summary,
         activeClusters,
         tax,
         structuralCostNote,
@@ -21342,7 +21377,7 @@
       const eventOnlyScore = Math.min(100, Math.round(compressedScore));
       const surgeContext = buildSurgeContextFromMatched(matched, q.lat, q.lng);
       const ext = evaluateExternalFactors(dateStr, q.lat, q.lng, eventOnlyScore, surgeContext);
-      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) + (ext.googleHotelsScoreAdj || 0) - (ext.modelUnder10kScore || 0)));
+      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) + (ext.disasterScoreBoost || 0) + (ext.googleHotelsScoreAdj || 0) - (ext.modelUnder10kScore || 0)));
       return { dateStr, score, eventOnlyScore, totalDemand, cal, matched, ext };
     }
 
@@ -21390,7 +21425,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22425,7 +22460,14 @@
       const extEl = document.getElementById('kpi-external-summary');
       if (extEl) {
         const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
-        if (peakExt.weatherLabel && peakExt.weatherSurgePct > 0) parts.unshift(`気象リスク: ${peakExt.weatherLabel} (+${peakExt.weatherSurgePct}%)`);
+        if (peakExt.disasterRank >= 2) {
+          const dPct = peakExt.disasterSurgePct > 0 ? ` (+${peakExt.disasterSurgePct}%)` : '';
+          parts.unshift(`実災害ランク: ${peakExt.disasterRank}/10(${peakExt.disasterLabel})${dPct}`);
+        }
+        if (peakExt.weatherLabel) {
+          const sign = peakExt.weatherSurgePct >= 0 ? '+' : '';
+          parts.unshift(`気象影響: ${peakExt.weatherLabel} (${sign}${peakExt.weatherSurgePct}%)`);
+        }
         if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
         if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
         if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
@@ -22689,24 +22731,104 @@
       const rain = Number((daily.precipitation_sum || [])[idx] || 0);
       const wind = Number((daily.wind_speed_10m_max || [])[idx] || 0);
       const gust = Number((daily.wind_gusts_10m_max || [])[idx] || 0);
+      const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
+      const hub = isTransportHub(lat, lng);
 
       let scoreBoost = 0;
       let surgePct = 0;
       let label = '';
 
+      // 実測ベース: 大雪・暴風雪による欠航・運休は空港/新幹線結節点で足止め宿泊増が顕著
       if (snow >= 15 || (snow >= 8 && wind >= 35)) {
-        scoreBoost = 16; surgePct = 30; label = '大雪警戒';
+        scoreBoost = hub ? 18 : 10;
+        surgePct = hub ? 34 : 18;
+        label = hub ? '大雪・欠航警戒(交通結節点)' : '大雪警戒';
       } else if (snow >= 5) {
-        scoreBoost = 8; surgePct = 15; label = '積雪注意';
+        scoreBoost = hub ? 9 : 5;
+        surgePct = hub ? 16 : 9;
+        label = '積雪注意';
       }
 
+      // 実測ベース(HotelBank 2026): 豪雨・暴風時は交通結節点で消化急増(1.9〜5.0倍)、
+      // 一方T-2〜T-7の台風接近前は48.3%の宿で在庫戻り(平常3.1倍)が発生
       if (wind >= 54 || gust >= 72 || rain >= 80) {
-        if (15 > scoreBoost) { scoreBoost = 15; surgePct = 28; label = '暴風雨・欠航警戒'; }
+        if (leadDays <= 1) {
+          const b = hub ? 16 : 6;
+          if (b > scoreBoost) {
+            scoreBoost = b;
+            surgePct = hub ? 30 : 10;
+            label = hub ? '暴風雨・足止め警戒(結節点)' : '暴風雨警戒';
+          }
+        } else {
+          if (scoreBoost === 0) {
+            scoreBoost = hub ? 6 : -4;
+            surgePct = hub ? 10 : -6;
+            label = hub ? '暴風接近(結節点足止め)' : '台風接近前・在庫戻り警戒';
+          }
+        }
       } else if (wind >= 40 || rain >= 45) {
-        if (7 > scoreBoost) { scoreBoost = 7; surgePct = 12; label = '悪天候注意'; }
+        const b = (hub && leadDays <= 1) ? 8 : 4;
+        if (b > scoreBoost) {
+          scoreBoost = b;
+          surgePct = (hub && leadDays <= 1) ? 14 : 7;
+          label = '悪天候注意';
+        }
       }
 
       return { scoreBoost, surgePct, label };
+    }
+
+    function getDisasterRankAdjustment(dateStr, lat, lng) {
+      const ds = infraStatusSnapshot && infraStatusSnapshot.disasterStatus;
+      if (!ds || typeof ds.rank !== 'number') {
+        return { rank: 1, label: '平常', scoreBoost: 0, surgePct: 0, summary: '' };
+      }
+      const rank = Math.max(1, Math.min(10, Math.round(ds.rank)));
+      const label = ds.label || '平常';
+      const summary = ds.summary || '';
+      const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
+      if (leadDays < 0 || rank <= 2) {
+        return { rank, label, scoreBoost: 0, surgePct: 0, summary };
+      }
+
+      const items = Array.isArray(ds.activeItems) ? ds.activeItems : [];
+      const nearRadius = rank >= 7 ? 150 : 80;
+      const isNearDisaster = items.some(it =>
+        typeof it.lat === 'number' && typeof it.lng === 'number' && haversineKm(lat, lng, it.lat, it.lng) <= nearRadius
+      );
+      const hub = isTransportHub(lat, lng);
+
+      // ランク3〜10の段階別ブースト (発災直後0〜7日 + ランク7以上は復旧期30日)
+      const rankTable = {
+        3: { score: 3, surge: 5 },
+        4: { score: 6, surge: 11 },
+        5: { score: 10, surge: 18 },
+        6: { score: 15, surge: 28 },
+        7: { score: 20, surge: 38 },
+        8: { score: 25, surge: 48 },
+        9: { score: 30, surge: 60 },
+        10: { score: 35, surge: 75 }
+      };
+      const base = rankTable[rank] || { score: 0, surge: 0 };
+
+      let scoreBoost = 0;
+      let surgePct = 0;
+      if (leadDays <= 7) {
+        if (isNearDisaster || rank >= 8) {
+          scoreBoost = base.score;
+          surgePct = base.surge;
+        } else if (hub && rank >= 4) {
+          // 交通結節点への広域足止め波及
+          scoreBoost = Math.round(base.score * 0.55);
+          surgePct = Math.round(base.surge * 0.55);
+        }
+      } else if (leadDays <= 30 && rank >= 7 && (isNearDisaster || hub)) {
+        // 実測(2019年房総台風等): 大規模災害後は1〜3ヶ月復旧・応援宿泊が持続(+4.0pt OCC相当)
+        scoreBoost = rank >= 9 ? 10 : 6;
+        surgePct = rank >= 9 ? 18 : 10;
+      }
+
+      return { rank, label, scoreBoost, surgePct, summary };
     }
 
     async function refreshOpenMeteoSignal(q = appliedQuery) {
@@ -23187,6 +23309,24 @@
         }
       ];
 
+      const ds = snap.disasterStatus;
+      if (ds && typeof ds.rank === 'number') {
+        const dRank = Math.max(1, Math.min(10, Math.round(ds.rank)));
+        const dItems = Array.isArray(ds.activeItems) ? ds.activeItems : [];
+        cards.unshift({
+          key: 'disaster',
+          label: `実災害・警報状況 (ランク ${dRank}/10 · ${ds.label || '平常'})`,
+          localItems: dRank >= 3 ? dItems.slice(0, 2) : [],
+          nationwideItems: dRank === 2 ? dItems.slice(0, 3) : [],
+          localAlerts: [],
+          customOkText: ds.summary || '全国的に大きな実災害・広域交通麻痺は確認されていません',
+          links: [
+            { name: '気象庁 防災情報 ↗', url: ds.sourceUrl || 'https://www.jma.go.jp/bosai/' },
+            { name: '地震情報 ↗', url: 'https://www.jma.go.jp/bosai/map.html#contents=earthquake_map' }
+          ]
+        });
+      }
+
       const activeCards = cards.filter(c =>
         (c.localItems && c.localItems.length > 0) ||
         (c.localAlerts && c.localAlerts.length > 0) ||
@@ -23226,7 +23366,7 @@
           </div>
           ${hasLocal
             ? `<div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>`
-            : '<div class="text-[10px] text-emerald-800 leading-snug">指定ポイント周辺は平常運行です</div>'}
+            : `<div class="text-[10px] text-emerald-800 leading-snug">${c.customOkText || '指定ポイント周辺は平常運行です'}</div>`}
           ${nationwideLinksHtml ? `<div class="text-[10px] text-amber-800 leading-snug">全国他地域の情報リンク: ${nationwideLinksHtml}</div>` : ''}
           <div class="text-[10px] text-slate-500">${linksHtml}</div>
         `;

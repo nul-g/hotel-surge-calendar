@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T11:57:41.192471+00:00",
+  "checkedAt": "2026-12-14T12:16:00+00:00",
   "road": {
     "status": "公式ポータル参照",
     "items": [],
@@ -19,5 +19,44 @@
     "status": "平常運航",
     "items": [],
     "url": "https://www.snf.jp/category/operation/"
+  },
+  "disasterStatus": {
+    "rank": 2,
+    "maxRank": 10,
+    "label": "軽微・注意報級",
+    "maxShindo": "震度4(12/11)・震度3(12/14)",
+    "updatedAt": "2026-12-14T12:16:00+00:00",
+    "summary": "岩手県沖(最大震度3・12/14 01:53) / 北海道石狩・後志 大雪注意報(12/14) / 桜島 火口周辺警報(噴火警戒レベル3)継続中。広域の交通麻痺はなし。",
+    "activeItems": [
+      {
+        "title": "地震: 岩手県沖 M4.4 最大震度3 (12/14 01:53・津波なし)",
+        "lat": 39.3,
+        "lng": 142.1,
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "地震: 浦河沖 M5.0 最大震度4 (12/11 21:58・津波なし)",
+        "lat": 41.7,
+        "lng": 142.0,
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "気象庁注意報: 北海道石狩・後志 大雪注意報 / 新潟・石川・島根・千葉 強風高波注意報 (12/14)",
+        "lat": 43.0686,
+        "lng": 141.3507,
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=warning"
+      },
+      {
+        "title": "火山警報: 桜島 火口周辺警報(噴火警戒レベル3)継続 / 霧島山新燃岳・阿蘇山 レベル2",
+        "lat": 31.5858,
+        "lng": 130.6572,
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=volcano"
+      }
+    ],
+    "sourceUrl": "https://www.jma.go.jp/bosai/"
   }
 }
