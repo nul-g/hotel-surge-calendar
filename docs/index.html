@@ -425,7 +425,7 @@
           <div id="event-list" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
 
           <!-- 突発道路工事・交通欠航モニター -->
-          <div id="infra-disruption-panel" class="hidden pt-3 border-t border-slate-200 space-y-2">
+          <div id="infra-disruption-panel" class="pt-3 border-t border-slate-200 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-semibold text-slate-800">突発道路工事・インフラ切断・欠航情報</h3>
               <span id="infra-checked-at" class="text-[10px] text-slate-500">公式リンク常時監視</span>
@@ -21425,7 +21425,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -23263,6 +23263,10 @@
       }
 
       const profile = getLocalInfraProfile(q.lat, q.lng);
+      const nearestPref = getNearestPrefInfra(q.lat, q.lng);
+      const prefKeys = nearestPref && nearestPref.pref ? [nearestPref.pref] : ['__none__'];
+      const roadSplit = splitInfraItemsByPoint(snap.road && snap.road.items, prefKeys, q.lat, q.lng);
+      const airSplit = splitInfraItemsByPoint(snap.air && snap.air.items, prefKeys, q.lat, q.lng);
       const railSplit = splitInfraItemsByPoint(snap.rail && snap.rail.items, profile.railKeys, q.lat, q.lng);
       const ferrySplit = splitInfraItemsByPoint(snap.ferry && snap.ferry.items, profile.ferryKeys, q.lat, q.lng);
 
@@ -23270,8 +23274,8 @@
         {
           key: 'road',
           label: '道路工事・インフラ切断',
-          localItems: (snap.road && snap.road.items) || [],
-          nationwideItems: [],
+          localItems: roadSplit.localItems,
+          nationwideItems: roadSplit.nationwideItems,
           localAlerts: activeInfraEvents.filter(e => ['交通規制', '災害・インフラ'].includes(e.category)),
           links: [
             { name: '国交省 道路情報 ↗', url: 'https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/' }
@@ -23280,8 +23284,8 @@
         {
           key: 'air',
           label: '飛行機 欠航・遅延',
-          localItems: (snap.air && snap.air.items) || [],
-          nationwideItems: [],
+          localItems: airSplit.localItems,
+          nationwideItems: airSplit.nationwideItems,
           localAlerts: activeInfraEvents.filter(e => e.category === '航空欠航' || (e.category === '気象・交通リスク' && (e.title.includes('空港') || e.title.includes('欠航')))),
           links: [
             { name: 'ANA運航 ↗', url: 'https://www.ana.co.jp/fs/dom/jp/' },
@@ -23332,13 +23336,11 @@
         (c.localAlerts && c.localAlerts.length > 0) ||
         (c.nationwideItems && c.nationwideItems.length > 0)
       );
+      panel.classList.remove('hidden');
       if (activeCards.length === 0) {
-        grid.innerHTML = '';
-        panel.classList.add('hidden');
+        grid.innerHTML = '<div class="col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700">周辺平常</div>';
         return;
       }
-
-      panel.classList.remove('hidden');
       grid.innerHTML = '';
       activeCards.forEach(c => {
         const hasLocal = (c.localItems && c.localItems.length > 0) || (c.localAlerts && c.localAlerts.length > 0);
