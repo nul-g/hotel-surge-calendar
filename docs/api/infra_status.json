@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-13T11:57:41.192471+00:00",
+  "checkedAt": "2026-12-14T08:11:14.637809+00:00",
   "road": {
-    "status": "公式ポータル参照",
+    "status": "監視中",
     "items": [],
     "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
   },
@@ -11,8 +11,15 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "概ね平常",
-    "items": [],
+    "status": "1件検知",
+    "items": [
+      {
+        "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
+        "url": "https://www3.jrhokkaido.co.jp/webunkou/",
+        "lat": 43.0686,
+        "lng": 141.3507
+      }
+    ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
   },
   "ferry": {
