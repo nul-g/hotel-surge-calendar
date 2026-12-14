@@ -4,7 +4,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote_plus
 from urllib.request import urlopen, Request
 
 MIN_SCALE = 5000
@@ -660,6 +660,247 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
     }
 
 
+
+def _pick_no_event_baseline_date(today_str: str, all_events: list[dict], lat: float, lng: float) -> str:
+    """指定地点の半径30km以内に大型イベントが無い通常の火・水曜を探す"""
+    base_start = date.fromisoformat(today_str) + timedelta(days=14)
+    for offset in range(28):
+        cand = base_start + timedelta(days=offset)
+        if cand.weekday() not in (1, 2):
+            continue
+        c_str = cand.isoformat()
+        has_ev = False
+        for ev in all_events:
+            if (ev.get("scale") or 0) < MIN_SCALE:
+                continue
+            if (ev.get("startDate") or "") <= c_str <= (ev.get("endDate") or ""):
+                ev_lat = ev.get("lat")
+                ev_lng = ev.get("lng")
+                if ev_lat is not None and ev_lng is not None and _haversine_km(lat, lng, ev_lat, ev_lng) <= 30.0:
+                    has_ev = True
+                    break
+        if not has_ev:
+            return c_str
+    return _pick_baseline_weekday(today_str)
+
+
+def _fetch_google_hotels_prices(query_area: str, checkin: str, checkout: str) -> dict:
+    """Googleホテル公開ページから料金帯（中央値・最安・1万円以下件数）を抽出（ボット制限時は空で安全に返す）"""
+    url = (
+        f"https://www.google.com/travel/hotels?q={quote_plus(query_area + ' ホテル')}"
+        f"&checkin={checkin}&checkout={checkout}&adults=1&hl=ja&gl=jp&curr=JPY"
+    )
+    html = fetch_text(url, timeout=12)
+    # 宿泊料金らしい妥当な日本円表記（¥3,000〜¥150,000）のみ抽出
+    raw_nums = re.findall(r"[¥￥]\s*([1-9][0-9]{0,2}(?:,[0-9]{3})+)", html)
+    prices = []
+    for s in raw_nums:
+        try:
+            val = int(s.replace(",", ""))
+            if 3000 <= val <= 150000:
+                prices.append(val)
+        except ValueError:
+            pass
+    if not prices:
+        return {"ok": False, "count": 0, "minYen": None, "medianYen": None, "under10kCount": 0, "url": url}
+    prices.sort()
+    mid = len(prices) // 2
+    median_yen = prices[mid] if len(prices) % 2 == 1 else round((prices[mid - 1] + prices[mid]) / 2)
+    return {
+        "ok": True,
+        "count": len(prices),
+        "minYen": prices[0],
+        "medianYen": median_yen,
+        "under10kCount": sum(1 for p in prices if p <= 10000),
+        "url": url,
+    }
+
+
+
+MAX_GOOGLE_HOTELS_BACKUP_MONTHS = 12
+
+
+def _month_sample_dates(month_key: str) -> list[str]:
+    """対象月(YYYY-MM)から平日・週末を含む代表的な複数日(月単位サンプリング用)を返す"""
+    y, m = map(int, month_key.split("-"))
+    dates = []
+    for day in (4, 10, 15, 20, 24, 28):
+        try:
+            d = date(y, m, day)
+            dates.append(d.isoformat())
+        except ValueError:
+            pass
+    return dates
+
+
+def _median_int(vals: list[int]) -> int | None:
+    clean = sorted(int(v) for v in vals if v and v > 0)
+    if not clean:
+        return None
+    mid = len(clean) // 2
+    return clean[mid] if len(clean) % 2 == 1 else round((clean[mid - 1] + clean[mid]) / 2)
+
+
+def update_monthly_google_hotels_backup(today_str: str, all_events: list[dict], backup_path: str) -> dict:
+    """月に1回、全国47都道府県のGoogleホテル料金を月単位で検索・蓄積し、最大12ヶ月(1年期限)を保持して通常価格と高騰帯を割り出す"""
+    existing = {"maxMonths": MAX_GOOGLE_HOTELS_BACKUP_MONTHS, "months": {}, "prefectures": {}}
+    if os.path.exists(backup_path):
+        try:
+            with open(backup_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict) and isinstance(loaded.get("months"), dict):
+                    existing = loaded
+        except Exception:
+            pass
+
+    months_map: dict = existing.get("months", {})
+    month_key = today_str[:7]
+    force_run = os.environ.get("FORCE_MONTHLY_HOTEL_BACKUP", "false").strip().lower() == "true"
+
+    if month_key not in months_map or force_run:
+        sample_dates = _month_sample_dates(month_key)
+        month_prefs = {}
+        for idx, (pref, (lat, lng)) in enumerate(PREF_COORDS.items()):
+            quiet_prices = []
+            surge_prices = []
+            all_prices = []
+            # 負荷を抑えるため月内4日（平日・週末混合）を抽出
+            for d_str in sample_dates[:4]:
+                has_ev = any(
+                    (ev.get("scale") or 0) >= MIN_SCALE
+                    and (ev.get("startDate") or "") <= d_str <= (ev.get("endDate") or "")
+                    and ev.get("lat") is not None and ev.get("lng") is not None
+                    and _haversine_km(lat, lng, ev["lat"], ev["lng"]) <= 30.0
+                    for ev in all_events
+                )
+                d_out = (date.fromisoformat(d_str) + timedelta(days=1)).isoformat()
+                try:
+                    res = _fetch_google_hotels_prices(pref, d_str, d_out)
+                    if res.get("ok") and res.get("medianYen"):
+                        med = int(res["medianYen"])
+                        all_prices.append(med)
+                        if has_ev or date.fromisoformat(d_str).weekday() in (4, 5):
+                            surge_prices.append(med)
+                        else:
+                            quiet_prices.append(med)
+                except Exception:
+                    pass
+                time.sleep(0.25)
+            month_prefs[pref] = {
+                "lat": lat,
+                "lng": lng,
+                "quietMedianYen": _median_int(quiet_prices),
+                "surgeMedianYen": _median_int(surge_prices),
+                "overallMedianYen": _median_int(all_prices),
+                "sampleCount": len(all_prices),
+            }
+        months_map[month_key] = {
+            "collectedAt": datetime.now(timezone.utc).isoformat(),
+            "prefectures": month_prefs,
+        }
+
+    # 最大12ヶ月のみ保持（13ヶ月目に入ったら一番古い月のデータを削除）
+    retained_keys = sorted(months_map.keys())[-MAX_GOOGLE_HOTELS_BACKUP_MONTHS:]
+    months_map = {k: months_map[k] for k in retained_keys}
+
+    # 保持中の最大12ヶ月分から都道府県別の深い通常価格・高騰時価格を集計
+    pref_summary = {}
+    for pref, (lat, lng) in PREF_COORDS.items():
+        q_vals = []
+        s_vals = []
+        o_vals = []
+        for mk in retained_keys:
+            pdata = (months_map[mk].get("prefectures") or {}).get(pref) or {}
+            if pdata.get("quietMedianYen"):
+                q_vals.append(int(pdata["quietMedianYen"]))
+            if pdata.get("surgeMedianYen"):
+                s_vals.append(int(pdata["surgeMedianYen"]))
+            if pdata.get("overallMedianYen"):
+                o_vals.append(int(pdata["overallMedianYen"]))
+        deep_base = _median_int(q_vals)
+        if deep_base is None and o_vals:
+            o_sorted = sorted(o_vals)
+            deep_base = o_sorted[max(0, len(o_sorted) // 4)]
+        surge_med = _median_int(s_vals)
+        obs_surge_pct = (
+            round(((surge_med - deep_base) / deep_base) * 100)
+            if (deep_base and surge_med and deep_base > 0)
+            else None
+        )
+        pref_summary[pref] = {
+            "lat": lat,
+            "lng": lng,
+            "deepBaselineYen": deep_base,
+            "surgeMedianYen": surge_med,
+            "observedMaxSurgePct": obs_surge_pct,
+            "monthsBackedUp": len([mk for mk in retained_keys if ((months_map[mk].get("prefectures") or {}).get(pref) or {}).get("sampleCount", 0) > 0]),
+        }
+
+    return {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "maxMonths": MAX_GOOGLE_HOTELS_BACKUP_MONTHS,
+        "retainedMonths": retained_keys,
+        "monthCount": len(retained_keys),
+        "prefectures": pref_summary,
+        "months": months_map,
+    }
+
+
+def fetch_google_hotel_snapshots(today_str: str, all_events: list[dict]) -> dict:
+    """1時間に1回、主要都市のGoogleホテル料金を集計し、イベントの無い通常日の料金と照合する"""
+    major_hubs = [
+        ("東京中心部", 35.6812, 139.7671, "東京"),
+        ("大阪中心部", 34.6937, 135.5023, "大阪"),
+        ("名古屋中心部", 35.1709, 136.8815, "名古屋"),
+        ("福岡・博多", 33.5902, 130.4207, "博多"),
+        ("札幌中心部", 43.0687, 141.3508, "札幌"),
+        ("京都中心部", 35.0116, 135.7681, "京都"),
+        ("仙台中心部", 38.2601, 140.8824, "仙台"),
+        ("広島中心部", 34.3977, 132.4754, "広島"),
+    ]
+    checkin = today_str
+    checkout = (date.fromisoformat(today_str) + timedelta(days=1)).isoformat()
+    hubs_out = []
+    live_count = 0
+    for i, (hub_name, lat, lng, q_name) in enumerate(major_hubs):
+        if i > 0:
+            time.sleep(0.8)
+        base_in = _pick_no_event_baseline_date(today_str, all_events, lat, lng)
+        base_out = (date.fromisoformat(base_in) + timedelta(days=1)).isoformat()
+        try:
+            cur = _fetch_google_hotels_prices(q_name, checkin, checkout)
+            time.sleep(0.6)
+            base = _fetch_google_hotels_prices(q_name, base_in, base_out)
+            cur_med = cur.get("medianYen") if cur.get("ok") else None
+            base_med = base.get("medianYen") if base.get("ok") else None
+            dev_pct = round(((cur_med - base_med) / base_med) * 100) if (cur_med and base_med and base_med > 0) else None
+            if cur.get("ok") and base.get("ok"):
+                live_count += 1
+            hubs_out.append({
+                "hub": hub_name,
+                "lat": lat,
+                "lng": lng,
+                "checkinDate": checkin,
+                "checkoutDate": checkout,
+                "baselineDate": base_in,
+                "currentMedianYen": cur_med,
+                "currentMinYen": cur.get("minYen"),
+                "baselineMedianYen": base_med,
+                "deviationPct": dev_pct,
+                "under10kCount": cur.get("under10kCount", 0),
+                "ok": bool(cur.get("ok") and base.get("ok")),
+            })
+        except Exception as exc:
+            print(f"Google Hotels fetch skipped ({hub_name}): {exc}")
+    return {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "enabled": live_count > 0,
+        "status": "live" if live_count > 0 else "js_or_blocked",
+        "liveHubCount": live_count,
+        "hubs": hubs_out,
+    }
+
+
 def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
     """楽天トラベル空室検索API (ENABLE_RAKUTEN_API=true またはキー設定時の手動有効化で標準時比較まで実行)"""
     app_id = os.environ.get("RAKUTEN_APP_ID", "").strip()
@@ -921,6 +1162,15 @@ def main() -> None:
 
     with open(os.path.join(OUTPUT_DIR, "rakuten_hotels.json"), "w", encoding="utf-8") as f:
         json.dump(rakuten_snapshot, f, ensure_ascii=False, indent=2)
+
+    google_hotels_snapshot = fetch_google_hotel_snapshots(today_str, all_events)
+    with open(os.path.join(OUTPUT_DIR, "google_hotels.json"), "w", encoding="utf-8") as f:
+        json.dump(google_hotels_snapshot, f, ensure_ascii=False, indent=2)
+
+    monthly_backup_path = os.path.join(OUTPUT_DIR, "google_hotels_monthly_backup.json")
+    monthly_backup = update_monthly_google_hotels_backup(today_str, all_events, monthly_backup_path)
+    with open(monthly_backup_path, "w", encoding="utf-8") as f:
+        json.dump(monthly_backup, f, ensure_ascii=False, indent=2)
 
     print(f"[{sync_report['checkedAt']}] Checked {checked_count}, fixed {fixed_count}, updated {updated_count}, disasters {disaster_alert_count}, output {len(all_events)} events across {len(REGIONS)} regions.")
 

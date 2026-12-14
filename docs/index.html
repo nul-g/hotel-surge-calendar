@@ -20759,14 +20759,36 @@
       };
     }
 
+    function getMonthlyBackupPriceProfile(lat, lng) {
+      if (!googleHotelsMonthlyBackup || !googleHotelsMonthlyBackup.prefectures) return null;
+      let best = null;
+      let bestDist = Infinity;
+      Object.entries(googleHotelsMonthlyBackup.prefectures).forEach(([prefName, p]) => {
+        if (!p || !p.deepBaselineYen) return;
+        const d = haversineKm(lat, lng, p.lat, p.lng);
+        if (d < bestDist) {
+          bestDist = d;
+          best = { prefName, ...p };
+        }
+      });
+      return best;
+    }
+
     function estimateBaseHotelPrice(lat, lng) {
+      const mp = getMonthlyBackupPriceProfile(lat, lng);
       for (const hub of MAJOR_METRO_HUBS) {
         if (haversineKm(lat, lng, hub.lat, hub.lng) <= hub.r) {
-          return { priceYen: hub.basePriceYen || 9000, label: hub.name };
+          return {
+            priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : (hub.basePriceYen || 9000),
+            label: hub.name
+          };
         }
       }
       const pref = getNearestPrefInfra(lat, lng);
-      return { priceYen: pref.basePriceYen || 7500, label: `${pref.name}エリア` };
+      return {
+        priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : (pref.basePriceYen || 7500),
+        label: `${pref.name}エリア`
+      };
     }
 
     function getLiveRakutenHubSignal(lat, lng) {
@@ -21201,6 +21223,26 @@
       const weatherAdj = (typeof getOpenMeteoDayAdjustment === 'function')
         ? getOpenMeteoDayAdjustment(dateStr, lat, lng)
         : { scoreBoost: 0, surgePct: 0, label: '' };
+      const googleHotelsAdj = (typeof getGoogleHotelsDayAdjustment === 'function')
+        ? getGoogleHotelsDayAdjustment(dateStr, lat, lng, eventScore)
+        : { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: null };
+      const mp = googleHotelsAdj.monthlyProfile || (typeof getMonthlyBackupPriceProfile === 'function' ? getMonthlyBackupPriceProfile(lat, lng) : null);
+      let backupScoreAdj = 0;
+      let backupNote = '';
+      if (mp && mp.deepBaselineYen) {
+        if (mp.observedMaxSurgePct != null && eventScore >= 50) {
+          const ceilingPct = Math.max(15, Math.round(mp.observedMaxSurgePct * 1.15));
+          if (eventSurgePct > ceilingPct * 1.15) {
+            eventSurgePct = Math.round((eventSurgePct + ceilingPct) / 2);
+            backupScoreAdj = -8;
+          } else if (mp.observedMaxSurgePct >= 70 && eventScore >= 65) {
+            backupScoreAdj = 4;
+          }
+        }
+        backupNote = mp.surgeMedianYen
+          ? `${mp.monthsBackedUp || 1}ヶ月学習(通常¥${mp.deepBaselineYen.toLocaleString('ja-JP')}/高騰¥${mp.surgeMedianYen.toLocaleString('ja-JP')})`
+          : `${mp.monthsBackedUp || 1}ヶ月学習(通常¥${mp.deepBaselineYen.toLocaleString('ja-JP')})`;
+      }
 
       // 1万円以下のビジネスホテル残存監視（実測API待機時は推定相場ベースで残存余地を判定しピークを抑制）
       let modelUnder10kScore = 0;
@@ -21221,7 +21263,7 @@
         under10kNote = `1万円以下帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
       }
 
-      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct - modelUnder10kSurge);
+      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
       const multiplier = (1 + totalSurgePct / 100).toFixed(2);
       const clusterBonusScore = Math.round(clusterPct * 0.65);
 
@@ -21233,6 +21275,9 @@
         clusterBonusScore,
         rakutenScoreBoost: rakutenAdj.scoreBoost,
         rakutenSurgePct: rakutenAdj.surgePct,
+        googleHotelsScoreAdj: (googleHotelsAdj.scoreAdj || 0) + backupScoreAdj,
+        googleHotelsSurgeAdj: googleHotelsAdj.surgeAdj || 0,
+        googleHotelsNote: [googleHotelsAdj.note, backupNote].filter(Boolean).join(' · '),
         under10kBizCount,
         modelUnder10kScore,
         modelUnder10kSurge,
@@ -21291,10 +21336,13 @@
         return acc + item.demandK * itemC;
       }, 0);
       const rawScore = weightedCitySum * overlapMult * cal.factor;
-      const eventOnlyScore = Math.min(100, Math.round(rawScore));
+      const compressedScore = rawScore > 55
+        ? 55 + (100 - 55) * (1 - Math.exp(-(rawScore - 55) / 55))
+        : rawScore;
+      const eventOnlyScore = Math.min(100, Math.round(compressedScore));
       const surgeContext = buildSurgeContextFromMatched(matched, q.lat, q.lng);
       const ext = evaluateExternalFactors(dateStr, q.lat, q.lng, eventOnlyScore, surgeContext);
-      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) - (ext.modelUnder10kScore || 0)));
+      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) + (ext.googleHotelsScoreAdj || 0) - (ext.modelUnder10kScore || 0)));
       return { dateStr, score, eventOnlyScore, totalDemand, cal, matched, ext };
     }
 
@@ -21342,7 +21390,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22083,14 +22131,14 @@
 
         cell.addEventListener('click', () => {
           if (calDrag.suppressNextClick) return;
+          const { evalStartStr } = getViewingMonthRange(state.monthOffset);
           const selected = getSelectedRangeDates();
           const isInSel = selected.includes(dateStr);
-          const isDefaultTodayOnly = (selected.length === 1 && selected[0] === TODAY_STR);
-          if (!isInSel && !isDefaultTodayOnly) {
-            state.rangeStart = TODAY_STR;
+          const isSingleDefault = (selected.length <= 1 && (selected[0] === TODAY_STR || selected[0] === evalStartStr));
+          if (!isInSel && !isSingleDefault) {
+            state.rangeStart = dateStr;
             state.rangeDays = 1;
             renderAll();
-            return;
           }
           openDayModal(dateStr);
         });
@@ -22378,6 +22426,7 @@
       if (extEl) {
         const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
         if (peakExt.weatherLabel && peakExt.weatherSurgePct > 0) parts.unshift(`気象リスク: ${peakExt.weatherLabel} (+${peakExt.weatherSurgePct}%)`);
+        if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
         if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
         if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
         extEl.textContent = parts.join(' · ');
@@ -22535,7 +22584,7 @@
           extBox.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-1 font-semibold text-slate-800">
               <span>想定暴騰率: +${dExt.totalSurgePct}% (×${dExt.multiplier}倍)</span>
-              <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
+              <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.googleHotelsNote ? ` / ${dExt.googleHotelsNote}` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
               <div class="p-1.5 rounded bg-white border border-slate-200">
@@ -22945,6 +22994,43 @@
     }
 
     let infraStatusSnapshot = null;
+    let googleHotelsSnapshot = null;
+    let googleHotelsMonthlyBackup = null;
+
+    function getGoogleHotelsDayAdjustment(dateStr, lat, lng, eventScore = 0) {
+      const mp = getMonthlyBackupPriceProfile(lat, lng);
+      if (!googleHotelsSnapshot || !googleHotelsSnapshot.enabled || !Array.isArray(googleHotelsSnapshot.hubs)) {
+        return { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: mp };
+      }
+      let nearest = null;
+      let bestDist = Infinity;
+      googleHotelsSnapshot.hubs.forEach(h => {
+        if (!h || !h.ok || !h.currentMedianYen || !h.baselineMedianYen) return;
+        const d = haversineKm(lat, lng, h.lat, h.lng);
+        if (d < bestDist) { bestDist = d; nearest = h; }
+      });
+      if (!nearest || bestDist > 35) return { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: mp };
+      if (nearest.checkinDate && nearest.checkinDate !== dateStr) {
+        return { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: mp };
+      }
+      // 12ヶ月バックアップの深い通常価格があれば優先して照合
+      const refBaselineYen = (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : nearest.baselineMedianYen;
+      const devPct = Math.round(((nearest.currentMedianYen - refBaselineYen) / refBaselineYen) * 100);
+      let scoreAdj = 0;
+      let surgeAdj = 0;
+      if (devPct <= 10) {
+        scoreAdj = eventScore >= 70 ? -25 : (eventScore >= 45 ? -15 : -5);
+        surgeAdj = -25;
+      } else if (devPct <= 25) {
+        if (eventScore >= 75) { scoreAdj = -10; surgeAdj = -10; }
+      } else if (devPct >= 45) {
+        scoreAdj = Math.min(20, Math.round((devPct - 25) * 0.35));
+        surgeAdj = Math.min(40, Math.round((devPct - 25) * 0.50));
+      }
+      const sign = devPct >= 0 ? '+' : '';
+      const note = `Googleホテル実勢: 通常¥${refBaselineYen.toLocaleString('ja-JP')}→¥${nearest.currentMedianYen.toLocaleString('ja-JP')} (${sign}${devPct}%)`;
+      return { scoreAdj, surgeAdj, deviationPct: devPct, note, fromLive: true, monthlyProfile: mp };
+    }
 
     function getLocalInfraProfile(lat, lng) {
       const pref = getNearestPrefInfra(lat, lng).name;
@@ -23156,6 +23242,21 @@
           renderInfraDisruptionPanel(appliedQuery);
         }
       } catch (e) {}
+      try {
+        const mb = await fetch('./api/google_hotels_monthly_backup.json?t=' + Date.now(), { cache: 'no-store' });
+        if (mb.ok) {
+          googleHotelsMonthlyBackup = await mb.json();
+        }
+      } catch (e) {}
+      try {
+        const g = await fetch('./api/google_hotels.json?t=' + Date.now(), { cache: 'no-store' });
+        if (g.ok) {
+          googleHotelsSnapshot = await g.json();
+        }
+      } catch (e) {}
+      if ((googleHotelsSnapshot && googleHotelsSnapshot.enabled) || (googleHotelsMonthlyBackup && googleHotelsMonthlyBackup.monthCount > 0)) {
+        renderAll();
+      }
     }
 
     document.getElementById('btn-prev-month').addEventListener('click', () => {
