@@ -21503,7 +21503,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24289,7 +24289,7 @@
       panel.classList.remove('hidden');
       grid.innerHTML = '';
 
-      // 1. 上側: 指定ポイント近辺の情報（無い時は「--」）
+      // 1. 上側: 指定ポイント近辺の情報（無い時は「情報の発表はありません。」）
       if (localCards.length > 0) {
         localCards.forEach(c => {
           const box = document.createElement('div');
@@ -24312,7 +24312,7 @@
       } else {
         const emptyLocal = document.createElement('div');
         emptyLocal.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600';
-        emptyLocal.textContent = '指定ポイント近辺: --';
+        emptyLocal.textContent = '指定ポイント近辺: 情報の発表はありません。';
         grid.appendChild(emptyLocal);
       }
 
