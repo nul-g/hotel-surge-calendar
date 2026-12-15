@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-14T12:16:00+00:00",
+  "checkedAt": "2026-12-15T03:46:25.992365+00:00",
   "road": {
-    "status": "公式ポータル参照",
+    "status": "監視中",
     "items": [],
     "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
   },
@@ -11,8 +11,15 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "概ね平常",
-    "items": [],
+    "status": "1件検知",
+    "items": [
+      {
+        "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
+        "url": "https://www3.jrhokkaido.co.jp/webunkou/",
+        "lat": 43.0686,
+        "lng": 141.3507
+      }
+    ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
   },
   "ferry": {
@@ -21,40 +28,54 @@
     "url": "https://www.snf.jp/category/operation/"
   },
   "disasterStatus": {
-    "rank": 2,
+    "rank": 7,
     "maxRank": 10,
-    "label": "軽微・注意報級",
-    "maxShindo": "震度4(12/11)・震度3(12/14)",
-    "updatedAt": "2026-12-14T12:16:00+00:00",
-    "summary": "岩手県沖(最大震度3・12/14 01:53) / 北海道石狩・後志 大雪注意報(12/14) / 桜島 火口周辺警報(噴火警戒レベル3)継続中。広域の交通麻痺はなし。",
+    "label": "災害救助法・特別警報級",
+    "maxShindo": "3",
+    "updatedAt": "2026-12-15T03:46:33.426583+00:00",
+    "summary": "地震: 岩手県沖 M4.4 最大震度3 (2026-12-14 01:53) / 地震: 国内震源域 M 最大震度3 (2026-12-14 01:53) / 【千葉県気象警報・注意報】北東部、南部では、強風や高波に注意してください。",
     "activeItems": [
       {
-        "title": "地震: 岩手県沖 M4.4 最大震度3 (12/14 01:53・津波なし)",
+        "title": "地震: 岩手県沖 M4.4 最大震度3 (2026-12-14 01:53)",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
         "lat": 39.3,
-        "lng": 142.1,
+        "lng": 142.1
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度3 (2026-12-14 01:53)",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "地震: 浦河沖 M5.0 最大震度4 (12/11 21:58・津波なし)",
-        "lat": 41.7,
-        "lng": 142.0,
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+        "title": "【千葉県気象警報・注意報】北東部、南部では、強風や高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "気象庁注意報: 北海道石狩・後志 大雪注意報 / 新潟・石川・島根・千葉 強風高波注意報 (12/14)",
-        "lat": 43.0686,
-        "lng": 141.3507,
+        "title": "【千葉県暴風（雪）警報・注意報】北東部、南部では、強風に注意してください。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=warning"
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "火山警報: 桜島 火口周辺警報(噴火警戒レベル3)継続 / 霧島山新燃岳・阿蘇山 レベル2",
-        "lat": 31.5858,
-        "lng": 130.6572,
+        "title": "【東京都気象警報・注意報】伊豆諸島北部、伊豆諸島南部では、強風や高波に注意してください。小笠原諸島では、落雷に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【東京都暴風（雪）警報・注意報】伊豆諸島北部、伊豆諸島南部では、強風に注意してください。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=volcano"
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【沖縄本島地方気象警報・注意報】沖縄本島地方では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【八重山地方気象警報・注意報】八重山地方では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "sourceUrl": "https://www.jma.go.jp/bosai/"
