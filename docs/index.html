@@ -47,7 +47,10 @@
       user-select: none;
     }
     .venue-hit-marker {
-      cursor: default !important;
+      cursor: pointer !important;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: auto !important;
     }
     .leaflet-tooltip.venue-detail-tooltip {
       background-color: #0f172a;
@@ -454,6 +457,26 @@
   <script>
     // 全国主要実在イベントデータ
     let EVENTS = [
+{
+  "id": "ev_kr_jp_summit_202701",
+  "title": "日韓首脳会談（韓国・李在明大統領 訪日調整中）",
+  "venue": "福井県あわら市（あわら温泉）・小松空港周辺",
+  "lat": 36.2131,
+  "lng": 136.2286,
+  "startDate": "2027-01-08",
+  "endDate": "2027-01-09",
+  "scale": 6000,
+  "awayRate": 0.85,
+  "isWideArea": true,
+  "earlyStart": true,
+  "time": "日程調整中（警備・交通規制終日警戒）",
+  "trafficNote": "【インフラ・交通警戒】韓国・李在明大統領の訪日（2027年1月8〜9日を軸に調整中・公式確定前）。小松空港〜北陸道〜あわら温泉・芦原温泉駅周辺で大規模警備・検問・一時通行止め及び随行団・報道陣の宿泊集中見込み。",
+  "category": "外交・首脳会談",
+  "source": "https://www.yomiuri.co.jp/politics/20261203-GYT1T00331/",
+  "hasTrafficRestriction": true,
+  "status": "scheduled",
+  "statusNote": "日韓両政府で2027年1月8〜9日を軸に調整中（2026年12月15日時点）"
+},
   {
     "id": "ev14",
     "title": "国公立大学 二次試験 前期日程 (福岡エリア)",
@@ -20323,6 +20346,10 @@
       return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日(${days[d.getDay()]})`;
     }
 
+    function formatSlashDate(dateStr) {
+      return String(dateStr || '').replace(/(\d{4})-(\d{1,2})-(\d{1,2})/g, '$1/$2/$3');
+    }
+
     function formatEventDateRange(ev) {
       if (!ev.endDate || ev.startDate === ev.endDate) return formatFullDate(ev.startDate);
       return `${formatFullDate(ev.startDate)} 〜 ${formatFullDate(ev.endDate)}`;
@@ -20876,17 +20903,20 @@
       return (nearest && bestDist <= 30) ? { ...nearest, distKm: bestDist } : null;
     }
 
-    function buildVenueHotelLinks(ev, stayInStr, q = appliedQuery) {
+    function buildVenueHotelLinks(ev, stayInStr, q = appliedQuery, stayOutOverride = null) {
       const targetQ = q || appliedQuery;
-      const stayOutStr = addDays(stayInStr, 1);
+      const safeIn = (stayInStr && stayInStr >= TODAY_STR) ? stayInStr : TODAY_STR;
+      const defaultOut = addDays(safeIn, 1);
+      const safeOut = (stayOutOverride && stayOutOverride > safeIn) ? stayOutOverride : defaultOut;
+      const stayCount = Math.max(1, Math.round((new Date(safeOut + 'T00:00:00') - new Date(safeIn + 'T00:00:00')) / 86400000));
       const areaQuery = extractHotelSearchAreaName(targetQ);
-      const [y1, m1, d1] = stayInStr.split('-');
-      const [y2, m2, d2] = stayOutStr.split('-');
-      const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(stayInStr)}&checkout=${encodeURIComponent(stayOutStr)}&adults=1&hl=ja&gl=jp`;
+      const [y1, m1, d1] = safeIn.split('-');
+      const [y2, m2, d2] = safeOut.split('-');
+      const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(safeIn)}&checkout=${encodeURIComponent(safeOut)}&adults=1&hl=ja&gl=jp`;
       const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${Number(y1)}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${Number(y2)}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1&f_heya_su=1`;
       const jalanArea = getJalanAreaCodes(targetQ, areaQuery);
-      const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${Number(y1)}&stayMonth=${Number(m1)}&stayDay=${Number(d1)}&stayCount=1&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
-      return { gUrl, rUrl, jUrl };
+      const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${Number(y1)}&stayMonth=${Number(m1)}&stayDay=${Number(d1)}&stayCount=${stayCount}&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
+      return { gUrl, rUrl, jUrl, stayInStr: safeIn, stayOutStr: safeOut, stayCount };
     }
 
     function estimateVenueHotelCapacity(lat, lng) {
@@ -21473,7 +21503,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -21483,6 +21513,7 @@
     let gmapUserMarker = null;
     let gmapRadiusCircle = null;
     let gmapVenueItems = [];
+    let gmapRoadPolylines = [];
     let gmapInfoWindow = null;
     let gmapInfoWindowOpen = false;
     let suppressMapClickUntil = 0;
@@ -21647,6 +21678,10 @@
         if (item && item.setMap) item.setMap(null);
       });
       gmapVenueItems = [];
+      gmapRoadPolylines.forEach(line => {
+        if (line && line.setMap) line.setMap(null);
+      });
+      gmapRoadPolylines = [];
       if (gmapInfoWindow) gmapInfoWindow.close();
       gmapInfoWindowOpen = false;
     }
@@ -21863,6 +21898,719 @@
     }).addTo(map);
 
     const venueLayer = L.layerGroup().addTo(map);
+    const roadRestrictionLayer = L.layerGroup().addTo(map);
+
+    const ROAD_RESTRICTION_CORRIDORS = [
+      // === 要人来日・外交 ===
+      {
+        id: 'road_kr_jp_summit_202701',
+        eventIds: ['ev_kr_jp_summit_202701'],
+        label: '日韓首脳会談 警備・交通規制警戒ルート',
+        roadName: '小松空港〜北陸道（片山津IC・金津IC）〜芦原温泉駅〜あわら温泉',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '韓国・李在明大統領 訪日調整中（1/8〜9軸）。空港・高速IC・温泉街周辺で一時通行止めや検問・厳重警備が見込まれます。',
+        coords: [[36.3939, 136.4075], [36.3970, 136.4160], [36.3735, 136.3606], [36.3010, 136.3090], [36.2367, 136.2834], [36.2150, 136.2352], [36.2131, 136.1920]]
+      },
+      // === 北海道・東北イベント ===
+      {
+        id: 'road_hokkaido_marathon',
+        eventIds: ['ev137'],
+        label: '北海道マラソン 交通規制コース',
+        roadName: '大通公園〜すすきの〜創成川通〜新川通〜北海道大学',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '札幌市内中心部・新川通で長時間通行止め規制が実施されます。',
+        coords: [[43.0598, 141.3458], [43.0554, 141.3534], [43.0762, 141.3526], [43.1125, 141.3092], [43.0708, 141.3418], [43.0598, 141.3458]]
+      },
+      {
+        id: 'road_aomori_sakura_marathon',
+        eventIds: ['flagship_all47_1'],
+        label: 'あおもり桜マラソン 交通規制コース',
+        roadName: '野木和公園〜青森ベイブリッジ〜青森駅周辺〜合浦公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '青森市街・ベイエリア沿岸で通行止め規制が実施されます。',
+        coords: [[40.8524, 140.6773], [40.8295, 140.7332], [40.8286, 140.7689], [40.8225, 140.7474]]
+      },
+      {
+        id: 'road_aomori_nebuta',
+        eventIds: ['ev105'],
+        label: '青森ねぶた祭 運行・交通規制エリア',
+        roadName: '国道4号・新町通・八甲通（青森市中心部）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '夜間運行時間帯に青森市中心部で大規模交通規制が行われます。',
+        coords: [[40.8286, 140.7347], [40.8242, 140.7445], [40.8204, 140.7518], [40.8245, 140.7554], [40.8286, 140.7347]]
+      },
+      {
+        id: 'road_sendai_tanabata',
+        eventIds: ['ev106'],
+        label: '仙台七夕まつり 中心部交通規制',
+        roadName: '広瀬通・青葉通・定禅寺通（仙台駅前〜西公園）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '前夜祭花火・祭り期間中は仙台中心部で通行止め・迂回規制が行われます。',
+        coords: [[38.2601, 140.8824], [38.2606, 140.8719], [38.2598, 140.8615], [38.2652, 140.8672]]
+      },
+      {
+        id: 'road_iwaki_marathon',
+        eventIds: ['flagship_all47_3'],
+        label: 'いわきサンシャインマラソン 交通規制コース',
+        roadName: 'いわき陸上競技場〜小名浜港〜江名港折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '小名浜臨海部・県道15号・26号沿線で交通規制が実施されます。',
+        coords: [[37.0322, 140.8968], [36.9438, 140.9032], [36.9682, 140.9585], [36.9438, 140.9032]]
+      },
+      // === 関東イベント ===
+      {
+        id: 'road_new_year_ekiden',
+        eventIds: ['nat_new_year_ekiden_2027', 'nat_new_year_ekiden_2027_yr2028'],
+        label: 'ニューイヤー駅伝 交通規制コース',
+        roadName: '群馬県庁〜高崎〜伊勢崎〜太田〜桐生〜前橋',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '元旦9時〜14時頃にかけ群馬県内主要国道・県道で順次通行止めとなります。',
+        coords: [[36.3911, 139.0608], [36.3228, 139.0124], [36.3189, 139.1965], [36.2909, 139.3756], [36.4054, 139.3306], [36.3911, 139.0608]]
+      },
+      {
+        id: 'road_hakone_ekiden',
+        eventIds: ['nat_hakone_ekiden_2027', 'nat_hakone_ekiden_2027_yr2028'],
+        label: '箱根駅伝 交通規制コース（往路・復路）',
+        roadName: '国道1号・15号（大手町〜横浜〜平塚〜小田原〜箱根芦ノ湖）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '1/2・1/3の競技通過時間帯にかけ沿道で長時間通行止め・迂回規制が実施されます。',
+        coords: [[35.6877, 139.7652], [35.6285, 139.7388], [35.5308, 139.7030], [35.4658, 139.6223], [35.4005, 139.5342], [35.3390, 139.4865], [35.3276, 139.3496], [35.2562, 139.1552], [35.2328, 139.1041], [35.2036, 139.0294]]
+      },
+      {
+        id: 'road_tokyo_marathon',
+        eventIds: ['all47_cat_45'],
+        label: '東京マラソン 都心大規模交通規制コース',
+        roadName: '都庁前〜飯田橋〜日本橋〜浅草〜門前仲町〜銀座〜東京駅前',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '都心主要幹線道路で長時間通行止め（最大7時間超）および首都高一部出口規制が実施されます。',
+        coords: [[35.6896, 139.6917], [35.7021, 139.7449], [35.6841, 139.7745], [35.7111, 139.7964], [35.6719, 139.7959], [35.6720, 139.7650], [35.6812, 139.7671]]
+      },
+      {
+        id: 'road_saitama_marathon',
+        eventIds: ['all47_cat_43'],
+        label: 'さいたまマラソン 交通規制コース',
+        roadName: 'さいたまスーパーアリーナ〜浦和〜美園〜越谷方面折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '国道463号バイパス・産業道路周辺で交通規制が実施されます。',
+        coords: [[35.8949, 139.6308], [35.8617, 139.6455], [35.8935, 139.7288], [35.8892, 139.7720]]
+      },
+      {
+        id: 'road_aqualine_marathon',
+        eventIds: ['all47_cat_44'],
+        label: 'ちばアクアラインマラソン 交通規制区間',
+        roadName: '木更津〜東京湾アクアライン（木更津金田〜海ほたる）〜袖ケ浦',
+        color: '#dc2626',
+        dashArray: '6, 5',
+        note: '東京湾アクアラインが長時間通行止めとなります。',
+        coords: [[35.3745, 139.9148], [35.4215, 139.9032], [35.4642, 139.8744], [35.4295, 139.9542]]
+      },
+      {
+        id: 'road_yokohama_marathon',
+        eventIds: ['all47_cat_46'],
+        label: '横浜マラソン 交通規制コース',
+        roadName: 'みなとみらい〜本牧〜磯子〜首都高湾岸線並走〜臨港パーク',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '横浜中心部・本牧・首都高湾岸線一部区間で交通規制が実施されます。',
+        coords: [[35.4608, 139.6356], [35.4437, 139.6502], [35.4142, 139.6650], [35.3820, 139.6355], [35.4608, 139.6356]]
+      },
+      {
+        id: 'road_diet_security',
+        eventIds: ['ev168'],
+        label: '通常国会召集・永田町周辺警備規制',
+        roadName: '国会議事堂〜首相官邸〜桜田門・霞が関周辺',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '国会開会式・要人車列通過に伴い永田町・霞が関周辺で一時交通規制が行われます。',
+        coords: [[35.6759, 139.7449], [35.6733, 139.7433], [35.6772, 139.7524], [35.6798, 139.7495], [35.6759, 139.7449]]
+      },
+      {
+        id: 'road_budokan_security',
+        eventIds: ['ev174'],
+        label: '終戦記念日・皇居・九段下周辺厳戒警備',
+        roadName: '日本武道館〜九段下〜千鳥ヶ淵〜内堀通り',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '全国戦没者追悼式に伴い北の丸公園・九段下・内堀通り周辺で交通規制が実施されます。',
+        coords: [[35.6933, 139.7499], [35.6954, 139.7515], [35.6895, 139.7478], [35.6852, 139.7535]]
+      },
+      // === 北陸・甲信越イベント ===
+      {
+        id: 'road_niigata_marathon',
+        eventIds: ['all47_cat_47_yr2027'],
+        label: '新潟シティマラソン 交通規制コース',
+        roadName: 'デンカビッグスワン〜萬代橋〜日本海沿岸〜新潟市陸上競技場',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '新潟市街・信濃川沿い・海沿いルートで交通規制が実施されます。',
+        coords: [[37.8825, 139.0592], [37.9162, 139.0518], [37.9268, 139.0355], [37.9110, 139.0298]]
+      },
+      {
+        id: 'road_toyama_marathon',
+        eventIds: ['all47_cat_48_yr2027'],
+        label: '富山マラソン 交通規制コース',
+        roadName: '高岡市役所〜新湊大橋〜富岩運河環水公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '新湊大橋・国道415号周辺で通行止め規制が実施されます。',
+        coords: [[36.7540, 137.0256], [36.7833, 137.1105], [36.7069, 137.2136]]
+      },
+      {
+        id: 'road_kanazawa_marathon',
+        eventIds: ['all47_cat_49_yr2027'],
+        label: '金沢マラソン 交通規制コース',
+        roadName: '広坂〜金沢駅〜犀川・浅野川周辺〜西部緑地公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '金沢市街中心部・幹線道路で長時間通行止め規制が実施されます。',
+        coords: [[36.5612, 136.6584], [36.5781, 136.6481], [36.5489, 136.6788], [36.5685, 136.6095]]
+      },
+      {
+        id: 'road_fukui_sakura_marathon',
+        eventIds: ['flagship_all47_8'],
+        label: 'ふくい桜マラソン 交通規制コース',
+        roadName: '福井駅前〜九頭竜川〜丸岡方面〜足羽川沿い',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '福井市街・フェニックス通り・九頭竜川周辺で交通規制が実施されます。',
+        coords: [[36.0641, 136.2216], [36.1125, 136.2285], [36.0820, 136.1920], [36.0585, 136.2155]]
+      },
+      {
+        id: 'road_nagano_marathon',
+        eventIds: ['all47_cat_50'],
+        label: '長野マラソン 交通規制コース',
+        roadName: '長野運動公園〜善光寺〜エムウェーブ〜南長野運動公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '長野市街・国道18号/19号周辺で順次通行止めとなります。',
+        coords: [[36.6634, 138.2211], [36.6617, 138.1877], [36.6435, 138.2412], [36.5799, 138.1695]]
+      },
+      // === 東海イベント ===
+      {
+        id: 'road_shizuoka_marathon',
+        eventIds: ['flagship_all47_10'],
+        label: '静岡マラソン 交通規制コース',
+        roadName: '静岡市役所〜安倍川〜久能街道（いちご海岸通り）〜清水駅前',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '静岡市街・国道150号久能街道で長時間通行止め規制が実施されます。',
+        coords: [[34.9756, 138.3828], [34.9565, 138.3680], [34.9612, 138.4685], [35.0235, 138.4892]]
+      },
+      {
+        id: 'road_nagoya_womens_marathon',
+        eventIds: ['ev133'],
+        label: '名古屋ウィメンズマラソン 交通規制コース',
+        roadName: 'バンテリンドーム〜桜通〜栄〜熱田〜大須〜白川公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '桜通・伏見通・大津通など名古屋市中心部で大規模交通規制が行われます。',
+        coords: [[35.1860, 136.9474], [35.1709, 136.9084], [35.1277, 136.9083], [35.1618, 136.8992], [35.1860, 136.9474]]
+      },
+      {
+        id: 'road_zennihon_ekiden',
+        eventIds: ['ev139'],
+        label: '全日本大学駅伝 交通規制ルート',
+        roadName: '熱田神宮〜国道1号/23号（桑名・四日市・津・松阪）〜伊勢神宮',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '名古屋〜伊勢間の国道1号・23号沿線で選手通過に伴う交通規制が実施されます。',
+        coords: [[35.1277, 136.9083], [35.0645, 136.6885], [34.9651, 136.6244], [34.7186, 136.5057], [34.5782, 136.5278], [34.4550, 136.7258]]
+      },
+      {
+        id: 'road_matsusaka_marathon',
+        eventIds: ['all47_cat_80', 'all47_cat_80_yr2027'],
+        label: 'みえ松阪マラソン 交通規制コース',
+        roadName: '松阪城跡周辺〜国道166号〜櫛田川〜総合運動公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '松阪市街地・幹線道路で順次交通規制が行われます。',
+        coords: [[34.5644, 136.5269], [34.5758, 136.5332], [34.5450, 136.5655], [34.5315, 136.5015]]
+      },
+      // === 関西イベント ===
+      {
+        id: 'road_biwako_marathon',
+        eventIds: ['flagship_all47_14'],
+        label: 'びわ湖マラソン 交通規制コース',
+        roadName: '皇子山陸上競技場〜近江大橋〜湖岸道路〜烏丸半島',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '大津・草津・守山の湖岸道路（さざなみ街道）で交通規制が行われます。',
+        coords: [[35.0258, 135.8542], [34.9965, 135.8878], [35.0395, 135.9328], [35.0725, 135.9333]]
+      },
+      {
+        id: 'road_kyoto_womens_ekiden',
+        eventIds: ['nat_womens_ekiden_2027', 'nat_womens_ekiden_2027_yr2028'],
+        label: '全国都道府県対抗女子駅伝 交通規制コース',
+        roadName: '西京極〜烏丸通〜丸太町通〜東大路通〜国際会館',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '京都市内の烏丸通・丸太町通・東大路通などで大規模交通規制が行われます。',
+        coords: [[34.9942, 135.7136], [35.0037, 135.7594], [35.0185, 135.7792], [35.0628, 135.7852], [34.9942, 135.7136]]
+      },
+      {
+        id: 'road_kyoto_marathon',
+        eventIds: ['all47_cat_81'],
+        label: '京都マラソン 交通規制コース',
+        roadName: '西京極〜嵐山〜きぬかけの路〜賀茂川〜平安神宮',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '京都市西部〜北部〜左京区周辺で長時間通行止め規制が実施されます。',
+        coords: [[34.9942, 135.7141], [35.0145, 135.6775], [35.0365, 135.7225], [35.0422, 135.7645], [35.0160, 135.7824]]
+      },
+      {
+        id: 'road_gion_matsuri',
+        eventIds: ['all47_cat_62'],
+        label: '祇園祭 山鉾巡行・宵山 中心部交通規制',
+        roadName: '四条通・河原町通・御池通・新町通（京都市中京区・下京区）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '宵山歩行者天国および山鉾巡行日には四条通・河原町通・御池通が通行止めとなります。',
+        coords: [[35.0037, 135.7520], [35.0037, 135.7690], [35.0110, 135.7690], [35.0110, 135.7555], [35.0037, 135.7520]]
+      },
+      {
+        id: 'road_osaka_marathon',
+        eventIds: ['ev132'],
+        label: '大阪マラソン 都心大規模交通規制コース',
+        roadName: '大阪府庁前〜森ノ宮〜難波〜天王寺〜大阪城公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '御堂筋・千日前通・松屋町筋など大阪市内中心部で大規模交通規制が実施されます。',
+        coords: [[34.6863, 135.5262], [34.6813, 135.5340], [34.6669, 135.5003], [34.6475, 135.5138], [34.6873, 135.5262]]
+      },
+      {
+        id: 'road_kobe_marathon',
+        eventIds: ['all47_cat_82_yr2027'],
+        label: '神戸マラソン 交通規制コース',
+        roadName: '神戸市役所〜国道2号（須磨・垂水）〜明石海峡大橋手前〜ポートアイランド',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '国道2号・浜手バイパス・神戸大橋周辺で長時間交通規制が行われます。',
+        coords: [[34.6895, 135.1956], [34.6512, 135.1255], [34.6298, 135.0398], [34.6675, 135.2122]]
+      },
+      {
+        id: 'road_nara_marathon',
+        eventIds: ['all47_cat_83', 'all47_cat_83_yr2027'],
+        label: '奈良マラソン 交通規制コース',
+        roadName: 'ロートフィールド奈良〜奈良公園〜天理市街折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '国道169号・大宮通り周辺で交通規制が実施されます。',
+        coords: [[34.6967, 135.8225], [34.6815, 135.8390], [34.5965, 135.8385], [34.6967, 135.8225]]
+      },
+      // === 中国・四国イベント ===
+      {
+        id: 'road_izumo_ekiden',
+        eventIds: ['ev138'],
+        label: '出雲駅伝 交通規制コース',
+        roadName: '出雲大社〜斐伊川堤防〜平田〜出雲ドーム',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '出雲大社周辺および国道431号・斐伊川沿いで交通規制が実施されます。',
+        coords: [[35.4020, 132.6854], [35.3822, 132.7525], [35.4250, 132.8150], [35.3672, 132.7250]]
+      },
+      {
+        id: 'road_okayama_marathon',
+        eventIds: ['all47_cat_87_yr2027'],
+        label: 'おかやまマラソン 交通規制コース',
+        roadName: 'ジップアリーナ岡山〜岡山駅〜岡南大橋〜旭川沿い',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '岡山市中心部・桃太郎大通り・旭川沿線で交通規制が実施されます。',
+        coords: [[34.6806, 133.9182], [34.6662, 133.9185], [34.6148, 133.9385], [34.6653, 133.9360]]
+      },
+      {
+        id: 'road_hiroshima_ekiden',
+        eventIds: ['nat_hiroshima_mens_ekiden_2027'],
+        label: 'ひろしま男子駅伝 交通規制コース',
+        roadName: '平和記念公園〜宮島街道（廿日市・大野）折返し〜平和大通り',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '平和大通り・国道2号宮島街道で通過時間帯にかけ通行止め規制が実施されます。',
+        coords: [[34.3955, 132.4536], [34.3652, 132.3825], [34.3125, 132.3032], [34.3955, 132.4536]]
+      },
+      {
+        id: 'road_hiroshima_peace',
+        eventIds: ['ev172'],
+        label: '広島平和記念式典 厳戒警備・交通規制',
+        roadName: '平和記念公園・平和大通り・相生橋周辺',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '国内外要人の参列に伴い平和記念公園周辺で終日または早朝から厳戒警備・車両通行止めが行われます。',
+        coords: [[34.3955, 132.4536], [34.3925, 132.4510], [34.3895, 132.4565], [34.3955, 132.4565]]
+      },
+      {
+        id: 'road_shimonoseki_marathon',
+        eventIds: ['flagship_all47_21_yr2027'],
+        label: '下関海響マラソン 交通規制コース',
+        roadName: '海峡メッセ〜関門橋下〜国道191号（彦島・安岡方面）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '海峡ゆめタワー周辺〜関門海峡沿い・国道191号で交通規制が行われます。',
+        coords: [[33.9478, 130.9317], [33.9592, 130.9535], [33.9985, 130.9165], [33.9478, 130.9317]]
+      },
+      {
+        id: 'road_tokushima_marathon',
+        eventIds: ['flagship_all47_16'],
+        label: 'とくしまマラソン 交通規制コース',
+        roadName: '徳島県庁〜吉野川北岸・南岸〜徳島市陸上競技場',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '吉野川沿い県道・橋梁周辺で交通規制が実施されます。',
+        coords: [[34.0658, 134.5594], [34.0912, 134.5425], [34.0885, 134.4555], [34.0658, 134.5594]]
+      },
+      {
+        id: 'road_marugame_half',
+        eventIds: ['all47_cat_116'],
+        label: '香川丸亀国際ハーフマラソン 交通規制コース',
+        roadName: 'Pikaraスタジアム〜宇多津〜坂出折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '丸亀〜宇多津〜坂出間の県道・さぬき浜街道周辺で通行止めとなります。',
+        coords: [[34.2618, 133.7861], [34.3065, 133.8165], [34.3168, 133.8545], [34.2618, 133.7861]]
+      },
+      {
+        id: 'road_ehime_marathon',
+        eventIds: ['flagship_all47_17'],
+        label: '愛媛マラソン 交通規制コース',
+        roadName: '愛媛県庁前〜平和通〜国道196号（北条折返し）',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '松山市中心部〜国道196号北条バイパス周辺で通行止め規制が行われます。',
+        coords: [[33.8392, 132.7656], [33.8515, 132.7615], [33.9725, 132.7755], [33.8392, 132.7656]]
+      },
+      {
+        id: 'road_kochi_ryoma_marathon',
+        eventIds: ['flagship_all47_19'],
+        label: '高知龍馬マラソン 交通規制コース',
+        roadName: '高知県庁〜浦戸大橋〜桂浜・花海道〜春野総合運動公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '電車通り〜浦戸大橋〜太平洋沿い道路で長時間通行止めとなります。',
+        coords: [[33.5597, 133.5311], [33.4968, 133.5752], [33.4895, 133.4920], [33.5055, 133.4795]]
+      },
+      // === 九州・沖縄イベント ===
+      {
+        id: 'road_kitakyushu_marathon',
+        eventIds: ['all47_cat_118'],
+        label: '北九州マラソン 交通規制コース',
+        roadName: '小倉城〜東田〜門司港レトロ〜西日本総合展示場',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '国道3号・国道199号（小倉〜門司港・八幡東区）で通行止め規制が行われます。',
+        coords: [[33.8833, 130.8752], [33.8725, 130.8125], [33.9457, 130.9635], [33.8885, 130.8855]]
+      },
+      {
+        id: 'road_fukuoka_marathon',
+        eventIds: ['all47_cat_117'],
+        label: '福岡マラソン 交通規制コース',
+        roadName: '天神〜西新〜今宿〜糸島・志摩中央公園',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '明治通り・マリナ通り・今宿バイパス周辺で順次通行止め規制が実施されます。',
+        coords: [[33.5901, 130.4017], [33.5835, 130.3596], [33.5778, 130.2683], [33.5567, 130.1945]]
+      },
+      {
+        id: 'road_saga_sakura_marathon',
+        eventIds: ['flagship_all47_23'],
+        label: 'さが桜マラソン 交通規制コース',
+        roadName: 'SAGAサンライズパーク〜佐賀市街〜吉野ヶ里歴史公園〜佐賀城',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '佐賀市街・国道34号・神埼周辺で交通規制が実施されます。',
+        coords: [[33.2764, 130.2903], [33.3215, 130.3825], [33.2455, 130.3015], [33.2764, 130.2903]]
+      },
+      {
+        id: 'road_nagasaki_peace',
+        eventIds: ['ev173'],
+        label: '長崎原爆犠牲者慰霊平和祈念式典 交通規制',
+        roadName: '長崎市平和公園〜原爆資料館〜国道206号周辺',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '要人来崎に伴い平和公園・松山町周辺で厳重警備・交通規制が実施されます。',
+        coords: [[32.7760, 129.8636], [32.7728, 129.8615], [32.7685, 129.8628]]
+      },
+      {
+        id: 'road_kumamoto_marathon',
+        eventIds: ['all47_cat_120'],
+        label: '熊本城マラソン 交通規制コース',
+        roadName: '通町筋〜熊本城〜川尻〜アクアドームくまもと',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '熊本市街中心部・国道3号・川尻周辺で長時間通行止めとなります。',
+        coords: [[32.8058, 130.7065], [32.7615, 130.6845], [32.7852, 130.6785], [32.8058, 130.7065]]
+      },
+      {
+        id: 'road_miyazaki_aoshima_marathon',
+        eventIds: ['flagship_all47_27', 'flagship_all47_27_yr2027'],
+        label: '青島太平洋マラソン 交通規制コース',
+        roadName: 'ひなた県総合運動公園〜宮崎市街〜橘通り〜青島折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '国道220号・宮崎市街地〜青島間で交通規制が実施されます。',
+        coords: [[31.8258, 131.4495], [31.9092, 131.4216], [31.8052, 131.4735], [31.8258, 131.4495]]
+      },
+      {
+        id: 'road_kagoshima_marathon',
+        eventIds: ['flagship_all47_28'],
+        label: '鹿児島マラソン 交通規制コース',
+        roadName: 'ドルフィンポート跡〜仙巌園〜国道10号〜姶良重富折返し',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '鹿児島市街・国道10号（錦江湾沿い）で長時間通行止めとなります。',
+        coords: [[31.5931, 130.5624], [31.6175, 130.5765], [31.7015, 130.6215], [31.5931, 130.5624]]
+      },
+      {
+        id: 'road_naha_marathon',
+        eventIds: ['all47_cat_122_yr2027'],
+        label: 'NAHAマラソン 交通規制コース',
+        roadName: '奥武山公園〜国際通り〜与那原〜平和祈念公園〜糸満',
+        color: '#ea580c',
+        dashArray: '6, 5',
+        note: '那覇市街（国際通り・国道58号/330号）〜南部一帯で大規模交通規制が行われます。',
+        coords: [[26.2027, 127.6749], [26.2145, 127.6845], [26.1975, 127.7565], [26.0964, 127.7252], [26.1355, 127.6685], [26.2027, 127.6749]]
+      },
+      {
+        id: 'road_okinawa_memorial',
+        eventIds: ['ev171'],
+        label: '沖縄全戦没者追悼式 警備・交通規制',
+        roadName: '糸満市摩文仁・平和祈念公園〜国道331号周辺',
+        color: '#dc2626',
+        dashArray: '8, 6',
+        note: '要人来県に伴い平和祈念公園および国道331号周辺で交通規制・検問が行われます。',
+        coords: [[26.0964, 127.7252], [26.1035, 127.7165], [26.1125, 127.7420]]
+      },
+      // === 実在の長期高速道路リニューアル・通行止め工事（期間連動） ===
+      {
+        id: 'sched_tohoku_kori_kunimi',
+        startDate: '2026-08-17',
+        endDate: '2026-12-18',
+        infraKeywords: ['東北道', '桑折', '国見'],
+        label: '東北道 リニューアル工事（桑折JCT〜国見IC）',
+        roadName: '東北自動車道 桑折JCT〜国見IC（上下線・終日対面通行規制）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO東日本 床版取替工事（〜2026/12/18）。終日対面通行規制による渋滞警戒。',
+        coords: [[37.8555, 140.5112], [37.8825, 140.5515]]
+      },
+      {
+        id: 'sched_joban_hitachi',
+        startDate: '2026-09-24',
+        endDate: '2026-12-24',
+        infraKeywords: ['常磐道', '日立', '広野', '南相馬'],
+        label: '常磐道 リニューアル工事（日立中央IC〜日立北IC）',
+        roadName: '常磐自動車道 日立中央IC〜日立北IC（下り線・追越車線規制）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO東日本 リニューアル工事（〜2026/12/24）。特殊車両通行制限・渋滞警戒。',
+        coords: [[36.6015, 140.6425], [36.6635, 140.6845]]
+      },
+      {
+        id: 'sched_shutoko_etc_closure',
+        startDate: '2026-11-11',
+        endDate: '2026-12-27',
+        infraKeywords: ['首都高', '横羽線', '川口線', '汐入', '浅田', '新郷'],
+        label: '首都高 入口終日通行止め（横羽線 汐入・浅田 / 川口線 新郷）',
+        roadName: '首都高1号横羽線（汐入・浅田入口）・川口線（新郷入口）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'ETC専用化工事に伴う昼夜連続入口通行止め（〜2026/12/27 1:00）。',
+        coords: [[35.5025, 139.6985], [35.5145, 139.7115], [35.5245, 139.7235]]
+      },
+      {
+        id: 'sched_shutoko_ginza',
+        startDate: '2027-01-06',
+        endDate: '2027-02-21',
+        infraKeywords: ['首都高', '都心環状', '銀座入口'],
+        label: '首都高 都心環状線（外回り）銀座入口 通行止め',
+        roadName: '首都高 都心環状線（C1）外回り 銀座入口周辺',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '2027/1/6 20:00〜2/21 1:00 銀座入口通行止め（周辺一般道・京橋/新富町出口迂回警戒）。',
+        coords: [[35.6816, 139.7796], [35.6725, 139.7695], [35.6648, 139.7568], [35.6752, 139.7445], [35.6915, 139.7574], [35.6816, 139.7796]]
+      },
+      {
+        id: 'sched_tomei_oimatsuda_shimizu',
+        startDate: '2026-09-01',
+        endDate: '2027-04-16',
+        infraKeywords: ['東名', '富士川', '清水JCT', '大井松田'],
+        label: 'E1 東名 リニューアル工事（大井松田IC〜富士川〜清水JCT）',
+        roadName: '東名高速 大井松田IC〜足柄〜富士川スマートIC〜清水JCT',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO中日本 昼夜連続車線規制（1車線化・年末年始除く2027/4/16まで）。大規模渋滞警戒。',
+        coords: [[35.3315, 139.1385], [35.3185, 138.9855], [35.1485, 138.6255], [35.0415, 138.4815]]
+      },
+      {
+        id: 'sched_tomei_mikkabi_otowa',
+        startDate: '2026-12-01',
+        endDate: '2027-02-08',
+        infraKeywords: ['東名', '三ヶ日', '音羽蒲郡', '豊川橋'],
+        label: 'E1 東名 リニューアル工事（三ヶ日JCT〜音羽蒲郡IC）',
+        roadName: '東名高速 三ヶ日JCT〜豊川IC〜音羽蒲郡IC（豊川橋）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO中日本 車線切替・昼夜連続規制（2026/12/1〜2027/2/8・年末年始除く）。',
+        coords: [[34.7985, 137.5425], [34.8325, 137.3925], [34.8425, 137.2725]]
+      },
+      {
+        id: 'sched_hokuriku_tedorigawa',
+        startDate: '2026-02-06',
+        endDate: '2026-12-25',
+        infraKeywords: ['北陸道', '小松', '美川', '手取川橋'],
+        label: 'E8 北陸道 リニューアル工事（小松IC〜美川IC・手取川橋）',
+        roadName: '北陸自動車道 小松IC〜能美根上〜美川IC（手取川橋）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO中日本 橋梁架替工事（〜2026/12/25）。車線規制による渋滞警戒。',
+        coords: [[36.3970, 136.4160], [36.4535, 136.4695], [36.4895, 136.4945]]
+      },
+      {
+        id: 'sched_higashimeihan_kanie',
+        startDate: '2026-09-01',
+        endDate: '2027-03-31',
+        infraKeywords: ['東名阪道', '名古屋西', '蟹江'],
+        label: 'E23 東名阪道 リニューアル工事（名古屋西IC〜蟹江IC）',
+        roadName: '東名阪自動車道 名古屋西IC〜蟹江IC（下り線ほか）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: 'NEXCO中日本/西日本 リニューアル工事（2026/9〜2027/3）。',
+        coords: [[35.1525, 136.8245], [35.1385, 136.7935]]
+      },
+      {
+        id: 'sched_hanshin_minatogawa',
+        startDate: '2027-01-12',
+        endDate: '2027-06-30',
+        infraKeywords: ['阪神高速', '3号神戸線', '湊川'],
+        label: '阪神高速3号神戸線 湊川西行入口 終日通行止め',
+        roadName: '阪神高速3号神戸線 湊川西行入口（姫路方面）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '2027/1/12 6:00〜6月末ごろ 擁壁補強工事のため終日入口閉鎖。',
+        coords: [[34.6745, 135.1615], [34.6615, 135.1425], [34.6495, 135.1185]]
+      },
+      // === 全国突発道路インフラキーワード連動（北海道〜沖縄） ===
+      {
+        id: 'infra_hokkaido_doo',
+        infraKeywords: ['道央道', '札樽道', '道東道'],
+        label: '北海道 高速道路（道央道・札樽道）規制警戒区間',
+        roadName: '道央道（千歳IC〜札幌JCT〜小樽・旭川方面）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '北海道エリアの高速道路通行止め・吹雪規制情報に連動して表示しています。',
+        coords: [[42.8210, 141.6512], [43.0642, 141.4150], [43.1895, 141.0055]]
+      },
+      {
+        id: 'infra_kanetsu_chuo',
+        infraKeywords: ['関越道', '中央道', '圏央道'],
+        label: '関越道・中央道・圏央道 規制警戒区間',
+        roadName: '関越道（練馬〜所沢〜高崎）/ 中央道（高井戸〜八王子〜大月）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '関東甲信越エリアの高速道路通行止め・規制情報に連動して表示しています。',
+        coords: [[35.7515, 139.6155], [35.8155, 139.5055], [36.1255, 139.2555], [36.3228, 139.0124]]
+      },
+      {
+        id: 'infra_meishin_sanyo',
+        infraKeywords: ['名神', '新名神', '中国道', '山陽道'],
+        label: '名神・新名神・山陽道 規制警戒区間',
+        roadName: '名神・新名神（名古屋〜大津〜京都〜吹田〜神戸）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '東海〜関西・山陽エリアの高速道路通行止め・規制情報に連動して表示しています。',
+        coords: [[35.2915, 136.8955], [35.0045, 135.8686], [34.8125, 135.5325], [34.7755, 135.2555]]
+      },
+      {
+        id: 'infra_shikoku_seto',
+        infraKeywords: ['瀬戸中央道', '高松道', '松山道', '徳島道', '高知道'],
+        label: '四国・瀬戸中央道 規制警戒区間',
+        roadName: '瀬戸中央道（児島〜坂出）・高松道・松山道',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '四国・本四高速の強風・通行止め・工事規制情報に連動して表示しています。',
+        coords: [[34.4585, 133.8055], [34.3168, 133.8545], [34.2618, 133.7861], [33.8416, 132.7654]]
+      },
+      {
+        id: 'infra_kyushu_okinawa',
+        infraKeywords: ['九州道', '九州自動車道', '大分道', '長崎道', '沖縄道'],
+        label: '九州自動車道 規制警戒区間',
+        roadName: '九州道（福岡IC〜太宰府IC〜鳥栖JCT〜熊本IC）',
+        color: '#b91c1c',
+        dashArray: null,
+        note: '九州・沖縄エリアの高速道路通行止め・規制情報に連動して表示しています。',
+        coords: [[33.6215, 130.4858], [33.5042, 130.4918], [33.3955, 130.5316], [32.8152, 130.7852]]
+      }
+    ];
+
+    function getActiveRoadRestrictionCorridors(selectedEventsMap, q, selectedDates) {
+      const active = [];
+      const seen = new Set();
+      const eventIds = new Set(Array.from(selectedEventsMap.keys()));
+      const roadItems = (infraStatusSnapshot && infraStatusSnapshot.road && Array.isArray(infraStatusSnapshot.road.items))
+        ? infraStatusSnapshot.road.items
+        : [];
+      const datesArr = Array.isArray(selectedDates) ? selectedDates : [];
+      const includesToday = datesArr.includes(TODAY_STR);
+      const minSel = datesArr.length > 0 ? datesArr[0] : TODAY_STR;
+      const maxSel = datesArr.length > 0 ? datesArr[datesArr.length - 1] : TODAY_STR;
+
+      const isCorridorNearPoint = (corridor, maxKm = 60) => {
+        if (!Array.isArray(corridor.coords) || corridor.coords.length === 0) return false;
+        return corridor.coords.some(pt => haversineKm(q.lat, q.lng, pt[0], pt[1]) <= Math.max(q.radiusKm, maxKm));
+      };
+
+      ROAD_RESTRICTION_CORRIDORS.forEach(corridor => {
+        let matchedTitle = '';
+        let dateLabel = '';
+        if (Array.isArray(corridor.eventIds)) {
+          for (const eid of corridor.eventIds) {
+            if (eventIds.has(eid)) {
+              const rec = selectedEventsMap.get(eid);
+              const ev = rec && rec.ev;
+              if (ev) {
+                const dKm = haversineKm(q.lat, q.lng, ev.lat, ev.lng);
+                const effR = ev.isWideArea ? Math.max(q.radiusKm, 40) : q.radiusKm;
+                if (dKm <= effR || isCorridorNearPoint(corridor, 40)) {
+                  matchedTitle = ev.title;
+                  dateLabel = formatEventDateRange(ev);
+                  break;
+                }
+              }
+            }
+          }
+        }
+        if (!matchedTitle && corridor.startDate && corridor.endDate) {
+          if (corridor.endDate >= minSel && corridor.startDate <= maxSel && isCorridorNearPoint(corridor, 50)) {
+            matchedTitle = corridor.label;
+            dateLabel = `${formatSlashDate(corridor.startDate)}〜${formatSlashDate(corridor.endDate)}`;
+          }
+        }
+        if (!matchedTitle && includesToday && Array.isArray(corridor.infraKeywords) && roadItems.length > 0 && isCorridorNearPoint(corridor, 80)) {
+          const hit = roadItems.find(it => {
+            const txt = `${it.title || ''} ${it.summary || ''}`;
+            return corridor.infraKeywords.some(kw => txt.includes(kw));
+          });
+          if (hit) {
+            matchedTitle = hit.title || corridor.label;
+            dateLabel = formatSlashDate(TODAY_STR);
+          }
+        }
+        if (matchedTitle && !seen.has(corridor.id)) {
+          seen.add(corridor.id);
+          active.push({ ...corridor, matchedTitle, dateLabel });
+        }
+      });
+      return active;
+    }
 
     document.addEventListener('pointerdown', (e) => {
       const target = e.target;
@@ -22381,12 +23129,14 @@
             selectedEventsMap.set(id, {
               ev: m.ev,
               hasSameDay: !isPreOrPost,
-              relTypes: new Set([relType])
+              relTypes: new Set([relType]),
+              stayDates: new Set([de.dateStr])
             });
           } else {
             const rec = selectedEventsMap.get(id);
             if (!isPreOrPost) rec.hasSameDay = true;
             rec.relTypes.add(relType);
+            rec.stayDates.add(de.dateStr);
           }
         });
       });
@@ -22395,7 +23145,32 @@
         lastVenueLayerKey = venueLayerKey;
         map.closePopup();
         venueLayer.clearLayers();
+        roadRestrictionLayer.clearLayers();
         const gmapVenueEntries = [];
+        const activeRoadCorridors = getActiveRoadRestrictionCorridors(selectedEventsMap, q, selectedDates);
+        activeRoadCorridors.forEach(corridor => {
+          const roadPopupHtml = `<div style="min-width:210px;max-width:265px;border-left:4px solid ${corridor.color};padding-left:8px;font-size:11px;line-height:1.45;">
+            <div style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:10px;font-weight:700;margin-bottom:4px;">🚧 道路交通規制ライン</div>
+            <div style="font-weight:700;color:#0f172a;">${corridor.label}</div>
+            <div style="color:#475569;margin-top:2px;">対象区間: ${corridor.roadName}</div>
+            ${corridor.dateLabel ? `<div style="color:#475569;">対象期間: ${corridor.dateLabel}</div>` : ''}
+            <div style="margin-top:4px;padding:4px 6px;border-radius:4px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:10px;">${corridor.note}</div>
+          </div>`;
+          const polyOpts = {
+            color: corridor.color,
+            weight: 5,
+            opacity: 0.88,
+            lineJoin: 'round',
+            lineCap: 'round'
+          };
+          if (corridor.dashArray) polyOpts.dashArray = corridor.dashArray;
+          L.polyline(corridor.coords, polyOpts).addTo(roadRestrictionLayer);
+          L.polyline(corridor.coords, {
+            color: corridor.color,
+            weight: 18,
+            opacity: 0.01
+          }).bindPopup(roadPopupHtml, { autoPan: true, closeButton: true }).addTo(roadRestrictionLayer);
+        });
 
       const venueMap = new Map();
       selectedEventsMap.forEach(item => {
@@ -22432,11 +23207,27 @@
               : (relArray.some(t => t === '後泊') && !relArray.some(t => t.startsWith('前泊'))
                   ? '<span style="color:#475569;font-weight:bold;">[後泊] </span>'
                   : '<span style="color:#475569;font-weight:bold;">[前泊] </span>');
+            const sortedStayDates = Array.from(item.stayDates || []).sort();
+            const stayInRaw = sortedStayDates[0] || ev.startDate;
+            const lastStayRaw = sortedStayDates[sortedStayDates.length - 1] || stayInRaw;
+            const vLinks = buildVenueHotelLinks(ev, stayInRaw, q, addDays(lastStayRaw, 1));
+            const fmtMd = (s) => { const parts = s.split('-'); return `${Number(parts[1])}/${Number(parts[2])}`; };
+            const stayDateLabel = vLinks.stayCount > 1
+              ? `${fmtMd(vLinks.stayInStr)}〜${fmtMd(vLinks.stayOutStr)} (${vLinks.stayCount}泊)`
+              : `${fmtMd(vLinks.stayInStr)}〜${fmtMd(vLinks.stayOutStr)}`;
+            const srcUrl = getEventSourceUrl(ev);
             return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:11px;line-height:1.45;">
               <div>${areaTag}${stayBadge}<strong>${ev.title}</strong></div>
               <div style="color:#475569;">開催日: ${formatEventDateRange(ev)}</div>
               <div style="color:#475569;">開催時間: ${getEventTimeText(ev)}</div>
-              ${getEventSourceUrl(ev) ? `<div style="margin-top:4px;"><a href="${getEventSourceUrl(ev)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 7px;border-radius:4px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:10px;font-weight:600;text-decoration:none;">情報元リンク ↗</a></div>` : ''}
+              ${(ev.hasTrafficRestriction && ev.trafficNote) ? `<div style="margin-top:3px;padding:3px 5px;border-radius:4px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:10px;line-height:1.35;">${ev.trafficNote}</div>` : ''}
+              <div style="color:#64748b;font-size:10px;margin-top:2px;">予約対象泊: ${stayDateLabel}</div>
+              <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;">
+                <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 6px;border-radius:4px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:10px;font-weight:600;text-decoration:none;">Googleホテル ↗</a>
+                <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 6px;border-radius:4px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;font-size:10px;font-weight:600;text-decoration:none;">楽天 ↗</a>
+                <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 6px;border-radius:4px;background:#fff7ed;border:1px solid #fed7aa;color:#c2410c;font-size:10px;font-weight:600;text-decoration:none;">じゃらん ↗</a>
+                ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 6px;border-radius:4px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:10px;font-weight:600;text-decoration:none;">情報元 ↗</a>` : ''}
+              </div>
             </div>`;
           }).join('');
 
@@ -22472,37 +23263,43 @@
           interactive: false
         }).addTo(venueLayer);
 
-        const tooltipLabel = isPreOnly ? (hasPre && !hasPost ? '前泊詳細 (前日)' : '前泊・後泊詳細') : '詳細';
-        const hitArea = L.circleMarker([group.lat, group.lng], {
-          radius: 20,
-          color: 'transparent',
-          fillColor: dotFillColor,
-          fillOpacity: 0.01,
-          weight: 0,
-          className: 'venue-hit-marker'
+        const hitArea = L.marker([group.lat, group.lng], {
+          icon: L.divIcon({
+            className: 'venue-hit-marker',
+            html: '<div class="venue-hit-inner" style="width:40px;height:40px;border-radius:9999px;background:transparent;"></div>',
+            iconSize: [40, 40],
+            iconAnchor: [20, 20]
+          }),
+          zIndexOffset: 500,
+          keyboard: false
         })
-          .bindPopup(popupHtml)
+          .bindPopup(popupHtml, { autoPan: true, closeButton: true })
           .addTo(venueLayer);
 
-        hitArea.bindTooltip(tooltipLabel, {
-          direction: 'top',
-          offset: [0, -8],
-          opacity: 0.96,
-          className: 'venue-detail-tooltip'
-        });
         hitArea.on('click', (e) => {
           if (window.L && L.DomEvent) {
             L.DomEvent.stopPropagation(e);
           }
-          suppressMapClickUntil = Date.now() + 300;
+          suppressMapClickUntil = Date.now() + 350;
           hitArea.openPopup();
         });
-        hitArea.bringToFront();
-        hitArea.on('mouseover', () => visualDot.setRadius(10));
-        hitArea.on('mouseout', () => visualDot.setRadius(8));
         gmapVenueEntries.push({ venue: group.venue, lat: group.lat, lng: group.lng, popupHtml, isPreOnly });
       });
       renderGoogleMapVenues(gmapVenueEntries);
+      if (gmapInstance && window.google && window.google.maps) {
+        activeRoadCorridors.forEach(corridor => {
+          const path = corridor.coords.map(c => ({ lat: c[0], lng: c[1] }));
+          const poly = new window.google.maps.Polyline({
+            path,
+            geodesic: true,
+            strokeColor: corridor.color,
+            strokeOpacity: 0.88,
+            strokeWeight: 5,
+            map: gmapInstance
+          });
+          gmapRoadPolylines.push(poly);
+        });
+      }
       }
 
       // KPI更新（起動時は起動日、以後はカレンダー選択・マップ更新後の値、未指定時は0点）
@@ -22768,11 +23565,15 @@
               ${(() => {
                 const vLinks = buildVenueHotelLinks(item.ev, de.dateStr, q);
                 const srcUrl = getEventSourceUrl(item.ev);
-                return `<div class="mt-1 flex flex-wrap justify-end gap-1.5">
-                  <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">周辺ホテル(Google) ↗</a>
-                  <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">周辺(楽天) ↗</a>
-                  <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">周辺(じゃらん) ↗</a>
-                  ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
+                const fmtMd = (s) => { const parts = s.split('-'); return `${Number(parts[1])}/${Number(parts[2])}`; };
+                return `<div class="mt-1 flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="text-[10px] text-slate-500">予約対象泊: ${fmtMd(vLinks.stayInStr)}〜${fmtMd(vLinks.stayOutStr)}</span>
+                  <div class="flex flex-wrap justify-end gap-1.5">
+                    <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">周辺ホテル(Google) ↗</a>
+                    <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">周辺(楽天) ↗</a>
+                    <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">周辺(じゃらん) ↗</a>
+                    ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
+                  </div>
                 </div>`;
               })()}
             `;
@@ -23343,7 +24144,7 @@
 
       const snap = infraStatusSnapshot || {};
       if (checkedEl && snap.checkedAt) {
-        checkedEl.textContent = `最終確認: ${String(snap.checkedAt).slice(0, 16).replace('T', ' ')} UTC`;
+        checkedEl.textContent = `最終確認: ${formatSlashDate(String(snap.checkedAt).slice(0, 16).replace('T', ' '))} UTC`;
       }
 
       const profile = getLocalInfraProfile(q.lat, q.lng);
@@ -23428,7 +24229,7 @@
           const title = String(it.title || '').trim();
           if (!title || seenNationwide.has(title)) return;
           seenNationwide.add(title);
-          nationwideAll.push({ category: c.label, ...it });
+          nationwideAll.push({ key: c.key, category: c.label, ...it });
         });
       });
 
@@ -23442,7 +24243,7 @@
           box.className = 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
           const alertLines = [
             ...(c.localItems || []).slice(0, 2).map(it => it.title),
-            ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${ev.startDate})`)
+            ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${formatSlashDate(ev.startDate)})`)
           ];
           const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
           box.innerHTML = `
@@ -23464,20 +24265,29 @@
 
       // 2. 下側: 全国情報（範囲外の情報、無い時は「--」）
       const natBox = document.createElement('div');
-      natBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1';
+      natBox.className = 'col-span-full p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
       if (nationwideAll.length > 0) {
+        const keyBadgeMap = {
+          disaster: { label: '災害', cls: 'bg-rose-100 text-rose-800 border-rose-200' },
+          road: { label: '道路', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+          air: { label: '航空', cls: 'bg-sky-100 text-sky-800 border-sky-200' },
+          rail: { label: '鉄道', cls: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+          ferry: { label: '航路', cls: 'bg-teal-100 text-teal-800 border-teal-200' }
+        };
         const itemsHtml = nationwideAll.map(it => {
           const shortTitle = String(it.title || '全国情報');
+          const b = keyBadgeMap[it.key] || { label: '情報', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+          const badge = `<span class="inline-block text-[9px] font-bold px-1 py-0.2 rounded border mr-1 ${b.cls}">${b.label}</span>`;
           return it.url
-            ? `<a href="${it.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${shortTitle} ↗</a>`
-            : `<span class="text-slate-700">${shortTitle}</span>`;
-        }).join('<br>');
+            ? `<div class="leading-snug">${badge}<a href="${it.url}" target="_blank" rel="noopener" class="text-rose-800 hover:underline font-medium">${shortTitle} ↗</a></div>`
+            : `<div class="leading-snug">${badge}<span class="text-rose-800 font-medium">${shortTitle}</span></div>`;
+        }).join('');
         natBox.innerHTML = `
           <div class="flex items-center justify-between gap-1">
-            <span class="font-bold text-slate-700 text-[11px]">全国情報</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">${nationwideAll.length}件</span>
+            <span class="font-bold text-slate-800 text-[11px]">全国情報</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">${nationwideAll.length}件</span>
           </div>
-          <div class="text-[10px] leading-snug">${itemsHtml}</div>
+          <div class="text-[10px] space-y-0.5">${itemsHtml}</div>
         `;
       } else {
         natBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-500';
@@ -23774,7 +24584,7 @@
       const jalanUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&stayCount=${stayCount}&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
       return `
         <div class="pt-2 mt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${areaQuery} · ${checkInStr}〜${checkOutStr})</span>
+          <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${areaQuery} · ${formatSlashDate(checkInStr)}〜${formatSlashDate(checkOutStr)})</span>
           <div class="flex flex-wrap items-center gap-1.5">
             <a href="${googleHotelsUrl}" target="_blank" rel="noopener noreferrer" class="source-link-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">Googleホテル ↗</a>
             <a href="${rakutenUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">楽天トラベル ↗</a>
@@ -23891,7 +24701,20 @@
               <span class="font-semibold text-slate-800">地点寄与: ${item.demandK.toFixed(1)} 千人泊</span>
             </div>
             ${item.ev.trafficNote ? `<div class="text-[11px] text-orange-700 bg-orange-50 px-2 py-1 rounded border border-orange-200">詳細・移動注意: ${item.ev.trafficNote}</div>` : ''}
-            ${getEventSourceUrl(item.ev) ? `<div class="mt-1 flex justify-end"><a href="${getEventSourceUrl(item.ev)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a></div>` : ""}
+            ${(() => {
+              const vLinks = buildVenueHotelLinks(item.ev, dateStr, q);
+              const srcUrl = getEventSourceUrl(item.ev);
+              const fmtMd = (s) => { const parts = s.split('-'); return `${Number(parts[1])}/${Number(parts[2])}`; };
+              return `<div class="mt-1 flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[10px] text-slate-500">予約対象泊: ${fmtMd(vLinks.stayInStr)}〜${fmtMd(vLinks.stayOutStr)}</span>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                  <a href="${vLinks.gUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">周辺ホテル(Google) ↗</a>
+                  <a href="${vLinks.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">周辺(楽天) ↗</a>
+                  <a href="${vLinks.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">周辺(じゃらん) ↗</a>
+                  ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">情報元リンク ↗</a>` : ''}
+                </div>
+              </div>`;
+            })()}
           `;
           listWrap.appendChild(card);
         });
