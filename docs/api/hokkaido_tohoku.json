@@ -2605,7 +2605,7 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_619801",
+    "id": "jma_extra_663430",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -2624,7 +2624,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_192314",
+    "id": "rail_disrupt_134792",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
