@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 import time
@@ -161,7 +162,7 @@ def fetch_json(url: str, headers: dict | None = None) -> object:
         return json.loads(res.read().decode("utf-8"))
 
 
-def fetch_text(url: str, headers: dict | None = None) -> str:
+def fetch_text(url: str, headers: dict | None = None, timeout: int = 15) -> str:
     hdrs = {"User-Agent": "HotelSurgeBot/1.0"}
     if headers:
         hdrs.update(headers)
@@ -794,6 +795,17 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
         "topHotels": top_hotels,
     }
 
+
+
+def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    r = 6371.0
+    d_lat = math.radians(lat2 - lat1)
+    d_lng = math.radians(lng2 - lng1)
+    a = (
+        math.sin(d_lat / 2) ** 2
+        + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(d_lng / 2) ** 2
+    )
+    return 2.0 * r * math.asin(math.sqrt(max(0.0, min(1.0, a))))
 
 
 def _pick_no_event_baseline_date(today_str: str, all_events: list[dict], lat: float, lng: float) -> str:

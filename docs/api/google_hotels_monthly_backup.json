@@ -1,8 +1,769 @@
 {
-  "updatedAt": "2026-12-14T00:00:00+00:00",
+  "updatedAt": "2026-12-15T02:41:31.609610+00:00",
   "maxMonths": 12,
-  "retainedMonths": [],
-  "monthCount": 0,
-  "prefectures": {},
-  "months": {}
+  "retainedMonths": [
+    "2026-12"
+  ],
+  "monthCount": 1,
+  "prefectures": {
+    "北海道": {
+      "lat": 43.0642,
+      "lng": 141.3469,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "青森": {
+      "lat": 40.8244,
+      "lng": 140.74,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "岩手": {
+      "lat": 39.7036,
+      "lng": 141.1527,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "宮城": {
+      "lat": 38.2688,
+      "lng": 140.8721,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "秋田": {
+      "lat": 39.7186,
+      "lng": 140.1024,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "山形": {
+      "lat": 38.2404,
+      "lng": 140.3636,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "福島": {
+      "lat": 37.7503,
+      "lng": 140.4676,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "茨城": {
+      "lat": 36.3418,
+      "lng": 140.4468,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "栃木": {
+      "lat": 36.5657,
+      "lng": 139.8836,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "群馬": {
+      "lat": 36.3912,
+      "lng": 139.0609,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "埼玉": {
+      "lat": 35.8574,
+      "lng": 139.6489,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "千葉": {
+      "lat": 35.6051,
+      "lng": 140.1233,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "東京": {
+      "lat": 35.6895,
+      "lng": 139.6917,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "神奈川": {
+      "lat": 35.4478,
+      "lng": 139.6425,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "新潟": {
+      "lat": 37.9026,
+      "lng": 139.0236,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "富山": {
+      "lat": 36.6953,
+      "lng": 137.2113,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "石川": {
+      "lat": 36.5947,
+      "lng": 136.6256,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "福井": {
+      "lat": 36.0652,
+      "lng": 136.2216,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "山梨": {
+      "lat": 35.6642,
+      "lng": 138.5684,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "長野": {
+      "lat": 36.6513,
+      "lng": 138.181,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "岐阜": {
+      "lat": 35.3912,
+      "lng": 136.7223,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "静岡": {
+      "lat": 34.9769,
+      "lng": 138.3831,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "愛知": {
+      "lat": 35.1802,
+      "lng": 136.9066,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "三重": {
+      "lat": 34.7303,
+      "lng": 136.5086,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "滋賀": {
+      "lat": 35.0045,
+      "lng": 135.8686,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "京都": {
+      "lat": 35.0211,
+      "lng": 135.7556,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "大阪": {
+      "lat": 34.6863,
+      "lng": 135.52,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "兵庫": {
+      "lat": 34.6913,
+      "lng": 135.183,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "奈良": {
+      "lat": 34.6853,
+      "lng": 135.8327,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "和歌山": {
+      "lat": 34.226,
+      "lng": 135.1675,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "鳥取": {
+      "lat": 35.5039,
+      "lng": 134.2377,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "島根": {
+      "lat": 35.4723,
+      "lng": 133.0505,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "岡山": {
+      "lat": 34.6618,
+      "lng": 133.9344,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "広島": {
+      "lat": 34.3966,
+      "lng": 132.4596,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "山口": {
+      "lat": 34.1859,
+      "lng": 131.4714,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "徳島": {
+      "lat": 34.0658,
+      "lng": 134.5593,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "香川": {
+      "lat": 34.3401,
+      "lng": 134.0434,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "愛媛": {
+      "lat": 33.8416,
+      "lng": 132.7657,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "高知": {
+      "lat": 33.5597,
+      "lng": 133.5311,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "福岡": {
+      "lat": 33.6064,
+      "lng": 130.4183,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "佐賀": {
+      "lat": 33.2494,
+      "lng": 130.2988,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "長崎": {
+      "lat": 32.7448,
+      "lng": 129.8737,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "熊本": {
+      "lat": 32.7898,
+      "lng": 130.7417,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "大分": {
+      "lat": 33.2382,
+      "lng": 131.6126,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "宮崎": {
+      "lat": 31.9111,
+      "lng": 131.4239,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "鹿児島": {
+      "lat": 31.5602,
+      "lng": 130.5581,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    },
+    "沖縄": {
+      "lat": 26.2124,
+      "lng": 127.6809,
+      "deepBaselineYen": null,
+      "surgeMedianYen": null,
+      "observedMaxSurgePct": null,
+      "monthsBackedUp": 0
+    }
+  },
+  "months": {
+    "2026-12": {
+      "collectedAt": "2026-12-15T02:41:17.338865+00:00",
+      "prefectures": {
+        "北海道": {
+          "lat": 43.0642,
+          "lng": 141.3469,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "青森": {
+          "lat": 40.8244,
+          "lng": 140.74,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "岩手": {
+          "lat": 39.7036,
+          "lng": 141.1527,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "宮城": {
+          "lat": 38.2688,
+          "lng": 140.8721,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "秋田": {
+          "lat": 39.7186,
+          "lng": 140.1024,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "山形": {
+          "lat": 38.2404,
+          "lng": 140.3636,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "福島": {
+          "lat": 37.7503,
+          "lng": 140.4676,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "茨城": {
+          "lat": 36.3418,
+          "lng": 140.4468,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "栃木": {
+          "lat": 36.5657,
+          "lng": 139.8836,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "群馬": {
+          "lat": 36.3912,
+          "lng": 139.0609,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "埼玉": {
+          "lat": 35.8574,
+          "lng": 139.6489,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "千葉": {
+          "lat": 35.6051,
+          "lng": 140.1233,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "東京": {
+          "lat": 35.6895,
+          "lng": 139.6917,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "神奈川": {
+          "lat": 35.4478,
+          "lng": 139.6425,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "新潟": {
+          "lat": 37.9026,
+          "lng": 139.0236,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "富山": {
+          "lat": 36.6953,
+          "lng": 137.2113,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "石川": {
+          "lat": 36.5947,
+          "lng": 136.6256,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "福井": {
+          "lat": 36.0652,
+          "lng": 136.2216,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "山梨": {
+          "lat": 35.6642,
+          "lng": 138.5684,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "長野": {
+          "lat": 36.6513,
+          "lng": 138.181,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "岐阜": {
+          "lat": 35.3912,
+          "lng": 136.7223,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "静岡": {
+          "lat": 34.9769,
+          "lng": 138.3831,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "愛知": {
+          "lat": 35.1802,
+          "lng": 136.9066,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "三重": {
+          "lat": 34.7303,
+          "lng": 136.5086,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "滋賀": {
+          "lat": 35.0045,
+          "lng": 135.8686,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "京都": {
+          "lat": 35.0211,
+          "lng": 135.7556,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "大阪": {
+          "lat": 34.6863,
+          "lng": 135.52,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "兵庫": {
+          "lat": 34.6913,
+          "lng": 135.183,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "奈良": {
+          "lat": 34.6853,
+          "lng": 135.8327,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "和歌山": {
+          "lat": 34.226,
+          "lng": 135.1675,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "鳥取": {
+          "lat": 35.5039,
+          "lng": 134.2377,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "島根": {
+          "lat": 35.4723,
+          "lng": 133.0505,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "岡山": {
+          "lat": 34.6618,
+          "lng": 133.9344,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "広島": {
+          "lat": 34.3966,
+          "lng": 132.4596,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "山口": {
+          "lat": 34.1859,
+          "lng": 131.4714,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "徳島": {
+          "lat": 34.0658,
+          "lng": 134.5593,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "香川": {
+          "lat": 34.3401,
+          "lng": 134.0434,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "愛媛": {
+          "lat": 33.8416,
+          "lng": 132.7657,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "高知": {
+          "lat": 33.5597,
+          "lng": 133.5311,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "福岡": {
+          "lat": 33.6064,
+          "lng": 130.4183,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "佐賀": {
+          "lat": 33.2494,
+          "lng": 130.2988,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "長崎": {
+          "lat": 32.7448,
+          "lng": 129.8737,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "熊本": {
+          "lat": 32.7898,
+          "lng": 130.7417,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "大分": {
+          "lat": 33.2382,
+          "lng": 131.6126,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "宮崎": {
+          "lat": 31.9111,
+          "lng": 131.4239,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "鹿児島": {
+          "lat": 31.5602,
+          "lng": 130.5581,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        },
+        "沖縄": {
+          "lat": 26.2124,
+          "lng": 127.6809,
+          "quietMedianYen": null,
+          "surgeMedianYen": null,
+          "overallMedianYen": null,
+          "sampleCount": 0
+        }
+      }
+    }
+  }
 }

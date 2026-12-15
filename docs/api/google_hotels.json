@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14T00:00:00+00:00",
+  "updatedAt": "2026-12-15T02:41:31.608470+00:00",
   "enabled": false,
-  "status": "standby",
+  "status": "js_or_blocked",
   "liveHubCount": 0,
   "hubs": []
 }
