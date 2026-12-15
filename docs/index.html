@@ -20538,22 +20538,65 @@
       const closeOutNote = isDaytimeCloseOut ? '・夕方終了で日帰り帰宅多' : '';
       const stayNote = `${endTimeStr}終了想定${egressNote}（${infraLabel}${restNote}${closeOutNote}）→ 宿泊確定度 ${certaintyPct}%`;
 
-      // 後泊重み: 夜終演かつ翌日休日・離島は高く、夕方閉場イベントは極小（0.05〜0.08）
-      const postRaw = (isDaytimeCloseOut ? 0.04 : 0.06) + strandedRatio * 0.24 + (nextIsRest ? 0.06 : 0.0) + (pref.island ? 0.06 : 0.0);
-      const postStayWeight = Math.round(Math.max(0.05, Math.min(0.38, postRaw)) * 100) / 100;
+      // 後泊重み（実測検証反映）: 当日夜に泊まった遠征客の大半は翌日(D+1)に帰路に就くため、イベント翌日泊(D+1泊)は平日続行時2〜8%、翌々日休日・連休時でも11〜20%に抑える
+      const afterNextDay = addDays(ev.endDate, 2);
+      const afterNextIsRest = isRestDay(afterNextDay);
+      const postAwayBoost = (ev.awayRate || 0) >= 0.65 ? 0.02 : ((ev.awayRate || 0) >= 0.45 ? 0.01 : 0.0);
+      const postRestBoost = afterNextIsRest ? (nextIsRest ? 0.07 : 0.05) : (nextIsRest ? 0.015 : 0.0);
+      const postRaw = (isDaytimeCloseOut ? 0.02 : 0.04) + strandedRatio * 0.04 + postRestBoost + postAwayBoost + (pref.island ? 0.04 : 0.0);
+      const postStayWeight = Math.round(Math.max(0.02, Math.min(0.20, postRaw)) * 100) / 100;
       const postCertaintyPct = Math.round(postStayWeight * 100);
-      const postStayNote = `${endTimeStr}終了後の翌日泊（${infraLabel}${restNote}）→ 後泊残存重み ${postCertaintyPct}%`;
+      const postRestNote = afterNextIsRest ? '・翌々日休日で延泊残存' : '・翌日帰路多';
+      const postStayNote = `${endTimeStr}終了後の翌日泊（${infraLabel}${postRestNote}）→ 後泊残存重み ${postCertaintyPct}%`;
 
-      // 前泊重み（実測反映）: 朝10時以前開始の展示会・入試・航空祭は前夜が跳ねる(0.72)、夕方16時以降開演ライブは前泊薄(0.22)
-      let preStayWeight = 0.45;
-      let preStayLabel = '前泊';
-      if (ev.earlyStart || startHour <= 10.0) {
-        preStayWeight = 0.72;
-        preStayLabel = '前泊 (朝開場・規制)';
-      } else if (startHour >= 16.0) {
-        preStayWeight = 0.22;
-        preStayLabel = '前泊 (夕方開演・軽)';
+      // 前泊重み（実測検証反映）: 開始時刻・始発/朝便到着時刻・都市圏キャパ・前夜休日・離島制約から前泊必要度を連続算出
+      let morningArrivalHour = 11.2;
+      if (majorHub && nearShinkansen) {
+        morningArrivalHour = 9.2;
+      } else if (nearShinkansen || pref.rail >= 0.75) {
+        morningArrivalHour = 10.2;
+      } else if (pref.island || pref.rail < 0.45) {
+        morningArrivalHour = 12.2;
       }
+      const isEarlyPrepEvent = Boolean(ev.earlyStart) || cat === 'マラソン' || cat === '駅伝' || cat === '入試' || cat === '航空祭・自衛隊';
+      const preBufferHours = isEarlyPrepEvent ? 1.0 : 0.5;
+      const effectiveStartHour = startHour - preBufferHours;
+      const preDelta = morningArrivalHour - effectiveStartHour;
+      const morningStrandedRatio = 1 / (1 + Math.exp(-preDelta * 1.45));
+
+      const preDay = addDays(ev.startDate, -1);
+      const preIsRest = isRestDay(preDay);
+      const preRestBoost = preIsRest ? 0.04 : 0.0;
+      const preAwayBoost = (ev.awayRate || 0) >= 0.65 ? 0.05 : ((ev.awayRate || 0) >= 0.45 ? 0.02 : 0.0);
+      const earlyFlagBoost = ev.earlyStart ? 0.04 : 0.0;
+      const islandPreBoost = pref.island ? 0.08 : 0.0;
+
+      let preRaw = 0.16 + morningStrandedRatio * 0.60 + preRestBoost + preAwayBoost + earlyFlagBoost + islandPreBoost;
+      // 大都市圏（3.5万室以上）は近郊からの当日朝移動が多いため遠征前泊率を緩やかに補正（横浜・東京型）
+      if (hubRoomsK >= 35 && !pref.island && morningStrandedRatio >= 0.4) {
+        preRaw *= 0.85;
+      }
+      const preStayWeight = Math.round(Math.max(0.15, Math.min(0.88, preRaw)) * 100) / 100;
+      const preCertaintyPct = Math.round(preStayWeight * 100);
+
+      let preStayLabel = '前泊 (午前開始・遠方泊)';
+      let preCertaintyLabel = '前泊需要高';
+      let preCertaintyBadgeClass = 'bg-amber-100 text-amber-800 border border-amber-200';
+      if (preCertaintyPct >= 70) {
+        preStayLabel = '前泊 (朝開始・遠征必須)';
+        preCertaintyLabel = '前泊必須級';
+        preCertaintyBadgeClass = 'bg-rose-100 text-rose-800 border border-rose-200';
+      } else if (preCertaintyPct < 40) {
+        preStayLabel = '前泊 (夕方開演・軽)';
+        preCertaintyLabel = '当日入り可多';
+        preCertaintyBadgeClass = 'bg-sky-100 text-sky-800 border border-sky-200';
+      }
+
+      const startHourH = Math.floor(startHour);
+      const startHourM = String(Math.round((startHour - startHourH) * 60)).padStart(2, '0');
+      const startTimeStr = `${startHourH}:${startHourM}`;
+      const preRestNote = preIsRest ? '・前夜休日' : '';
+      const preStayNote = `${startTimeStr}開始想定（${infraLabel}${preRestNote}）→ 前泊必要度 ${preCertaintyPct}%`;
 
       return {
         startHour,
@@ -20567,7 +20610,11 @@
         postCertaintyPct,
         postStayNote,
         preStayWeight,
-        preStayLabel
+        preStayLabel,
+        preCertaintyPct,
+        preCertaintyLabel,
+        preCertaintyBadgeClass,
+        preStayNote
       };
     }
 
@@ -20606,10 +20653,10 @@
           weight: m.preStayWeight,
           badgeClass: 'bg-amber-100 text-amber-800',
           isEndDay: false,
-          certaintyPct: Math.round(m.preStayWeight * 100),
-          certaintyLabel: '',
-          certaintyBadgeClass: '',
-          stayNote: ''
+          certaintyPct: m.preCertaintyPct,
+          certaintyLabel: `${m.preCertaintyLabel} ${m.preCertaintyPct}%`,
+          certaintyBadgeClass: m.preCertaintyBadgeClass,
+          stayNote: m.preStayNote
         };
       }
       if (stayDate === addDays(ev.endDate, 1)) {
@@ -21426,7 +21473,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -21832,6 +21879,9 @@
     }, true);
 
     map.on('click', (e) => {
+      if (e && e.originalEvent && e.originalEvent.target && e.originalEvent.target.closest && e.originalEvent.target.closest('.venue-hit-marker, .leaflet-popup')) {
+        return;
+      }
       if (map._popup && map._popup.isOpen()) {
         map.closePopup();
         return;
@@ -22434,21 +22484,20 @@
           .bindPopup(popupHtml)
           .addTo(venueLayer);
 
-        if (!isTouchDevice) {
-          hitArea.bindTooltip(tooltipLabel, {
-            direction: 'top',
-            offset: [0, -8],
-            opacity: 0.96,
-            className: 'venue-detail-tooltip'
-          });
-        }
+        hitArea.bindTooltip(tooltipLabel, {
+          direction: 'top',
+          offset: [0, -8],
+          opacity: 0.96,
+          className: 'venue-detail-tooltip'
+        });
         hitArea.on('click', (e) => {
-          if (e && e.originalEvent && window.L && L.DomEvent) {
-            L.DomEvent.stopPropagation(e.originalEvent);
+          if (window.L && L.DomEvent) {
+            L.DomEvent.stopPropagation(e);
           }
-          suppressMapClickUntil = Date.now() + 250;
+          suppressMapClickUntil = Date.now() + 300;
           hitArea.openPopup();
         });
+        hitArea.bringToFront();
         hitArea.on('mouseover', () => visualDot.setRadius(10));
         hitArea.on('mouseout', () => visualDot.setRadius(8));
         gmapVenueEntries.push({ venue: group.venue, lat: group.lat, lng: group.lng, popupHtml, isPreOnly });
@@ -23352,13 +23401,15 @@
       if (ds && typeof ds.rank === 'number') {
         const dRank = Math.max(1, Math.min(10, Math.round(ds.rank)));
         const dItems = Array.isArray(ds.activeItems) ? ds.activeItems : [];
+        const dSplit = dRank >= 3
+          ? splitInfraItemsByPoint(dItems, ['__none__'], q.lat, q.lng)
+          : { localItems: [], nationwideItems: dItems.slice(0, 4) };
         cards.unshift({
           key: 'disaster',
           label: `実災害・警報状況 (ランク ${dRank}/10 · ${ds.label || '平常'})`,
-          localItems: dRank >= 3 ? dItems.slice(0, 2) : [],
-          nationwideItems: dRank === 2 ? dItems.slice(0, 3) : [],
+          localItems: dSplit.localItems.slice(0, 2),
+          nationwideItems: dSplit.nationwideItems.slice(0, 4),
           localAlerts: [],
-          customOkText: ds.summary || '全国的に大きな実災害・広域交通麻痺は確認されていません',
           links: [
             { name: '気象庁 防災情報 ↗', url: ds.sourceUrl || 'https://www.jma.go.jp/bosai/' },
             { name: '地震情報 ↗', url: 'https://www.jma.go.jp/bosai/map.html#contents=earthquake_map' }
@@ -23366,49 +23417,73 @@
         });
       }
 
-      const activeCards = cards.filter(c =>
+      const localCards = cards.filter(c =>
         (c.localItems && c.localItems.length > 0) ||
-        (c.localAlerts && c.localAlerts.length > 0) ||
-        (c.nationwideItems && c.nationwideItems.length > 0)
+        (c.localAlerts && c.localAlerts.length > 0)
       );
-      panel.classList.remove('hidden');
-      if (activeCards.length === 0) {
-        grid.innerHTML = '<div class="col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700">周辺平常</div>';
-        return;
-      }
-      grid.innerHTML = '';
-      activeCards.forEach(c => {
-        const hasLocal = (c.localItems && c.localItems.length > 0) || (c.localAlerts && c.localAlerts.length > 0);
-        const box = document.createElement('div');
-        box.className = hasLocal
-          ? 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1'
-          : 'p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1';
-        const alertLines = [
-          ...(c.localItems || []).slice(0, 2).map(it => it.title),
-          ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${ev.startDate})`)
-        ];
-        const nationwideLinksHtml = (c.nationwideItems || []).map(it => {
-          const shortName = String(it.title || '全国情報').split(':')[0].trim();
-          return it.url
-            ? `<a href="${it.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${shortName} ↗</a>`
-            : `<span class="text-slate-600">${shortName}</span>`;
-        }).join(' · ');
-        const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
-        box.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-bold text-slate-800">${c.label}</span>
-            ${hasLocal
-              ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>'
-              : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">周辺平常</span>'}
-          </div>
-          ${hasLocal
-            ? `<div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>`
-            : `<div class="text-[10px] text-emerald-800 leading-snug">${c.customOkText || '指定ポイント周辺は平常運行です'}</div>`}
-          ${nationwideLinksHtml ? `<div class="text-[10px] text-amber-800 leading-snug">全国他地域の情報リンク: ${nationwideLinksHtml}</div>` : ''}
-          <div class="text-[10px] text-slate-500">${linksHtml}</div>
-        `;
-        grid.appendChild(box);
+      const nationwideAll = [];
+      const seenNationwide = new Set();
+      cards.forEach(c => {
+        (c.nationwideItems || []).forEach(it => {
+          const title = String(it.title || '').trim();
+          if (!title || seenNationwide.has(title)) return;
+          seenNationwide.add(title);
+          nationwideAll.push({ category: c.label, ...it });
+        });
       });
+
+      panel.classList.remove('hidden');
+      grid.innerHTML = '';
+
+      // 1. 上側: 指定ポイント近辺の情報（無い時は「--」）
+      if (localCards.length > 0) {
+        localCards.forEach(c => {
+          const box = document.createElement('div');
+          box.className = 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
+          const alertLines = [
+            ...(c.localItems || []).slice(0, 2).map(it => it.title),
+            ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${ev.startDate})`)
+          ];
+          const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
+          box.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-bold text-slate-800">${c.label}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
+            </div>
+            <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
+            <div class="text-[10px] text-slate-500">${linksHtml}</div>
+          `;
+          grid.appendChild(box);
+        });
+      } else {
+        const emptyLocal = document.createElement('div');
+        emptyLocal.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600';
+        emptyLocal.textContent = '指定ポイント近辺: --';
+        grid.appendChild(emptyLocal);
+      }
+
+      // 2. 下側: 全国情報（範囲外の情報、無い時は「--」）
+      const natBox = document.createElement('div');
+      natBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1';
+      if (nationwideAll.length > 0) {
+        const itemsHtml = nationwideAll.map(it => {
+          const shortTitle = String(it.title || '全国情報');
+          return it.url
+            ? `<a href="${it.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${shortTitle} ↗</a>`
+            : `<span class="text-slate-700">${shortTitle}</span>`;
+        }).join('<br>');
+        natBox.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-slate-700 text-[11px]">全国情報</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">${nationwideAll.length}件</span>
+          </div>
+          <div class="text-[10px] leading-snug">${itemsHtml}</div>
+        `;
+      } else {
+        natBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-500';
+        natBox.textContent = '全国情報: --';
+      }
+      grid.appendChild(natBox);
     }
 
     async function loadInfraStatusSnapshot() {
