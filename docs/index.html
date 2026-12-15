@@ -21503,7 +21503,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -21699,6 +21699,7 @@
           map: gmapInstance,
           position: { lat: entry.lat, lng: entry.lng },
           optimized: false,
+          zIndex: isPreOnly ? 501 : 502,
           title: isPreOnly ? `${entry.venue}（前泊・後泊のみ）` : entry.venue,
           icon: {
             path: google.maps.SymbolPath.CIRCLE,
@@ -21709,13 +21710,29 @@
             strokeWeight: 2
           }
         });
-        dot.addListener('click', () => {
+        const hitMarker = new google.maps.Marker({
+          map: gmapInstance,
+          position: { lat: entry.lat, lng: entry.lng },
+          optimized: false,
+          zIndex: 500,
+          title: isPreOnly ? `${entry.venue}（前泊・後泊のみ）` : entry.venue,
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: 20,
+            fillColor: '#ffffff',
+            fillOpacity: 0.004,
+            strokeWeight: 0
+          }
+        });
+        const openGmapPopup = () => {
+          suppressMapClickUntil = Date.now() + 350;
           gmapInfoWindow.setContent(entry.popupHtml);
           gmapInfoWindow.open(gmapInstance, dot);
           gmapInfoWindowOpen = true;
-          suppressMapClickUntil = Date.now() + 250;
-        });
-        gmapVenueItems.push(dot);
+        };
+        dot.addListener('click', openGmapPopup);
+        hitMarker.addListener('click', openGmapPopup);
+        gmapVenueItems.push(hitMarker, dot);
       });
     }
 
@@ -21794,12 +21811,12 @@
           clickable: false
         });
         gmapInstance.addListener('click', (e) => {
+          if (Date.now() < suppressMapClickUntil) return;
           if (gmapInfoWindowOpen) {
             if (gmapInfoWindow) gmapInfoWindow.close();
             gmapInfoWindowOpen = false;
             return;
           }
-          if (Date.now() < suppressMapClickUntil) return;
           if (!e || !e.latLng) return;
           state.lat = e.latLng.lat();
           state.lng = e.latLng.lng();
@@ -23193,7 +23210,7 @@
         if (impactingItems.length === 0) return;
 
         const isPreOnly = impactingItems.every(item => !item.hasSameDay);
-        const dotStrokeColor = isPreOnly ? '#64748b' : '#dc2626';
+        const dotStrokeColor = '#ffffff';
         const dotFillColor = isPreOnly ? '#94a3b8' : '#dc2626';
 
         const evLines = impactingItems
@@ -23259,8 +23276,8 @@
           radius: 8,
           color: dotStrokeColor,
           fillColor: dotFillColor,
-          fillOpacity: 0.85,
-          weight: 2,
+          fillOpacity: isPreOnly ? 0.88 : 0.92,
+          weight: 2.5,
           interactive: false
         }).addTo(venueLayer);
 
@@ -23330,6 +23347,7 @@
             strokeColor: corridor.color,
             strokeOpacity: 0.88,
             strokeWeight: 5,
+            clickable: false,
             map: gmapInstance
           });
           gmapRoadPolylines.push(poly);
@@ -24781,7 +24799,7 @@
       if (!state.rangeStart || calDrag.suppressNextClick) return;
       const target = e.target;
       if (!target || typeof target.closest !== 'function') return;
-      if (target.closest('#calendar-grid [data-date], #day-modal-backdrop, #btn-prev-month, #btn-next-month, #map, .leaflet-container, .leaflet-popup, a, button, input, select, textarea, label')) {
+      if (target.closest('#calendar-grid [data-date], #day-modal-backdrop, #btn-prev-month, #btn-next-month, #map, #gmap, .leaflet-container, .leaflet-popup, .gm-style, .gm-style-iw, .gm-style-iw-c, a, button, input, select, textarea, label')) {
         return;
       }
       state.rangeStart = '';
