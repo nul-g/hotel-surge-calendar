@@ -580,6 +580,41 @@ def fetch_transport_and_road_disruptions(today_str: str) -> tuple[list[dict], di
         status_summary["road"]["status"] = "公式ポータル参照"
 
     status_summary["disasterStatus"] = compute_jma_disaster_status(alerts, status_summary)
+
+    # 7日間天気予報スナップショット（全国47都道府県・Open-Meteo一括取得）
+    try:
+        pref_items = list(PREF_COORDS.items())
+        lats = ",".join(f"{coords[0]:.4f}" for _, coords in pref_items)
+        lngs = ",".join(f"{coords[1]:.4f}" for _, coords in pref_items)
+        meteo_url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lats}&longitude={lngs}"
+            "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max"
+            "&timezone=Asia%2FTokyo&forecast_days=7"
+        )
+        meteo_data = fetch_json(meteo_url, timeout=20)
+        if isinstance(meteo_data, dict):
+            meteo_data = [meteo_data]
+        if isinstance(meteo_data, list) and len(meteo_data) == len(pref_items):
+            wf_locs = []
+            for (pref_name, (plat, plng)), loc_obj in zip(pref_items, meteo_data):
+                daily = loc_obj.get("daily") if isinstance(loc_obj, dict) else None
+                if isinstance(daily, dict) and isinstance(daily.get("time"), list):
+                    wf_locs.append({
+                        "pref": pref_name,
+                        "lat": plat,
+                        "lng": plng,
+                        "daily": daily,
+                    })
+            if wf_locs:
+                status_summary["weatherForecast"] = {
+                    "updatedAt": datetime.now(timezone.utc).isoformat(),
+                    "days": 7,
+                    "locations": wf_locs,
+                }
+    except Exception as exc:
+        print(f"Open-Meteo 7-day snapshot skipped: {exc}")
+
     return alerts, status_summary
 
 

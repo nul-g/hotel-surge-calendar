@@ -77,7 +77,8 @@
     /* 基本サーフェス（白・スレート系） */
     html.dark .bg-white,
     html.dark .bg-white\/95,
-    html.dark .bg-white\/90 {
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/80 {
       background-color: #111827 !important;
     }
     html.dark .bg-slate-50,
@@ -152,6 +153,7 @@
     /* イベント詳細カード・バッジ・タブ（文字色に合わせて背景色を暗く統一） */
     html.dark .bg-amber-50,
     html.dark .bg-amber-50\/40,
+    html.dark .bg-amber-50\/60,
     html.dark .bg-amber-50\/70 { background-color: #292012 !important; }
     html.dark .bg-amber-100,
     html.dark .bg-amber-100\/70 { background-color: #3b2c14 !important; }
@@ -20907,20 +20909,47 @@
       return (nearest && bestDist <= 30) ? { ...nearest, distKm: bestDist } : null;
     }
 
-    function buildVenueHotelLinks(ev, stayInStr, q = appliedQuery, stayOutOverride = null) {
+    function buildGoogleHotelsTsParam(y1, m1, d1, y2, m2, d2, stayCount, adults = 1) {
+      const encodeVarint = (n) => {
+        const out = [];
+        let v = n >>> 0;
+        while (v >= 0x80) {
+          out.push((v & 0x7f) | 0x80);
+          v >>>= 7;
+        }
+        out.push(v);
+        return out;
+      };
+      const fv = (fn, val) => [...encodeVarint((fn << 3) | 0), ...encodeVarint(val)];
+      const fb = (fn, payload) => [...encodeVarint((fn << 3) | 2), ...encodeVarint(payload.length), ...payload];
+      const ed = (y, m, d) => [...fv(1, y), ...fv(2, m), ...fv(3, d)];
+      const f3_2_2 = [...fb(1, ed(y1, m1, d1)), ...fb(2, ed(y2, m2, d2)), ...fv(3, stayCount)];
+      const f3_2 = [...fb(2, f3_2_2), ...fb(6, fv(2, 0)), ...fv(7, adults)];
+      const f3 = [...fb(1, fb(3, [])), ...fb(2, f3_2)];
+      const f5 = [...fb(1, []), ...fb(3, [])];
+      const root = [...fv(1, 1), ...fb(3, f3), ...fb(5, f5)];
+      return btoa(String.fromCharCode(...root)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function buildHotelBookingUrls(checkInStr, checkOutStr, q = appliedQuery) {
       const targetQ = q || appliedQuery;
-      const safeIn = (stayInStr && stayInStr >= TODAY_STR) ? stayInStr : TODAY_STR;
+      const safeIn = (checkInStr && checkInStr >= TODAY_STR) ? checkInStr : TODAY_STR;
       const defaultOut = addDays(safeIn, 1);
-      const safeOut = (stayOutOverride && stayOutOverride > safeIn) ? stayOutOverride : defaultOut;
+      const safeOut = (checkOutStr && checkOutStr > safeIn) ? checkOutStr : defaultOut;
       const stayCount = Math.max(1, Math.round((new Date(safeOut + 'T00:00:00') - new Date(safeIn + 'T00:00:00')) / 86400000));
       const areaQuery = extractHotelSearchAreaName(targetQ);
-      const [y1, m1, d1] = safeIn.split('-');
-      const [y2, m2, d2] = safeOut.split('-');
-      const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(safeIn)}&checkout=${encodeURIComponent(safeOut)}&adults=1&hl=ja&gl=jp`;
-      const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${Number(y1)}&f_tuki1=${Number(m1)}&f_hi1=${Number(d1)}&f_nen2=${Number(y2)}&f_tuki2=${Number(m2)}&f_hi2=${Number(d2)}&f_otona_su=1&f_heya_su=1`;
+      const [y1, m1, d1] = safeIn.split('-').map(n => parseInt(n, 10));
+      const [y2, m2, d2] = safeOut.split('-').map(n => parseInt(n, 10));
+      const tsParam = buildGoogleHotelsTsParam(y1, m1, d1, y2, m2, d2, stayCount, 1);
+      const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&ts=${encodeURIComponent(tsParam)}&hl=ja&gl=jp`;
+      const rUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${y1}&f_tuki1=${m1}&f_hi1=${d1}&f_nen2=${y2}&f_tuki2=${m2}&f_hi2=${d2}&f_otona_su=1&f_heya_su=1&f_s1=0&f_s2=0&f_y1=0&f_y2=0&f_y3=0&f_y4=0&f_kin=&f_kin2=0&f_hyoji=30&f_teikei=`;
       const jalanArea = getJalanAreaCodes(targetQ, areaQuery);
-      const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${Number(y1)}&stayMonth=${Number(m1)}&stayDay=${Number(d1)}&stayCount=${stayCount}&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
-      return { gUrl, rUrl, jUrl, stayInStr: safeIn, stayOutStr: safeOut, stayCount };
+      const jUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&dateUndecided=0&stayCount=${stayCount}&adultNum=1&roomCount=1&roomCrack=100000&reShFlg=1&mvTabFlg=0&rootCd=04&distCd=01&screenId=UWW1402`;
+      return { gUrl, rUrl, jUrl, stayInStr: safeIn, stayOutStr: safeOut, stayCount, areaQuery };
+    }
+
+    function buildVenueHotelLinks(ev, stayInStr, q = appliedQuery, stayOutOverride = null) {
+      return buildHotelBookingUrls(stayInStr, stayOutOverride, q);
     }
 
     function estimateVenueHotelCapacity(lat, lng) {
@@ -21526,7 +21555,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22860,7 +22889,9 @@
       if (nextBtn) nextBtn.disabled = state.monthOffset >= MAX_MONTH_OFFSET;
       if (resetBtn) resetBtn.disabled = (refreshStatus === 'loading');
 
-      const calKey = `${TODAY_STR}:${state.monthOffset}:${isMonthSynced ? 1 : 0}:${q.lat.toFixed(4)}:${q.lng.toFixed(4)}:${q.radiusKm}:${q.cityFactor}:${q.updatedAt}:${EVENTS.length}`;
+      const meteoKey = `${q.lat.toFixed(2)}:${q.lng.toFixed(2)}`;
+      const snapWfTime = (infraStatusSnapshot && infraStatusSnapshot.weatherForecast && infraStatusSnapshot.weatherForecast.updatedAt) || '';
+      const calKey = `${TODAY_STR}:${state.monthOffset}:${isMonthSynced ? 1 : 0}:${q.lat.toFixed(4)}:${q.lng.toFixed(4)}:${q.radiusKm}:${q.cityFactor}:${q.updatedAt}:${EVENTS.length}:${openMeteoCache.has(meteoKey) ? 1 : 0}:${snapWfTime}`;
       if (!forceRebuild && calKey === lastRenderedCalKey) {
         updateCalendarHighlights();
         return;
@@ -22918,6 +22949,11 @@
             tipParts.push(`[${m.rel.type}] ${m.ev.title} (${m.ev.venue})`);
           });
         }
+        const wInfo = (typeof getWeatherIconInfo === 'function') ? getWeatherIconInfo(dateStr, q.lat, q.lng) : null;
+        if (wInfo) {
+          const tempTxt = (wInfo.tempMax != null && wInfo.tempMin != null) ? ` (${Math.round(wInfo.tempMax)}°/${Math.round(wInfo.tempMin)}°)` : '';
+          tipParts.push(`天気予報: ${wInfo.icon} ${wInfo.label}${tempTxt}`);
+        }
         if (tipParts.length > 0) cell.title = tipParts.join('\n');
 
         if (isFirstOfMonth) {
@@ -22939,6 +22975,13 @@
           numSpan.textContent = String(dayNum);
         }
         cell.appendChild(numSpan);
+        if (wInfo) {
+          const wIconEl = document.createElement('span');
+          wIconEl.className = 'absolute top-0.5 right-0.5 md:top-1 md:right-1 text-[10px] md:text-sm lg:text-base leading-none pointer-events-none select-none';
+          wIconEl.textContent = wInfo.icon;
+          wIconEl.setAttribute('aria-label', wInfo.label);
+          cell.appendChild(wIconEl);
+        }
 
         const shortHoliday = getShortHolidayName(holidayName);
 
@@ -23696,17 +23739,68 @@
     const openMeteoCache = new Map();
     const openMeteoInFlight = new Set();
 
-    function getOpenMeteoDayAdjustment(dateStr, lat, lng) {
+    function mapWmoWeatherCode(code) {
+      const c = Number(code);
+      if (c === 0) return { icon: '☀️', label: '快晴' };
+      if (c === 1) return { icon: '🌤️', label: '晴れ' };
+      if (c === 2) return { icon: '⛅', label: '晴れ時々曇り' };
+      if (c === 3) return { icon: '☁️', label: '曇り' };
+      if (c === 45 || c === 48) return { icon: '🌫️', label: '霧' };
+      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { icon: '🌧️', label: '雨' };
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: '❄️', label: '雪' };
+      if (c === 95 || c === 96 || c === 99) return { icon: '⛈️', label: '雷雨' };
+      return { icon: '🌤️', label: '晴れ' };
+    }
+
+    function getNearestWeatherDaily(lat, lng) {
       const key = `${lat.toFixed(2)}:${lng.toFixed(2)}`;
-      const daily = openMeteoCache.get(key);
+      const live = openMeteoCache.get(key);
+      if (live && Array.isArray(live.time)) return live;
+      const wf = infraStatusSnapshot && infraStatusSnapshot.weatherForecast;
+      if (wf && Array.isArray(wf.locations) && wf.locations.length > 0) {
+        let best = null;
+        let bestD = Infinity;
+        for (const loc of wf.locations) {
+          if (typeof loc.lat !== 'number' || typeof loc.lng !== 'number' || !loc.daily) continue;
+          const d = haversineKm(lat, lng, loc.lat, loc.lng);
+          if (d < bestD) { bestD = d; best = loc.daily; }
+        }
+        if (best && Array.isArray(best.time)) return best;
+      }
+      return null;
+    }
+
+    function getWeatherIconInfo(dateStr, lat, lng) {
+      const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
+      if (leadDays < 0 || leadDays > 6) return null; // アプリ起動日から1週間分(7日間)
+      const daily = getNearestWeatherDaily(lat, lng);
+      if (!daily || !Array.isArray(daily.time)) return null;
+      const idx = daily.time.indexOf(dateStr);
+      if (idx === -1 || !Array.isArray(daily.weather_code)) return null;
+      const mapped = mapWmoWeatherCode(daily.weather_code[idx]);
+      const tMax = Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max[idx] : null;
+      const tMin = Array.isArray(daily.temperature_2m_min) ? daily.temperature_2m_min[idx] : null;
+      return {
+        icon: mapped.icon,
+        label: mapped.label,
+        tempMax: (typeof tMax === 'number') ? tMax : null,
+        tempMin: (typeof tMin === 'number') ? tMin : null
+      };
+    }
+
+    function getOpenMeteoDayAdjustment(dateStr, lat, lng) {
+      const daily = getNearestWeatherDaily(lat, lng);
       if (!daily || !Array.isArray(daily.time)) return { scoreBoost: 0, surgePct: 0, label: '' };
       const idx = daily.time.indexOf(dateStr);
       if (idx === -1) return { scoreBoost: 0, surgePct: 0, label: '' };
 
       const snow = Number((daily.snowfall_sum || [])[idx] || 0);
       const rain = Number((daily.precipitation_sum || [])[idx] || 0);
-      const wind = Number((daily.wind_speed_10m_max || [])[idx] || 0);
-      const gust = Number((daily.wind_gusts_10m_max || [])[idx] || 0);
+      const windKmh = Number((daily.wind_speed_10m_max || [])[idx] || 0);
+      const gustKmh = Number((daily.wind_gusts_10m_max || [])[idx] || 0);
+      // Open-Meteoの風速はkm/h単位のためm/sへ換算（日本のJR/航空運休基準: 20m/s前後〜）
+      const windMs = windKmh / 3.6;
+      const gustMs = gustKmh / 3.6;
       const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
       const hub = isTransportHub(lat, lng);
 
@@ -23714,39 +23808,70 @@
       let surgePct = 0;
       let label = '';
 
-      // 実測ベース: 大雪・暴風雪による欠航・運休は空港/新幹線結節点で足止め宿泊増が顕著
-      if (snow >= 15 || (snow >= 8 && wind >= 35)) {
-        scoreBoost = hub ? 18 : 10;
-        surgePct = hub ? 34 : 18;
-        label = hub ? '大雪・欠航警戒(交通結節点)' : '大雪警戒';
-      } else if (snow >= 5) {
-        scoreBoost = hub ? 9 : 5;
-        surgePct = hub ? 16 : 9;
-        label = '積雪注意';
+      // 1. 地域別の積雪耐性差を反映した大雪・積雪判定
+      //    気象庁の大雪警報基準の地域差（札幌30〜40cm / 新潟30cm vs 東京・福岡5〜10cm）に準拠
+      const prefName = (typeof getNearestPrefInfra === 'function' ? getNearestPrefInfra(lat, lng).name : '') || '';
+      const HEAVY_SNOW_PREFS = new Set(['北海道', '青森', '秋田', '山形', '新潟', '富山', '石川', '福井']);
+      const MODERATE_SNOW_PREFS = new Set(['岩手', '宮城', '福島', '栃木', '群馬', '長野', '山梨', '岐阜', '鳥取', '島根', '滋賀']);
+      const snowZone = HEAVY_SNOW_PREFS.has(prefName)
+        ? 'heavy'
+        : (MODERATE_SNOW_PREFS.has(prefName) ? 'moderate' : 'low');
+
+      if (snowZone === 'heavy') {
+        // 豪雪・多雪地域（除雪・冬タイヤ前提）: 18cm以上で注意、30cm以上で警戒
+        if ((snow >= 30 || (snow >= 20 && windMs >= 15)) && leadDays <= 2) {
+          scoreBoost = hub ? 9 : 5;
+          surgePct = hub ? 16 : 9;
+          label = hub ? '大雪・欠航警戒(多雪地域)' : '大雪警戒(多雪地域)';
+        } else if (snow >= 18 && leadDays <= 1) {
+          scoreBoost = hub ? 3 : 2;
+          surgePct = hub ? 5 : 3;
+          label = '積雪注意(多雪地域)';
+        }
+      } else if (snowZone === 'moderate') {
+        // 準積雪地域: 10cm以上で注意、18cm以上で警戒
+        if ((snow >= 18 || (snow >= 12 && windMs >= 15)) && leadDays <= 2) {
+          scoreBoost = hub ? 10 : 5;
+          surgePct = hub ? 18 : 9;
+          label = hub ? '大雪・欠航警戒(交通結節点)' : '大雪警戒';
+        } else if (snow >= 10 && leadDays <= 1) {
+          scoreBoost = hub ? 4 : 2;
+          surgePct = hub ? 7 : 4;
+          label = '積雪注意';
+        }
+      } else {
+        // 非積雪・雪に弱い地域（首都圏・東海・近畿・山陽・四国・九州・沖縄）: 4cm〜で交通乱れ、9cm〜で麻痺警戒
+        if ((snow >= 9 || (snow >= 6 && windMs >= 12)) && leadDays <= 2) {
+          scoreBoost = hub ? 12 : 6;
+          surgePct = hub ? 22 : 11;
+          label = hub ? '大雪・交通麻痺警戒(非積雪圏)' : '大雪警戒(非積雪圏)';
+        } else if (snow >= 4 && leadDays <= 1) {
+          scoreBoost = hub ? 5 : 3;
+          surgePct = hub ? 9 : 5;
+          label = '積雪注意(非積雪圏)';
+        }
       }
 
-      // 実測ベース(HotelBank 2026): 豪雨・暴風時は交通結節点で消化急増(1.9〜5.0倍)、
-      // 一方T-2〜T-7の台風接近前は48.3%の宿で在庫戻り(平常3.1倍)が発生
-      if (wind >= 54 || gust >= 72 || rain >= 80) {
+      // 2. 暴風雨・台風級（風速20m/s以上・瞬間28m/s以上・日降水量120mm以上）
+      if (windMs >= 20 || gustMs >= 28 || rain >= 120) {
         if (leadDays <= 1) {
-          const b = hub ? 16 : 6;
+          const b = hub ? 10 : 4;
           if (b > scoreBoost) {
             scoreBoost = b;
-            surgePct = hub ? 30 : 10;
+            surgePct = hub ? 18 : 7;
             label = hub ? '暴風雨・足止め警戒(結節点)' : '暴風雨警戒';
           }
-        } else {
-          if (scoreBoost === 0) {
-            scoreBoost = hub ? 6 : -4;
-            surgePct = hub ? 10 : -6;
-            label = hub ? '暴風接近(結節点足止め)' : '台風接近前・在庫戻り警戒';
-          }
+        } else if (leadDays >= 2 && leadDays <= 5 && scoreBoost === 0) {
+          scoreBoost = hub ? 3 : -4;
+          surgePct = hub ? 5 : -6;
+          label = hub ? '暴風接近(結節点足止め)' : '台風接近前・在庫戻り警戒';
         }
-      } else if (wind >= 40 || rain >= 45) {
-        const b = (hub && leadDays <= 1) ? 8 : 4;
+      } else if ((windMs >= 16 || gustMs >= 23 || rain >= 70) && leadDays <= 1) {
+        // 3. 強風・大雨注意（風速16m/s以上・日降水量70mm以上、かつ当日〜翌日のみ）
+        const b = hub ? 4 : 2;
         if (b > scoreBoost) {
           scoreBoost = b;
-          surgePct = (hub && leadDays <= 1) ? 14 : 7;
+          surgePct = hub ? 7 : 3;
           label = '悪天候注意';
         }
       }
@@ -23898,7 +24023,7 @@
       if (openMeteoCache.has(key) || openMeteoInFlight.has(key)) return;
       openMeteoInFlight.add(key);
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${q.lat.toFixed(4)}&longitude=${q.lng.toFixed(4)}&daily=weather_code,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max&timezone=Asia%2FTokyo&forecast_days=16`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${q.lat.toFixed(4)}&longitude=${q.lng.toFixed(4)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max&timezone=Asia%2FTokyo&forecast_days=16`;
         const resp = await fetch(url);
         if (resp.ok) {
           const data = await resp.json();
@@ -24794,21 +24919,14 @@
     }
 
     function buildHotelSearchLinksHtml(checkInStr, checkOutStr, q) {
-      const areaQuery = extractHotelSearchAreaName(q);
-      const [y1, m1, d1] = checkInStr.split('-').map(n => parseInt(n, 10));
-      const [y2, m2, d2] = checkOutStr.split('-').map(n => parseInt(n, 10));
-      const stayCount = Math.max(1, Math.round((new Date(checkOutStr + 'T00:00:00') - new Date(checkInStr + 'T00:00:00')) / 86400000));
-      const jalanArea = getJalanAreaCodes(q, areaQuery);
-      const googleHotelsUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(areaQuery + ' ホテル')}&checkin=${encodeURIComponent(checkInStr)}&checkout=${encodeURIComponent(checkOutStr)}&adults=1&hl=ja&gl=jp`;
-      const rakutenUrl = `https://kw.travel.rakuten.co.jp/keyword/Search.do?f_query=${encodeURIComponent(areaQuery)}&f_nen1=${y1}&f_tuki1=${m1}&f_hi1=${d1}&f_nen2=${y2}&f_tuki2=${m2}&f_hi2=${d2}&f_otona_su=1&f_heya_su=1`;
-      const jalanUrl = `https://www.jalan.net/uw/uwp1400/uww1400.do?kenCd=${jalanArea.kenCd}&lrgCd=${jalanArea.lrgCd}&stayYear=${y1}&stayMonth=${m1}&stayDay=${d1}&stayCount=${stayCount}&adultNum=1&roomCount=1&rootCd=04&distCd=01&screenId=UWW1402`;
+      const links = buildHotelBookingUrls(checkInStr, checkOutStr, q);
       return `
         <div class="pt-2 mt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${areaQuery} · ${formatSlashDate(checkInStr)}〜${formatSlashDate(checkOutStr)})</span>
+          <span class="text-[10px] text-slate-500">実勢価格・空室確認 (${links.areaQuery} · ${formatSlashDate(links.stayInStr)}〜${formatSlashDate(links.stayOutStr)})</span>
           <div class="flex flex-wrap items-center gap-1.5">
-            <a href="${googleHotelsUrl}" target="_blank" rel="noopener noreferrer" class="source-link-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">Googleホテル ↗</a>
-            <a href="${rakutenUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">楽天トラベル ↗</a>
-            <a href="${jalanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">じゃらん ↗</a>
+            <a href="${links.gUrl}" target="_blank" rel="noopener noreferrer" class="source-link-tab inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-semibold transition-colors">Googleホテル ↗</a>
+            <a href="${links.rUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-colors">楽天トラベル ↗</a>
+            <a href="${links.jUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[11px] font-semibold transition-colors">じゃらん ↗</a>
           </div>
         </div>
       `;
@@ -24861,6 +24979,13 @@
           ${mExt.activeClusters.map(c => `<div class="text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">供給圧迫エリア (${c.dist.toFixed(1)}km): ${c.name} — ${c.note}</div>`).join('')}
         </div>
       `;
+      const modalWInfo = (typeof getWeatherIconInfo === 'function') ? getWeatherIconInfo(dateStr, q.lat, q.lng) : null;
+      if (modalWInfo) {
+        const tStr = (modalWInfo.tempMax != null && modalWInfo.tempMin != null)
+          ? ` (${Math.round(modalWInfo.tempMax)}°C / ${Math.round(modalWInfo.tempMin)}°C)`
+          : '';
+        summary.insertAdjacentHTML('beforeend', `<div class="text-[11px] font-medium text-slate-600 pt-1">週間天気予報: ${modalWInfo.icon} ${modalWInfo.label}${tStr}</div>`);
+      }
       summary.insertAdjacentHTML('beforeend', buildHotelSearchLinksHtml(dateStr, addDays(dateStr, 1), q));
       bodyEl.appendChild(summary);
 
