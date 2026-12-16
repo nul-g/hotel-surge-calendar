@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T23:12:39.773481",
+  "updatedAt": "2026-12-16T01:03:49.635350",
   "enabled": false,
   "mode": "standby_missing_key",
-  "baselineWeekday": "2026-12-29",
+  "baselineWeekday": "2026-12-30",
   "hubs": []
 }
