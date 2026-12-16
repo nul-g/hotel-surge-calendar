@@ -21526,7 +21526,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24413,32 +24413,75 @@
       panel.classList.remove('hidden');
       grid.innerHTML = '';
 
-      // 1. 上側: 指定ポイント近辺の情報（無い時は「情報の発表はありません。」）
-      if (localCards.length > 0) {
-        localCards.forEach(c => {
-          const box = document.createElement('div');
-          box.className = 'p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
-          const alertLines = [
-            ...(c.localItems || []).slice(0, 2).map(it => it.title),
-            ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${formatSlashDate(ev.startDate)})`)
-          ];
-          const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
-          box.innerHTML = `
+      // 1. 上側: 指定ポイント近辺の情報（周辺ホテル営業状況も統合表示）
+      const closureInfo = typeof getHotelClosureAdjustment === 'function'
+        ? getHotelClosureAdjustment(TODAY_STR, q.lat, q.lng)
+        : { hasClosure: false, status: '災害による営業休止なし（通常営業）', note: '' };
+      const hasLocalAny = localCards.length > 0 || closureInfo.hasClosure;
+
+      const localWrap = document.createElement('div');
+      localWrap.className = hasLocalAny
+        ? 'col-span-full p-2.5 rounded-lg border border-amber-200 bg-amber-50/60 space-y-2'
+        : 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 space-y-1';
+
+      if (hasLocalAny) {
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-1';
+        header.innerHTML = `<span class="font-bold text-slate-800 text-[11px]">指定ポイント近辺</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">情報あり</span>`;
+        localWrap.appendChild(header);
+
+        if (localCards.length > 0) {
+          const cardsGrid = document.createElement('div');
+          cardsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+          localCards.forEach(c => {
+            const box = document.createElement('div');
+            box.className = 'p-2 rounded-lg border border-amber-200 bg-white/80 space-y-1';
+            const alertLines = [
+              ...(c.localItems || []).slice(0, 2).map(it => it.title),
+              ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${formatSlashDate(ev.startDate)})`)
+            ];
+            const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
+            box.innerHTML = `
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-800">${c.label}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
+              </div>
+              <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
+              <div class="text-[10px] text-slate-500">${linksHtml}</div>
+            `;
+            cardsGrid.appendChild(box);
+          });
+          localWrap.appendChild(cardsGrid);
+        } else {
+          const noDisruptLine = document.createElement('div');
+          noDisruptLine.className = 'text-[10px] text-slate-600';
+          noDisruptLine.textContent = '交通・警報: 情報の発表はありません。';
+          localWrap.appendChild(noDisruptLine);
+        }
+
+        const hotelRow = document.createElement('div');
+        if (closureInfo.hasClosure) {
+          hotelRow.className = 'p-2 rounded-lg border border-amber-300 bg-white/80 space-y-1';
+          hotelRow.innerHTML = `
             <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-slate-800">${c.label}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
+              <span class="font-bold text-slate-800 text-[11px]">周辺ホテル営業状況 (${closureInfo.area})</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">${closureInfo.status} (+${closureInfo.scoreBoost}点)</span>
             </div>
-            <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
-            <div class="text-[10px] text-slate-500">${linksHtml}</div>
+            <div class="text-[10px] text-amber-900 leading-snug">${closureInfo.note}</div>
+            ${closureInfo.sourceUrl ? `<div class="text-[10px]"><a href="${closureInfo.sourceUrl}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">確認出典 ↗</a></div>` : ''}
           `;
-          grid.appendChild(box);
-        });
+        } else {
+          hotelRow.className = 'pt-1 border-t border-amber-200/70 text-[10px] font-semibold text-slate-600';
+          hotelRow.textContent = `周辺ホテル営業状況: ${closureInfo.status}`;
+        }
+        localWrap.appendChild(hotelRow);
       } else {
-        const emptyLocal = document.createElement('div');
-        emptyLocal.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600';
-        emptyLocal.textContent = '指定ポイント近辺: 情報の発表はありません。';
-        grid.appendChild(emptyLocal);
+        localWrap.innerHTML = `
+          <div class="text-[11px] font-semibold text-slate-600">指定ポイント近辺: 情報の発表はありません。</div>
+          <div class="text-[10px] font-medium text-slate-500">周辺ホテル営業状況: ${closureInfo.status}</div>
+        `;
       }
+      grid.appendChild(localWrap);
 
       // 2. 下側: 全国情報（範囲外の情報、無い時は「情報の発表はありません。」）
       const natBox = document.createElement('div');
@@ -24471,27 +24514,6 @@
         natBox.textContent = '全国情報: 情報の発表はありません。';
       }
       grid.appendChild(natBox);
-
-      // 3. 周辺ホテル営業状況（災害による休業・供給減の有無）
-      const closureInfo = typeof getHotelClosureAdjustment === 'function'
-        ? getHotelClosureAdjustment(TODAY_STR, q.lat, q.lng)
-        : { hasClosure: false, status: '災害による営業休止なし（通常営業）', note: '' };
-      const closureBox = document.createElement('div');
-      if (closureInfo.hasClosure) {
-        closureBox.className = 'col-span-full p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
-        closureBox.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <span class="font-bold text-slate-800 text-[11px]">周辺ホテル営業状況 (${closureInfo.area})</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">${closureInfo.status} (+${closureInfo.scoreBoost}点)</span>
-          </div>
-          <div class="text-[10px] text-amber-900 leading-snug">${closureInfo.note}</div>
-          ${closureInfo.sourceUrl ? `<div class="text-[10px]"><a href="${closureInfo.sourceUrl}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">確認出典 ↗</a></div>` : ''}
-        `;
-      } else {
-        closureBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600';
-        closureBox.textContent = `周辺ホテル営業状況: ${closureInfo.status}`;
-      }
-      grid.appendChild(closureBox);
     }
 
     async function loadInfraStatusSnapshot() {
