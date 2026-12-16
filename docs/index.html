@@ -285,7 +285,7 @@
     <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
       <div>
         <h1 class="text-lg sm:text-xl font-bold text-slate-900">指定範囲内イベント連動 ホテル高騰予測</h1>
-        <p class="text-xs sm:text-sm text-slate-500">地図で場所を指定・カレンダーを操作すると自動再計算され、裏側で1時間ごとに最新イベントを自動同期します。</p>
+        <p class="text-xs sm:text-sm text-slate-500">地図で場所を指定・カレンダーを操作すると自動再計算され、裏側で1時間ごとに最新イベント・災害インフラ情報を自動同期します。</p>
       </div>
       <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg shrink-0">
         日本国内専用 · Googleマップ / 地理院地図
@@ -426,15 +426,19 @@
           </div>
           <div id="event-sync-summary" class="hidden flex items-start justify-between gap-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs"></div>
           <div id="event-list" class="space-y-3 max-h-[560px] overflow-y-auto pr-1"></div>
+        </div>
 
-          <!-- 突発道路工事・交通欠航モニター -->
-          <div id="infra-disruption-panel" class="pt-3 border-t border-slate-200 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-semibold text-slate-800">突発道路工事・インフラ切断・欠航情報</h3>
-              <span id="infra-checked-at" class="text-[10px] text-slate-500">公式リンク常時監視</span>
+        <!-- 4. 災害・交通インフラ情報（突発道路工事・インフラ切断・欠航情報） -->
+        <div id="infra-disruption-panel" class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-sm font-semibold text-slate-800">4. 突発道路工事・インフラ切断・欠航情報</h2>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">災害・インフラ</span>
             </div>
-            <div id="infra-disruption-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
+            <span id="infra-checked-at" class="text-[10px] text-slate-500 shrink-0">公式リンク常時監視</span>
           </div>
+          <p class="text-[11px] text-slate-500">イベント一覧（3.）とは別枠で、災害・気象警報や交通インフラの運行・規制状況を表示します。</p>
+          <div id="infra-disruption-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
         </div>
       </section>
     </div>
@@ -21331,6 +21335,9 @@
       const disasterAdj = (typeof getDisasterRankAdjustment === 'function')
         ? getDisasterRankAdjustment(dateStr, lat, lng)
         : { rank: 1, label: '平常', scoreBoost: 0, surgePct: 0, summary: '' };
+      const hotelClosureAdj = (typeof getHotelClosureAdjustment === 'function')
+        ? getHotelClosureAdjustment(dateStr, lat, lng)
+        : { hasClosure: false, status: '通常営業', scoreBoost: 0, surgePct: 0, note: '' };
       const googleHotelsAdj = (typeof getGoogleHotelsDayAdjustment === 'function')
         ? getGoogleHotelsDayAdjustment(dateStr, lat, lng, eventScore)
         : { scoreAdj: 0, surgeAdj: 0, note: '', fromLive: false, monthlyProfile: null };
@@ -21371,7 +21378,18 @@
         under10kNote = `1万円以下帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
       }
 
-      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + weatherAdj.surgePct + (disasterAdj.surgePct || 0) + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
+      const rawEnvScoreBoost = (weatherAdj.scoreBoost || 0) + (disasterAdj.scoreBoost || 0);
+      const rawEnvSurgePct = (weatherAdj.surgePct || 0) + (disasterAdj.surgePct || 0);
+      const cappedEnvScoreBoost = Math.max(-15, Math.min(15, rawEnvScoreBoost));
+      const cappedEnvSurgePct = Math.max(-20, Math.min(25, rawEnvSurgePct));
+      const envScale = rawEnvScoreBoost !== 0 ? (cappedEnvScoreBoost / rawEnvScoreBoost) : 1;
+      const effWeatherScoreBoost = Math.round((weatherAdj.scoreBoost || 0) * envScale);
+      const effDisasterScoreBoost = cappedEnvScoreBoost - effWeatherScoreBoost;
+      const surgeScale = rawEnvSurgePct !== 0 ? (cappedEnvSurgePct / rawEnvSurgePct) : 1;
+      const effWeatherSurgePct = Math.round((weatherAdj.surgePct || 0) * surgeScale);
+      const effDisasterSurgePct = cappedEnvSurgePct - effWeatherSurgePct;
+
+      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + effWeatherSurgePct + effDisasterSurgePct + (hotelClosureAdj.surgePct || 0) + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
       const multiplier = (1 + totalSurgePct / 100).toFixed(2);
       const clusterBonusScore = Math.round(clusterPct * 0.65);
 
@@ -21390,14 +21408,19 @@
         modelUnder10kScore,
         modelUnder10kSurge,
         under10kNote,
-        weatherScoreBoost: weatherAdj.scoreBoost,
-        weatherSurgePct: weatherAdj.surgePct,
+        weatherScoreBoost: effWeatherScoreBoost,
+        weatherSurgePct: effWeatherSurgePct,
         weatherLabel: weatherAdj.label || '',
         disasterRank: disasterAdj.rank,
         disasterLabel: disasterAdj.label,
-        disasterScoreBoost: disasterAdj.scoreBoost,
-        disasterSurgePct: disasterAdj.surgePct,
+        disasterScoreBoost: effDisasterScoreBoost,
+        disasterSurgePct: effDisasterSurgePct,
         disasterSummary: disasterAdj.summary,
+        hotelClosureHas: hotelClosureAdj.hasClosure,
+        hotelClosureStatus: hotelClosureAdj.status,
+        hotelClosureScoreBoost: hotelClosureAdj.scoreBoost,
+        hotelClosureSurgePct: hotelClosureAdj.surgePct,
+        hotelClosureNote: hotelClosureAdj.note,
         activeClusters,
         tax,
         structuralCostNote,
@@ -21455,7 +21478,7 @@
       const eventOnlyScore = Math.min(100, Math.round(compressedScore));
       const surgeContext = buildSurgeContextFromMatched(matched, q.lat, q.lng);
       const ext = evaluateExternalFactors(dateStr, q.lat, q.lng, eventOnlyScore, surgeContext);
-      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) + (ext.disasterScoreBoost || 0) + (ext.googleHotelsScoreAdj || 0) - (ext.modelUnder10kScore || 0)));
+      const score = Math.max(0, Math.min(100, eventOnlyScore + ext.clusterBonusScore + (ext.rakutenScoreBoost || 0) + (ext.weatherScoreBoost || 0) + (ext.disasterScoreBoost || 0) + (ext.hotelClosureScoreBoost || 0) + (ext.googleHotelsScoreAdj || 0) - (ext.modelUnder10kScore || 0)));
       return { dateStr, score, eventOnlyScore, totalDemand, cal, matched, ext };
     }
 
@@ -21503,7 +21526,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -23389,8 +23412,13 @@
           : '通常相場 (×1.00倍)';
         if (extEl) {
           const parts = [`宿泊税(${peakExt.tax.area}): ${peakExt.tax.text}`];
+          if (peakExt.hotelClosureHas) {
+            parts.unshift(`周辺ホテル営業: ${peakExt.hotelClosureStatus} (+${peakExt.hotelClosureSurgePct}%)`);
+          }
           if (peakExt.disasterRank >= 2) {
-            const dPct = peakExt.disasterSurgePct > 0 ? ` (+${peakExt.disasterSurgePct}%)` : '';
+            const dPct = peakExt.disasterSurgePct !== 0
+              ? ` (${peakExt.disasterSurgePct > 0 ? '+' : ''}${peakExt.disasterSurgePct}%)`
+              : '';
             parts.unshift(`実災害ランク: ${peakExt.disasterRank}/10(${peakExt.disasterLabel})${dPct}`);
           }
           if (peakExt.weatherLabel) {
@@ -23400,6 +23428,15 @@
           if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
           if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
           if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
+          const scoreParts = [`イベント基礎 ${peakEval.eventOnlyScore || 0}点`];
+          if (peakExt.clusterBonusScore) scoreParts.push(`供給圧迫 +${peakExt.clusterBonusScore}点`);
+          if (peakExt.rakutenScoreBoost) scoreParts.push(`楽天相場 ${peakExt.rakutenScoreBoost > 0 ? '+' : ''}${peakExt.rakutenScoreBoost}点`);
+          if (peakExt.weatherScoreBoost) scoreParts.push(`気象 ${peakExt.weatherScoreBoost > 0 ? '+' : ''}${peakExt.weatherScoreBoost}点`);
+          if (peakExt.disasterScoreBoost) scoreParts.push(`実災害 ${peakExt.disasterScoreBoost > 0 ? '+' : ''}${peakExt.disasterScoreBoost}点`);
+          if (peakExt.hotelClosureScoreBoost) scoreParts.push(`ホテル休業供給減 +${peakExt.hotelClosureScoreBoost}点`);
+          if (peakExt.googleHotelsScoreAdj) scoreParts.push(`市場学習 ${peakExt.googleHotelsScoreAdj > 0 ? '+' : ''}${peakExt.googleHotelsScoreAdj}点`);
+          if (peakExt.modelUnder10kScore) scoreParts.push(`1万円以下残存 -${peakExt.modelUnder10kScore}点`);
+          parts.unshift(`スコア内訳: ${scoreParts.join(' / ')}`);
           extEl.textContent = parts.join(' · ');
         }
       }
@@ -23446,6 +23483,8 @@
       let totalMatched = 0;
       targetEvals.forEach(de => { totalMatched += de.matched.length; });
       document.getElementById('event-count').textContent = `${totalMatched}件`;
+
+      renderInfraDisruptionPanel(q);
 
       const listEl = document.getElementById('event-list');
       listEl.innerHTML = '';
@@ -23640,7 +23679,6 @@
       });
 
       flushEmptyRun();
-      renderInfraDisruptionPanel(q);
       refreshRakutenMarketSignal(q);
       refreshOpenMeteoSignal(q);
 
@@ -23730,43 +23768,129 @@
       }
 
       const items = Array.isArray(ds.activeItems) ? ds.activeItems : [];
-      const nearRadius = rank >= 7 ? 150 : 80;
-      const isNearDisaster = items.some(it =>
-        typeof it.lat === 'number' && typeof it.lng === 'number' && haversineKm(lat, lng, it.lat, it.lng) <= nearRadius
-      );
+      const nearRadius = rank >= 7 ? 100 : 50;
+      const itemsWithCoords = items.filter(it => typeof it.lat === 'number' && typeof it.lng === 'number');
+      const isNearDisaster = itemsWithCoords.some(it => haversineKm(lat, lng, it.lat, it.lng) <= nearRadius);
       const hub = isTransportHub(lat, lng);
 
-      // ランク3〜10の段階別ブースト (発災直後0〜7日 + ランク7以上は復旧期30日)
-      const rankTable = {
-        3: { score: 3, surge: 5 },
-        4: { score: 6, surge: 11 },
-        5: { score: 10, surge: 18 },
-        6: { score: 15, surge: 28 },
-        7: { score: 20, surge: 38 },
-        8: { score: 25, surge: 48 },
-        9: { score: 30, surge: 60 },
-        10: { score: 35, surge: 75 }
-      };
-      const base = rankTable[rank] || { score: 0, surge: 0 };
-
+      // 過去実測ベース(2026年・2016年熊本地震の観光庁/HotelBank統計・福岡豪雨警報事例):
+      // 1) 遠方他県の災害で無関係都市を加点しない（座標一致または当日〜翌日の交通結節点のみ）
+      // 2) 震度6弱〜7等の激甚災害直後(0〜3日)は被災地周辺で大規模キャンセル先行(-8〜-12点)
+      // 3) 足止め需要は当日〜翌日(leadDays<=1)のみ、復旧・応援需要は4〜30日にビジホ中心(+6〜+10点)
       let scoreBoost = 0;
       let surgePct = 0;
-      if (leadDays <= 7) {
-        if (isNearDisaster || rank >= 8) {
-          scoreBoost = base.score;
-          surgePct = base.surge;
-        } else if (hub && rank >= 4) {
-          // 交通結節点への広域足止め波及
-          scoreBoost = Math.round(base.score * 0.55);
-          surgePct = Math.round(base.surge * 0.55);
+
+      if (rank >= 7) {
+        if (isNearDisaster) {
+          if (leadDays <= 3) {
+            scoreBoost = rank >= 9 ? -12 : -8;
+            surgePct = rank >= 9 ? -18 : -12;
+          } else if (leadDays <= 30) {
+            scoreBoost = rank >= 9 ? 10 : 6;
+            surgePct = rank >= 9 ? 18 : 10;
+          }
+        } else if (hub && leadDays <= 1 && itemsWithCoords.length === 0) {
+          scoreBoost = 7;
+          surgePct = 12;
         }
-      } else if (leadDays <= 30 && rank >= 7 && (isNearDisaster || hub)) {
-        // 実測(2019年房総台風等): 大規模災害後は1〜3ヶ月復旧・応援宿泊が持続(+4.0pt OCC相当)
-        scoreBoost = rank >= 9 ? 10 : 6;
-        surgePct = rank >= 9 ? 18 : 10;
+      } else if (rank >= 5) {
+        if (isNearDisaster) {
+          if (leadDays <= 1) {
+            scoreBoost = rank === 6 ? 9 : 6;
+            surgePct = rank === 6 ? 16 : 10;
+          } else if (leadDays <= 5) {
+            scoreBoost = 2;
+            surgePct = 4;
+          }
+        } else if (hub && leadDays <= 1 && itemsWithCoords.length === 0) {
+          scoreBoost = 4;
+          surgePct = 7;
+        }
+      } else {
+        // rank 3〜4: 局地警報・複数交通障害は当日〜翌日の近傍/結節点のみ軽微加算
+        if (leadDays <= 1 && (isNearDisaster || (hub && itemsWithCoords.length === 0))) {
+          scoreBoost = rank === 4 ? 5 : 3;
+          surgePct = rank === 4 ? 9 : 5;
+        }
       }
 
       return { rank, label, scoreBoost, surgePct, summary };
+    }
+
+    // 災害によるホテル長期営業休止・客室供給減少エリア（公式確認済み）
+    const DISASTER_HOTEL_CLOSURES = [
+      {
+        id: 'closure_kumamoto_yatsushiro_2026',
+        area: '熊本県八代・県南周辺',
+        lat: 32.507,
+        lng: 130.601,
+        radiusKm: 35,
+        scoreBoost: 4,
+        surgePct: 7,
+        status: '一部営業休止・供給減',
+        note: '令和8年熊本地震に伴う一部宿泊施設の休止・修繕により残存施設へ復旧需要が集中',
+        sourceUrl: 'https://www.bousai.go.jp/updates/r8kumamoto_jishin/status/pdf/r8kumamoto_jishin_20261005.pdf'
+      },
+      {
+        id: 'closure_ishikawa_noto_wakura_2024',
+        area: '石川県七尾・和倉温泉・能登周辺',
+        lat: 37.090,
+        lng: 136.915,
+        radiusKm: 35,
+        scoreBoost: 8,
+        surgePct: 15,
+        status: '一部休業・縮小営業継続',
+        note: '能登半島地震に伴う旅館等の長期休業・客室縮小により営業中施設へ復興・派遣需要が集中',
+        sourceUrl: 'https://note.com/hirokimiyano/n/n6260c37375ac'
+      }
+    ];
+
+    function getHotelClosureAdjustment(dateStr, lat, lng) {
+      const ds = infraStatusSnapshot && infraStatusSnapshot.disasterStatus;
+      const liveClosures = (ds && Array.isArray(ds.hotelClosures) && ds.hotelClosures.length > 0)
+        ? ds.hotelClosures
+        : DISASTER_HOTEL_CLOSURES;
+      const hit = liveClosures.find(c =>
+        typeof c.lat === 'number' && typeof c.lng === 'number' && haversineKm(lat, lng, c.lat, c.lng) <= (c.radiusKm || 35)
+      );
+      if (hit) {
+        return {
+          hasClosure: true,
+          area: hit.area,
+          status: hit.status,
+          scoreBoost: hit.scoreBoost,
+          surgePct: hit.surgePct,
+          note: hit.note,
+          sourceUrl: hit.sourceUrl
+        };
+      }
+      // 動的災害ランク7以上（発災4〜30日の近傍）では建物被害・ホテル避難受入による実供給減少を反映
+      if (ds && typeof ds.rank === 'number' && ds.rank >= 7) {
+        const rank = Math.max(1, Math.min(10, Math.round(ds.rank)));
+        const items = Array.isArray(ds.activeItems) ? ds.activeItems : [];
+        const isNear = items.some(it => typeof it.lat === 'number' && typeof it.lng === 'number' && haversineKm(lat, lng, it.lat, it.lng) <= 100);
+        const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
+        if (isNear && leadDays >= 4 && leadDays <= 30) {
+          return {
+            hasClosure: true,
+            area: '発災周辺エリア',
+            status: '被災休止・避難受入による供給減',
+            scoreBoost: rank >= 9 ? 6 : 4,
+            surgePct: rank >= 9 ? 11 : 7,
+            note: '発災に伴う一部施設休止・避難受入により残存営業ホテルの稼働逼迫',
+            sourceUrl: ds.sourceUrl || 'https://www.jma.go.jp/bosai/'
+          };
+        }
+      }
+      return {
+        hasClosure: false,
+        area: '',
+        status: '災害による営業休止なし（通常営業）',
+        scoreBoost: 0,
+        surgePct: 0,
+        note: '',
+        sourceUrl: ''
+      };
     }
 
     async function refreshOpenMeteoSignal(q = appliedQuery) {
@@ -24316,7 +24440,7 @@
         grid.appendChild(emptyLocal);
       }
 
-      // 2. 下側: 全国情報（範囲外の情報、無い時は「--」）
+      // 2. 下側: 全国情報（範囲外の情報、無い時は「情報の発表はありません。」）
       const natBox = document.createElement('div');
       natBox.className = 'col-span-full p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
       if (nationwideAll.length > 0) {
@@ -24344,9 +24468,30 @@
         `;
       } else {
         natBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-500';
-        natBox.textContent = '全国情報: --';
+        natBox.textContent = '全国情報: 情報の発表はありません。';
       }
       grid.appendChild(natBox);
+
+      // 3. 周辺ホテル営業状況（災害による休業・供給減の有無）
+      const closureInfo = typeof getHotelClosureAdjustment === 'function'
+        ? getHotelClosureAdjustment(TODAY_STR, q.lat, q.lng)
+        : { hasClosure: false, status: '災害による営業休止なし（通常営業）', note: '' };
+      const closureBox = document.createElement('div');
+      if (closureInfo.hasClosure) {
+        closureBox.className = 'col-span-full p-2 rounded-lg border border-amber-200 bg-amber-50/70 space-y-1';
+        closureBox.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-slate-800 text-[11px]">周辺ホテル営業状況 (${closureInfo.area})</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">${closureInfo.status} (+${closureInfo.scoreBoost}点)</span>
+          </div>
+          <div class="text-[10px] text-amber-900 leading-snug">${closureInfo.note}</div>
+          ${closureInfo.sourceUrl ? `<div class="text-[10px]"><a href="${closureInfo.sourceUrl}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">確認出典 ↗</a></div>` : ''}
+        `;
+      } else {
+        closureBox.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600';
+        closureBox.textContent = `周辺ホテル営業状況: ${closureInfo.status}`;
+      }
+      grid.appendChild(closureBox);
     }
 
     async function loadInfraStatusSnapshot() {
@@ -24354,7 +24499,7 @@
         const r = await fetch('./api/infra_status.json?t=' + Date.now(), { cache: 'no-store' });
         if (r.ok) {
           infraStatusSnapshot = await r.json();
-          renderInfraDisruptionPanel(appliedQuery);
+          renderAll();
         }
       } catch (e) {}
       try {

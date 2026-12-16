@@ -661,11 +661,11 @@ def compute_jma_disaster_status(infra_alerts: list[dict], status_summary: dict) 
             lvl = 1
             if "大津波警報" in blob or "南海トラフ地震臨時情報" in blob:
                 lvl = 9
-            elif "特別警報" in blob or "津波警報" in blob or "噴火警報（居住地域）" in blob:
+            elif "特別警報" in blob or "津波警報" in blob or "噴火警報（居住地域）" in blob or "氾濫発生情報" in blob:
                 lvl = 7
-            elif "線状降水帯" in blob or "記録的短時間大雨情報" in blob:
+            elif "線状降水帯" in blob or "記録的短時間大雨情報" in blob or "氾濫危険情報" in blob:
                 lvl = 6
-            elif any(w in blob for w in ("暴風雪警報", "暴風警報", "大雪警報", "大雨警報", "津波注意報")):
+            elif any(w in blob for w in ("暴風雪警報", "暴風警報", "大雪警報", "大雨警報", "津波注意報", "土砂災害警戒情報")):
                 lvl = 4
             elif any(w in blob for w in ("噴火警戒レベル３", "噴火警戒レベル3", "火口周辺警報")):
                 lvl = 2
@@ -674,13 +674,24 @@ def compute_jma_disaster_status(infra_alerts: list[dict], status_summary: dict) 
             if lvl >= 2:
                 rank = max(rank, lvl)
                 short_txt = re.sub(r"\s+", " ", (content or title)).strip()[:64]
-                if short_txt and short_txt not in seen_titles and len(active_items) < 8:
+                if short_txt and short_txt not in seen_titles and len(active_items) < 12:
                     seen_titles.add(short_txt)
-                    active_items.append({
+                    matched_pref = None
+                    matched_coords = None
+                    for pref_name, (plat, plng) in PREF_COORDS.items():
+                        if pref_name in blob:
+                            matched_pref = pref_name
+                            matched_coords = (plat, plng)
+                            break
+                    item = {
                         "title": short_txt,
                         "level": lvl,
                         "url": "https://www.jma.go.jp/bosai/",
-                    })
+                    }
+                    if matched_pref and matched_coords:
+                        item["pref"] = matched_pref
+                        item["lat"], item["lng"] = matched_coords[0], matched_coords[1]
+                    active_items.append(item)
     except Exception as exc:
         print(f"Disaster rank XML check skipped: {exc}")
 
@@ -705,6 +716,50 @@ def compute_jma_disaster_status(infra_alerts: list[dict], status_summary: dict) 
     summary_parts = [it["title"] for it in active_items[:3]]
     summary = " / ".join(summary_parts) if summary_parts else "全国的に大きな実災害・広域交通麻痺は確認されていません。"
 
+    hotel_closures = [
+        {
+            "id": "closure_kumamoto_yatsushiro_2026",
+            "area": "熊本県八代・県南周辺",
+            "lat": 32.507,
+            "lng": 130.601,
+            "radiusKm": 35,
+            "scoreBoost": 4,
+            "surgePct": 7,
+            "status": "一部営業休止・供給減",
+            "note": "令和8年熊本地震に伴う一部宿泊施設の休止・修繕により残存施設へ復旧需要が集中",
+            "sourceUrl": "https://www.bousai.go.jp/updates/r8kumamoto_jishin/status/pdf/r8kumamoto_jishin_20261005.pdf",
+        },
+        {
+            "id": "closure_ishikawa_noto_wakura_2024",
+            "area": "石川県七尾・和倉温泉・能登周辺",
+            "lat": 37.090,
+            "lng": 136.915,
+            "radiusKm": 35,
+            "scoreBoost": 8,
+            "surgePct": 15,
+            "status": "一部休業・縮小営業継続",
+            "note": "能登半島地震に伴う旅館等の長期休業・客室縮小により営業中施設へ復興・派遣需要が集中",
+            "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac",
+        },
+    ]
+    for it in active_items:
+        if it.get("level", 1) >= 6 and isinstance(it.get("lat"), (int, float)) and isinstance(it.get("lng"), (int, float)):
+            pref_label = it.get("pref") or "発災周辺"
+            cid = f"live_{pref_label}_{it.get('level')}"
+            if not any(c["id"] == cid for c in hotel_closures):
+                hotel_closures.append({
+                    "id": cid,
+                    "area": f"{pref_label}周辺",
+                    "lat": it["lat"],
+                    "lng": it["lng"],
+                    "radiusKm": 45,
+                    "scoreBoost": 4 if it["level"] < 8 else 6,
+                    "surgePct": 7 if it["level"] < 8 else 11,
+                    "status": "水害・災害警戒（一部休業・避難受入注意）",
+                    "note": f"気象庁警報連動: {it['title']}",
+                    "sourceUrl": it.get("url") or "https://www.jma.go.jp/bosai/",
+                })
+
     return {
         "rank": rank,
         "maxRank": 10,
@@ -713,6 +768,7 @@ def compute_jma_disaster_status(infra_alerts: list[dict], status_summary: dict) 
         "updatedAt": now_utc.isoformat(),
         "summary": summary,
         "activeItems": active_items,
+        "hotelClosures": hotel_closures,
         "sourceUrl": "https://www.jma.go.jp/bosai/",
     }
 
