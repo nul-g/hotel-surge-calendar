@@ -19774,6 +19774,17 @@
       appliedQuery.monthOffset = state.monthOffset;
       appliedQuery.cityFactor = state.cityFactor;
     }
+
+    function ensureSelectedDateOnMapPick() {
+      if (!state.rangeStart) {
+        state.rangeStart = TODAY_STR;
+        state.rangeDays = 1;
+        const vr = getViewingMonthRange(state.monthOffset);
+        if (TODAY_STR < vr.evalStartStr || TODAY_STR > vr.monthLastStr) {
+          state.monthOffset = 0;
+        }
+      }
+    }
     let myLocation = null;
     let busyCount = 0;
 
@@ -21620,7 +21631,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -21947,6 +21958,7 @@
             b.classList.remove('bg-blue-600', 'text-white');
             b.classList.add('bg-slate-100', 'text-slate-700');
           });
+          ensureSelectedDateOnMapPick();
           syncAppliedQueryFromState();
           renderAll();
         });
@@ -22782,6 +22794,7 @@
         b.classList.remove('bg-blue-600', 'text-white');
         b.classList.add('bg-slate-100', 'text-slate-700');
       });
+      ensureSelectedDateOnMapPick();
       syncAppliedQueryFromState();
       renderAll();
     });
@@ -24896,6 +24909,7 @@
         gmapInstance.setCenter({ lat, lng });
         gmapInstance.setZoom(12);
       }
+      ensureSelectedDateOnMapPick();
       syncAppliedQueryFromState();
     }
 
