@@ -20651,6 +20651,47 @@
       };
     }
 
+    // 災害・気象・運休アラート判定（通常イベントと区別し、規模に応じた後泊/延泊判定を行う）
+    function isDisasterOrWeatherAlert(ev) {
+      if (!ev) return false;
+      const cat = String(ev.category || '');
+      const title = String(ev.title || '');
+      return (
+        cat === '気象・交通リスク' ||
+        cat === '災害・インフラ' ||
+        cat === '航空欠航' ||
+        cat === '鉄道運休' ||
+        cat === '船・フェリー欠航' ||
+        /^【(災害・インフラ警戒|航空欠航|鉄道運休|船・フェリー欠航)/.test(title)
+      );
+    }
+
+    // 災害・気象警戒が「翌日後泊（足止め・延泊）」を発生させる規模か判定
+    // 実測調査（総務省消防庁・観光経済新聞等）に基づき、通常の警報・注意報や季節警戒期では後泊を発生させず、
+    // 特別警報・震度5強〜7・大津波・空港閉鎖・計画運休/新幹線運休など大規模交通停止級のみ後泊対象とする
+    function isSevereDisasterPostStay(ev) {
+      if (!ev) return false;
+      const cat = String(ev.category || '');
+      if (cat === '気象・交通リスク') return false;
+      if (ev.startDate && ev.endDate) {
+        const startMs = Date.parse(ev.startDate + 'T00:00:00Z');
+        const endMs = Date.parse(ev.endDate + 'T00:00:00Z');
+        if (Number.isFinite(startMs) && Number.isFinite(endMs) && (endMs - startMs) > 5 * 86400000) {
+          return false;
+        }
+      }
+      const title = String(ev.title || '');
+      const statusNote = String(ev.statusNote || '');
+      const text = `${title} ${statusNote}`;
+      if (/震度[67]|震度5強|大津波|特別警報|空港閉鎖|全線運休|新幹線.*(運休|見合わせ)|計画運休/.test(text)) {
+        return true;
+      }
+      if ((Number(ev.scale) || 0) >= 100000) {
+        return true;
+      }
+      return false;
+    }
+
     // 日付ベースの宿泊タイプ判定（前泊・当日泊・後泊：開始/終了時刻と都市インフラで実測ベース変動）
     function getStayRelation(stayDate, ev) {
       if (stayDate >= ev.startDate && stayDate <= ev.endDate) {
@@ -20680,6 +20721,10 @@
         };
       }
       if (stayDate === addDays(ev.startDate, -1)) {
+        // 突発的な災害・気象・運休警戒は前日からの「前泊」需要を発生させない
+        if (isDisasterOrWeatherAlert(ev)) {
+          return null;
+        }
         const m = evaluateEndDayStayModel(ev);
         return {
           type: m.preStayLabel,
@@ -20693,6 +20738,25 @@
         };
       }
       if (stayDate === addDays(ev.endDate, 1)) {
+        if (isDisasterOrWeatherAlert(ev)) {
+          // 通常の天気・警報レベルでは後泊を発生させず、大規模交通停止級のみ後泊（足止め延泊）を計上
+          if (!isSevereDisasterPostStay(ev)) {
+            return null;
+          }
+          const m = evaluateEndDayStayModel(ev);
+          const severeWeight = Math.min(0.15, Math.max(0.06, m.postStayWeight));
+          const severePct = Math.round(severeWeight * 100);
+          return {
+            type: '後泊',
+            weight: severeWeight,
+            badgeClass: 'bg-purple-100 text-purple-800',
+            isEndDay: false,
+            certaintyPct: severePct,
+            certaintyLabel: `災害・足止め延泊 ${severePct}%`,
+            certaintyBadgeClass: 'bg-purple-50 text-purple-700 border border-purple-200',
+            stayNote: `大規模災害・交通停止級に伴う翌日延泊・足止めリスク → 残存重み ${severePct}%`
+          };
+        }
         const m = evaluateEndDayStayModel(ev);
         return {
           type: '後泊',
@@ -21464,6 +21528,7 @@
       const { evalStartStr: viewStart, monthLastStr: viewEnd } = getViewingMonthRange(state.monthOffset);
       EVENTS.forEach(ev => {
         if (ev.status === 'cancelled' || ev.status === '中止') return;
+        if (isDisasterOrWeatherAlert(ev)) return;
         if ((ev.scale || 0) < MIN_EVENT_SCALE) return;
         const evPre = addDays(ev.startDate, -1);
         const evPost = addDays(ev.endDate, 1);
@@ -21555,7 +21620,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -23092,6 +23157,7 @@
       const { evalStartStr: viewStart, monthLastStr: viewEnd } = getViewingMonthRange(state.monthOffset);
       EVENTS.forEach(ev => {
         if (ev.status === 'cancelled' || ev.status === '中止') return;
+        if (isDisasterOrWeatherAlert(ev)) return;
         if ((ev.scale || 0) < MIN_EVENT_SCALE) return;
         const evPre = addDays(ev.startDate, -1);
         const evPost = addDays(ev.endDate, 1);
@@ -23677,7 +23743,7 @@
                 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-200 text-purple-900">【後泊】対象イベント</span>`
                 : '';
             const actualDateNote = (isPre || isPost)
-              ? `<div class="text-[11px] font-semibold ${isPre ? 'text-amber-900 bg-amber-100/70 border-amber-200' : 'text-purple-900 bg-purple-100/70 border-purple-200'} px-2 py-1 rounded border mt-1">${isPre ? '前泊イベント詳細' : '後泊イベント詳細'}: ${formatEventDateRange(item.ev)} 開催「${item.ev.title}」(${item.ev.venue}) の${isPre ? '前日' : '翌日'}宿泊需要です</div>`
+              ? `<div class="text-[11px] font-semibold ${isPre ? 'text-amber-900 bg-amber-100/70 border-amber-200' : 'text-purple-900 bg-purple-100/70 border-purple-200'} px-2 py-1 rounded border mt-1">${isPre ? '前泊イベント詳細' : (isDisasterOrWeatherAlert(item.ev) ? '大規模災害・足止め延泊詳細' : '後泊イベント詳細')}: ${formatEventDateRange(item.ev)} ${isDisasterOrWeatherAlert(item.ev) ? '発生' : '開催'}「${item.ev.title}」(${item.ev.venue}) の${isPre ? '前日' : (isDisasterOrWeatherAlert(item.ev) ? '翌日延泊・足止め' : '翌日')}宿泊需要です</div>`
               : '';
             card.innerHTML = `
               <div class="flex items-start justify-between gap-2">
@@ -24437,11 +24503,18 @@
       const checkedEl = document.getElementById('infra-checked-at');
       if (!panel || !grid) return;
 
+      const targetDate = (state.selectedDates && state.selectedDates.length > 0)
+        ? state.selectedDates[state.selectedDates.length - 1]
+        : TODAY_STR;
       const activeInfraEvents = EVENTS.filter(ev => {
-        if (!ev || ev.endDate < TODAY_STR || ev.startDate > TODAY_STR) return false;
+        if (!ev) return false;
         const cat = ev.category || '';
-        return ['災害・インフラ', '航空欠航', '鉄道運休', '船・フェリー欠航', '交通規制'].includes(cat)
-          && haversineKm(q.lat, q.lng, ev.lat, ev.lng) <= Math.max(q.radiusKm, 60);
+        if (!isDisasterOrWeatherAlert(ev) && cat !== '交通規制') return false;
+        const inActiveSpan = ev.startDate <= targetDate && targetDate <= ev.endDate;
+        const isSeverePost = targetDate === addDays(ev.endDate, 1) && isSevereDisasterPostStay(ev);
+        if (!inActiveSpan && !isSeverePost) return false;
+        const effRadius = ev.isWideArea ? Math.max(q.radiusKm, 60) : q.radiusKm;
+        return haversineKm(q.lat, q.lng, ev.lat, ev.lng) <= effRadius;
       });
 
       const snap = infraStatusSnapshot || {};
@@ -24463,7 +24536,7 @@
           label: '道路工事・インフラ切断',
           localItems: roadSplit.localItems,
           nationwideItems: roadSplit.nationwideItems,
-          localAlerts: activeInfraEvents.filter(e => ['交通規制', '災害・インフラ'].includes(e.category)),
+          localAlerts: activeInfraEvents.filter(e => e.category === '交通規制'),
           links: [
             { name: '国交省 道路情報 ↗', url: 'https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/' }
           ]
@@ -24500,21 +24573,28 @@
         }
       ];
 
+      const disasterLocalAlerts = activeInfraEvents.filter(e =>
+        e.category === '災害・インフラ' ||
+        /^【災害・インフラ警戒】/.test(e.title || '') ||
+        (e.category === '気象・交通リスク' && !e.title.includes('空港') && !e.title.includes('欠航') && !e.title.includes('新幹線') && !e.title.includes('JR') && !e.title.includes('フェリー'))
+      );
       const ds = snap.disasterStatus;
-      if (ds && typeof ds.rank === 'number') {
-        const dRank = Math.max(1, Math.min(10, Math.round(ds.rank)));
-        const dItems = Array.isArray(ds.activeItems) ? ds.activeItems : [];
-        const dSplit = dRank >= 3
+      if ((ds && typeof ds.rank === 'number') || disasterLocalAlerts.length > 0) {
+        const dRank = (ds && typeof ds.rank === 'number') ? Math.max(1, Math.min(10, Math.round(ds.rank))) : null;
+        const dItems = (ds && Array.isArray(ds.activeItems)) ? ds.activeItems : [];
+        const dSplit = (dRank !== null && dRank >= 3)
           ? splitInfraItemsByPoint(dItems, ['__none__'], q.lat, q.lng)
           : { localItems: [], nationwideItems: dItems.slice(0, 4) };
         cards.unshift({
           key: 'disaster',
-          label: `実災害・警報状況 (ランク ${dRank}/10 · ${ds.label || '平常'})`,
+          label: dRank !== null
+            ? `災害・インフラ警戒 / 実災害 (ランク ${dRank}/10 · ${ds.label || '平常'})`
+            : '災害・インフラ警戒',
           localItems: dSplit.localItems.slice(0, 2),
           nationwideItems: dSplit.nationwideItems.slice(0, 4),
-          localAlerts: [],
+          localAlerts: disasterLocalAlerts,
           links: [
-            { name: '気象庁 防災情報 ↗', url: ds.sourceUrl || 'https://www.jma.go.jp/bosai/' },
+            { name: '気象庁 防災情報 ↗', url: (ds && ds.sourceUrl) || 'https://www.jma.go.jp/bosai/' },
             { name: '地震情報 ↗', url: 'https://www.jma.go.jp/bosai/map.html#contents=earthquake_map' }
           ]
         });
@@ -24540,7 +24620,7 @@
 
       // 1. 上側: 指定ポイント近辺の情報（周辺ホテル営業状況も統合表示）
       const closureInfo = typeof getHotelClosureAdjustment === 'function'
-        ? getHotelClosureAdjustment(TODAY_STR, q.lat, q.lng)
+        ? getHotelClosureAdjustment(targetDate, q.lat, q.lng)
         : { hasClosure: false, status: '災害による営業休止なし（通常営業）', note: '' };
       const hasLocalAny = localCards.length > 0 || closureInfo.hasClosure;
 
@@ -24563,7 +24643,11 @@
             box.className = 'p-2 rounded-lg border border-amber-200 bg-white/80 space-y-1';
             const alertLines = [
               ...(c.localItems || []).slice(0, 2).map(it => it.title),
-              ...(c.localAlerts || []).slice(0, 2).map(ev => `${ev.title} (${formatSlashDate(ev.startDate)})`)
+              ...(c.localAlerts || []).slice(0, 2).map(ev => {
+                const isPost = targetDate === addDays(ev.endDate, 1) && isSevereDisasterPostStay(ev);
+                const dateLabel = ev.startDate === ev.endDate ? formatSlashDate(ev.startDate) : `${formatSlashDate(ev.startDate)}〜${formatSlashDate(ev.endDate)}`;
+                return `${isPost ? '[大規模災害・翌日延泊警戒] ' : ''}${ev.title} (${dateLabel})`;
+              })
             ];
             const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
             box.innerHTML = `
@@ -25026,7 +25110,7 @@
               ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-200 text-purple-900">【後泊】対象イベント</span>`
               : '';
           const actualDateNote = (isPre || isPost)
-            ? `<div class="text-[11px] font-semibold ${isPre ? 'text-amber-900 bg-amber-100/70 border-amber-200' : 'text-purple-900 bg-purple-100/70 border-purple-200'} px-2 py-1 rounded border mt-1">${isPre ? '前泊イベント詳細' : '後泊イベント詳細'}: ${formatEventDateRange(item.ev)} 開催「${item.ev.title}」(${item.ev.venue}) の${isPre ? '前日' : '翌日'}宿泊需要です</div>`
+            ? `<div class="text-[11px] font-semibold ${isPre ? 'text-amber-900 bg-amber-100/70 border-amber-200' : 'text-purple-900 bg-purple-100/70 border-purple-200'} px-2 py-1 rounded border mt-1">${isPre ? '前泊イベント詳細' : (isDisasterOrWeatherAlert(item.ev) ? '大規模災害・足止め延泊詳細' : '後泊イベント詳細')}: ${formatEventDateRange(item.ev)} ${isDisasterOrWeatherAlert(item.ev) ? '発生' : '開催'}「${item.ev.title}」(${item.ev.venue}) の${isPre ? '前日' : (isDisasterOrWeatherAlert(item.ev) ? '翌日延泊・足止め' : '翌日')}宿泊需要です</div>`
             : '';
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2">
