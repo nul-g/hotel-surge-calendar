@@ -3044,7 +3044,26 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_451401",
+    "id": "jma_extra_146320",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮崎)",
+    "venue": "宮崎内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 31.9111,
+    "lng": 131.4239,
+    "startDate": "2026-12-16",
+    "endDate": "2026-12-17",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_349942",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (佐賀)",
     "venue": "佐賀内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2494,
@@ -3063,7 +3082,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_428277",
+    "id": "jma_extra_448169",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福岡)",
     "venue": "福岡内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.6064,
@@ -3082,7 +3101,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_455028",
+    "id": "jma_extra_813688",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長崎)",
     "venue": "長崎内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 32.7448,
@@ -3101,7 +3120,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_249383",
+    "id": "jma_extra_564122",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (熊本)",
     "venue": "熊本内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 32.7898,
@@ -3120,30 +3139,11 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_623283",
+    "id": "jma_extra_652801",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鹿児島)",
     "venue": "鹿児島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 31.5602,
     "lng": 130.5581,
-    "startDate": "2026-12-16",
-    "endDate": "2026-12-17",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_371041",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮崎)",
-    "venue": "宮崎内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 31.9111,
-    "lng": 131.4239,
     "startDate": "2026-12-16",
     "endDate": "2026-12-17",
     "scale": 75000,
