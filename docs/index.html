@@ -21477,9 +21477,9 @@
       const under10kBizCount = rakutenAdj.under10kBizCount || 0;
       let under10kNote = '';
       if (under10kBizCount > 0) {
-        under10kNote = `1万円以下ビジホ${under10kBizCount}軒残存(ピーク抑制)`;
+        under10kNote = `¥4,500〜1万円ビジホ${under10kBizCount}軒残存(リスク抑制)`;
       } else if (modelUnder10kScore > 0) {
-        under10kNote = `1万円以下帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
+        under10kNote = `¥4,500〜1万円帯残存余地あり(-${modelUnder10kScore}点 / -${modelUnder10kSurge}%抑制)`;
       }
 
       const rawEnvScoreBoost = (weatherAdj.scoreBoost || 0) + (disasterAdj.scoreBoost || 0);
@@ -21631,7 +21631,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24305,11 +24305,13 @@
       const count = Number(data.vacantCount ?? 99);
       const minCh = Number(data.minCharge || 0);
       const avgCh = Number(data.avgMinCharge || 0);
+      const sampledCount = Number(data.sampledCount || 0);
       const under10kBizCount = Number(
         data.under10kBizCount !== undefined
           ? data.under10kBizCount
-          : (minCh > 0 && minCh <= 10000 ? 1 : 0)
+          : (minCh >= 4500 && minCh <= 10000 ? 1 : 0)
       );
+      const midRatio = sampledCount > 0 ? (under10kBizCount / sampledCount) : 0;
       let boost = 0;
       let surge = 0;
       if (count <= 0) { boost += 18; surge += 35; }
@@ -24321,14 +24323,20 @@
       else if (minCh >= 20000 || avgCh >= 28000) { boost += 8; surge += 15; }
       else if (minCh >= 15000 || avgCh >= 20000) { boost += 4; surge += 8; }
 
-      // 10,000円以下のビジネスホテルが残っている場合はピーク値を抑制
-      if (under10kBizCount >= 5) { boost -= 12; surge -= 18; }
-      else if (under10kBizCount >= 2) { boost -= 8; surge -= 12; }
-      else if (under10kBizCount === 1) { boost -= 4; surge -= 6; }
+      // ¥4,500〜¥10,000のビジネスホテルが量的に多いほどリスクスコアと高騰率を大きく引き下げる
+      if (under10kBizCount >= 10 || (under10kBizCount >= 6 && midRatio >= 0.5)) {
+        boost -= 22; surge -= 32;
+      } else if (under10kBizCount >= 5 || (under10kBizCount >= 4 && midRatio >= 0.35)) {
+        boost -= 15; surge -= 22;
+      } else if (under10kBizCount >= 2) {
+        boost -= 9; surge -= 13;
+      } else if (under10kBizCount === 1) {
+        boost -= 4; surge -= 6;
+      }
 
       return {
-        scoreBoost: Math.max(-15, Math.min(25, boost)),
-        surgePct: Math.max(-20, Math.min(55, surge)),
+        scoreBoost: Math.max(-25, Math.min(25, boost)),
+        surgePct: Math.max(-35, Math.min(55, surge)),
         under10kBizCount
       };
     }
@@ -24413,23 +24421,32 @@
           }
           if (data && !data.error) {
             const hotels = Array.isArray(data.hotels) ? data.hotels : [];
-            const charges = [];
+            const nonBizRe = /カプセル|ホステル|ドミトリー|ゲストハウス|ネットカフェ|マンガ喫茶|民泊|キャンプ|グランピング|コテージ|ヴィラ|貸別荘|ペンション|バンガロー|簡易宿所|ユースホステル|相部屋|キャビン/;
+            const bizCharges = [];
+            const allCharges = [];
             let under10kBizCount = 0;
             hotels.forEach(h => {
               const info = Array.isArray(h) && h[0] ? (h[0].hotelBasicInfo || {}) : (h?.hotelBasicInfo || {});
               const minCh = Number(info.hotelMinCharge || 0);
               const hName = String(info.hotelName || '');
-              const isNonBiz = /カプセル|ホステル|ドミトリー|ゲストハウス|ネットカフェ|マンガ喫茶/.test(hName);
+              const isNonBiz = nonBizRe.test(hName);
               if (minCh > 0) {
-                charges.push(minCh);
-                if (minCh <= 10000 && !isNonBiz) under10kBizCount += 1;
+                allCharges.push(minCh);
+                if (!isNonBiz) {
+                  bizCharges.push(minCh);
+                  if (minCh >= 4500 && minCh <= 10000) under10kBizCount += 1;
+                }
               }
             });
+            // 基本はビジネスホテルのみで計算（該当0件の地方・温泉地のみ全宿フォールバック）
+            const useCharges = bizCharges.length > 0 ? bizCharges : allCharges;
             const summary = {
               vacantCount: Number(data.pagingInfo?.recordCount ?? hotels.length),
+              sampledCount: useCharges.length,
+              bizCount: bizCharges.length,
               under10kBizCount,
-              minCharge: charges.length ? Math.min(...charges) : null,
-              avgMinCharge: charges.length ? Math.round(charges.reduce((a, b) => a + b, 0) / charges.length) : null
+              minCharge: useCharges.length ? Math.min(...useCharges) : null,
+              avgMinCharge: useCharges.length ? Math.round(useCharges.reduce((a, b) => a + b, 0) / useCharges.length) : null
             };
             const impact = computeRakutenMarketImpact(summary);
             rakutenMarketSignal = {
@@ -24512,9 +24529,20 @@
         scoreAdj = Math.min(20, Math.round((devPct - 25) * 0.35));
         surgeAdj = Math.min(40, Math.round((devPct - 25) * 0.50));
       }
+      const ghUnder10k = Number(nearest.under10kCount || 0);
+      let ghMidNote = '';
+      if (ghUnder10k >= 10) {
+        scoreAdj = Math.max(-30, scoreAdj - 18);
+        surgeAdj = Math.max(-35, surgeAdj - 25);
+        ghMidNote = ` · ¥4,500〜1万円${ghUnder10k}件(リスク低下)`;
+      } else if (ghUnder10k >= 5) {
+        scoreAdj = Math.max(-25, scoreAdj - 10);
+        surgeAdj = Math.max(-30, surgeAdj - 15);
+        ghMidNote = ` · ¥4,500〜1万円${ghUnder10k}件`;
+      }
       const sign = devPct >= 0 ? '+' : '';
-      const note = `Googleホテル実勢: 通常¥${refBaselineYen.toLocaleString('ja-JP')}→¥${nearest.currentMedianYen.toLocaleString('ja-JP')} (${sign}${devPct}%)`;
-      return { scoreAdj, surgeAdj, deviationPct: devPct, note, fromLive: true, monthlyProfile: mp };
+      const note = `Googleホテル実勢: 通常¥${refBaselineYen.toLocaleString('ja-JP')}→¥${nearest.currentMedianYen.toLocaleString('ja-JP')} (${sign}${devPct}%)${ghMidNote}`;
+      return { scoreAdj, surgeAdj, deviationPct: devPct, under10kCount: ghUnder10k, note, fromLive: true, monthlyProfile: mp };
     }
 
     function getLocalInfraProfile(lat, lng) {

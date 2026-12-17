@@ -858,31 +858,49 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
     url = f"https://openapi.rakuten.co.jp/engine/api/Travel/VacantHotelSearch/20170426?{qs}"
     data = fetch_json(url, headers={"Authorization": f"Bearer {access_key}"})
     hotels = data.get("hotels", []) if isinstance(data, dict) else []
-    charges = []
+    non_biz_keywords = (
+        "カプセル", "ホステル", "ドミトリー", "ゲストハウス", "ネットカフェ", "マンガ喫茶",
+        "民泊", "キャンプ", "グランピング", "コテージ", "ヴィラ", "貸別荘",
+        "ペンション", "バンガロー", "簡易宿所", "ユースホステル", "相部屋", "キャビン",
+    )
+    biz_charges = []
+    all_charges = []
     under_10k_biz_count = 0
-    top_hotels = []
+    biz_top_hotels = []
+    all_top_hotels = []
     for h in hotels:
         info = h[0].get("hotelBasicInfo", {}) if isinstance(h, list) and h else {}
         min_ch = info.get("hotelMinCharge")
         h_name = str(info.get("hotelName") or "")
-        is_budget_non_biz = any(k in h_name for k in ("カプセル", "ホステル", "ドミトリー", "ゲストハウス", "ネットカフェ", "マンガ喫茶"))
+        is_non_biz = any(k in h_name for k in non_biz_keywords)
         if min_ch:
             ch_int = int(min_ch)
-            charges.append(ch_int)
-            if 0 < ch_int <= 10000 and not is_budget_non_biz:
-                under_10k_biz_count += 1
-        if len(top_hotels) < 3 and h_name:
-            top_hotels.append({
+            all_charges.append(ch_int)
+            if not is_non_biz:
+                biz_charges.append(ch_int)
+                if 4500 <= ch_int <= 10000:
+                    under_10k_biz_count += 1
+        if h_name:
+            rec = {
                 "name": h_name,
                 "minCharge": int(min_ch) if min_ch else None,
                 "url": info.get("hotelInformationUrl") or info.get("planListUrl") or "",
-            })
+            }
+            if len(all_top_hotels) < 3:
+                all_top_hotels.append(rec)
+            if not is_non_biz and len(biz_top_hotels) < 3:
+                biz_top_hotels.append(rec)
+    # 基本はビジネスホテルのみで計算（該当0件の地方・温泉地のみ全宿フォールバック）
+    use_charges = biz_charges if biz_charges else all_charges
+    top_hotels = biz_top_hotels if biz_top_hotels else all_top_hotels
     paging = data.get("pagingInfo", {}) if isinstance(data, dict) else {}
     return {
         "vacantCount": int(paging.get("recordCount") or len(hotels)),
+        "sampledCount": len(use_charges),
+        "bizCount": len(biz_charges),
         "under10kBizCount": under_10k_biz_count,
-        "minCharge": min(charges) if charges else None,
-        "avgMinCharge": round(sum(charges) / len(charges)) if charges else None,
+        "minCharge": min(use_charges) if use_charges else None,
+        "avgMinCharge": round(sum(use_charges) / len(use_charges)) if use_charges else None,
         "topHotels": top_hotels,
     }
 
@@ -925,7 +943,7 @@ def _pick_no_event_baseline_date(today_str: str, all_events: list[dict], lat: fl
 def _fetch_google_hotels_prices(query_area: str, checkin: str, checkout: str) -> dict:
     """Googleホテル公開ページから料金帯（中央値・最安・1万円以下件数）を抽出（ボット制限時は空で安全に返す）"""
     url = (
-        f"https://www.google.com/travel/hotels?q={quote_plus(query_area + ' ホテル')}"
+        f"https://www.google.com/travel/hotels?q={quote_plus(query_area + ' ビジネスホテル')}"
         f"&checkin={checkin}&checkout={checkout}&adults=1&hl=ja&gl=jp&curr=JPY"
     )
     html = fetch_text(url, timeout=12)
@@ -949,7 +967,7 @@ def _fetch_google_hotels_prices(query_area: str, checkin: str, checkout: str) ->
         "count": len(prices),
         "minYen": prices[0],
         "medianYen": median_yen,
-        "under10kCount": sum(1 for p in prices if p <= 10000),
+        "under10kCount": sum(1 for p in prices if 4500 <= p <= 10000),
         "url": url,
     }
 
