@@ -2565,7 +2565,7 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_102529",
+    "id": "jma_extra_584572",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
     "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2688,
@@ -2584,7 +2584,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_940925",
+    "id": "jma_extra_414453",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -2603,7 +2603,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_162892",
+    "id": "rail_disrupt_553761",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2623,7 +2623,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_380815",
+    "id": "ferry_disrupt_386664",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
@@ -2643,7 +2643,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_146256",
+    "id": "ferry_disrupt_667798",
     "title": "【船・フェリー欠航警戒】津軽海峡フェリー",
     "venue": "津軽海峡フェリー 発着港周辺",
     "lat": 41.7687,
