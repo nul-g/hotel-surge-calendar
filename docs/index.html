@@ -21631,7 +21631,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22718,6 +22718,7 @@
 
       ROAD_RESTRICTION_CORRIDORS.forEach(corridor => {
         let matchedTitle = '';
+        let matchedCategory = '';
         let dateLabel = '';
         if (Array.isArray(corridor.eventIds)) {
           for (const eid of corridor.eventIds) {
@@ -22729,6 +22730,7 @@
                 const effR = ev.isWideArea ? Math.max(q.radiusKm, 40) : q.radiusKm;
                 if (dKm <= effR || isCorridorNearPoint(corridor, 40)) {
                   matchedTitle = ev.title;
+                  matchedCategory = ev.category || '';
                   dateLabel = formatEventDateRange(ev);
                   break;
                 }
@@ -22754,7 +22756,7 @@
         }
         if (matchedTitle && !seen.has(corridor.id)) {
           seen.add(corridor.id);
-          active.push({ ...corridor, matchedTitle, dateLabel });
+          active.push({ ...corridor, matchedTitle, matchedCategory, dateLabel });
         }
       });
       return active;
@@ -23399,9 +23401,16 @@
         const gmapVenueEntries = [];
         const activeRoadCorridors = getActiveRoadRestrictionCorridors(selectedEventsMap, q, selectedDates);
         activeRoadCorridors.forEach(corridor => {
+          const roadCatBadge = corridor.matchedCategory
+            ? `<span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;margin-right:4px;">${corridor.matchedCategory}</span>`
+            : '';
+          const roadEventLine = (corridor.matchedTitle && corridor.matchedTitle !== corridor.label)
+            ? `<div style="color:#0f172a;margin-top:2px;font-weight:600;">${roadCatBadge}${corridor.matchedTitle}</div>`
+            : (roadCatBadge ? `<div style="margin-top:2px;">${roadCatBadge}</div>` : '');
           const roadPopupHtml = `<div style="min-width:210px;max-width:265px;border-left:4px solid ${corridor.color};padding-left:8px;font-size:11px;line-height:1.45;">
             <div style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:10px;font-weight:700;margin-bottom:4px;">🚧 道路交通規制ライン</div>
             <div style="font-weight:700;color:#0f172a;">${corridor.label}</div>
+            ${roadEventLine}
             <div style="color:#475569;margin-top:2px;">対象区間: ${corridor.roadName}</div>
             ${corridor.dateLabel ? `<div style="color:#475569;">対象期間: ${corridor.dateLabel}</div>` : ''}
             <div style="margin-top:4px;padding:4px 6px;border-radius:4px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:10px;">${corridor.note}</div>
@@ -23467,6 +23476,7 @@
               : `${fmtMd(vLinks.stayInStr)}〜${fmtMd(vLinks.stayOutStr)}`;
             const srcUrl = getEventSourceUrl(ev);
             return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #e2e8f0;font-size:11px;line-height:1.45;">
+              ${ev.category ? `<div style="margin-bottom:2px;"><span style="display:inline-block;padding:1px 5px;border-radius:4px;background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;">${ev.category}</span></div>` : ''}
               <div>${areaTag}${stayBadge}<strong>${ev.title}</strong></div>
               <div style="color:#475569;">開催日: ${formatEventDateRange(ev)}</div>
               <div style="color:#475569;">開催時間: ${getEventTimeText(ev)}</div>
