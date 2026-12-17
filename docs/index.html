@@ -21631,7 +21631,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22902,8 +22902,78 @@
       anchorDate: null,
       startX: 0,
       startY: 0,
+      lastX: 0,
+      lastY: 0,
+      autoScrollRaf: null,
       suppressNextClick: false
     };
+
+    function updateCalDragToPoint(clientX, clientY) {
+      if (!calDrag.active || !calDrag.anchorDate) return;
+      calDrag.lastX = clientX;
+      calDrag.lastY = clientY;
+      const sc = document.getElementById('calendar-scroll');
+      let probeY = clientY;
+      if (sc) {
+        const rect = sc.getBoundingClientRect();
+        // スクロール枠の上下端に近づいたら範囲内へクランプして判定しつつ自動スクロール
+        if (probeY < rect.top + 4) probeY = rect.top + 4;
+        if (probeY > rect.bottom - 4) probeY = rect.bottom - 4;
+      }
+      const el = document.elementFromPoint(clientX, probeY);
+      const targetCell = el ? el.closest('#calendar-grid [data-date]') : null;
+      if (targetCell && targetCell.dataset.date) {
+        const d1 = calDrag.anchorDate;
+        const d2 = targetCell.dataset.date;
+        const minD = d1 <= d2 ? d1 : d2;
+        const maxD = d1 <= d2 ? d2 : d1;
+        const span = listDatesInRange(minD, maxD).length;
+        const days = Math.max(1, Math.min(14, span));
+        if (state.rangeStart !== minD || state.rangeDays !== days) {
+          state.rangeStart = minD;
+          state.rangeDays = days;
+          renderAll();
+        }
+      }
+      ensureCalAutoScroll();
+    }
+
+    function stopCalAutoScroll() {
+      if (calDrag.autoScrollRaf !== null) {
+        cancelAnimationFrame(calDrag.autoScrollRaf);
+        calDrag.autoScrollRaf = null;
+      }
+    }
+
+    function ensureCalAutoScroll() {
+      if (!calDrag.active || calDrag.autoScrollRaf !== null) return;
+      const step = () => {
+        if (!calDrag.active) {
+          calDrag.autoScrollRaf = null;
+          return;
+        }
+        const sc = document.getElementById('calendar-scroll');
+        if (sc) {
+          const rect = sc.getBoundingClientRect();
+          const edge = 28;
+          let delta = 0;
+          if (calDrag.lastY < rect.top + edge) {
+            delta = -Math.min(10, Math.max(2, Math.round((rect.top + edge - calDrag.lastY) / 3)));
+          } else if (calDrag.lastY > rect.bottom - edge) {
+            delta = Math.min(10, Math.max(2, Math.round((calDrag.lastY - (rect.bottom - edge)) / 3)));
+          }
+          if (delta !== 0) {
+            const prev = sc.scrollTop;
+            sc.scrollTop += delta;
+            if (sc.scrollTop !== prev) {
+              updateCalDragToPoint(calDrag.lastX, calDrag.lastY);
+            }
+          }
+        }
+        calDrag.autoScrollRaf = requestAnimationFrame(step);
+      };
+      calDrag.autoScrollRaf = requestAnimationFrame(step);
+    }
 
     window.addEventListener('pointermove', (e) => {
       if (!calDrag.active) {
@@ -22918,20 +22988,25 @@
         return;
       }
       if (e.cancelable) e.preventDefault();
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const targetCell = el ? el.closest('#calendar-grid [data-date]') : null;
-      if (targetCell && targetCell.dataset.date && calDrag.anchorDate) {
-        const d1 = calDrag.anchorDate;
-        const d2 = targetCell.dataset.date;
-        const minD = d1 <= d2 ? d1 : d2;
-        const maxD = d1 <= d2 ? d2 : d1;
-        const span = listDatesInRange(minD, maxD).length;
-        const days = Math.max(1, Math.min(14, span));
-        if (state.rangeStart !== minD || state.rangeDays !== days) {
-          state.rangeStart = minD;
-          state.rangeDays = days;
-          renderAll();
+      updateCalDragToPoint(e.clientX, e.clientY);
+    }, { passive: false });
+
+    // iOS Safari等で縦スライドがカレンダーの縦スクロールに奪われないように touchmove でも抑止・選択更新
+    window.addEventListener('touchmove', (e) => {
+      if (!calDrag.active) {
+        if (calDrag.longPressTimer && e.touches && e.touches[0]) {
+          const dx = e.touches[0].clientX - calDrag.startX;
+          const dy = e.touches[0].clientY - calDrag.startY;
+          if (Math.hypot(dx, dy) > 10) {
+            clearTimeout(calDrag.longPressTimer);
+            calDrag.longPressTimer = null;
+          }
         }
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      if (e.touches && e.touches[0]) {
+        updateCalDragToPoint(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: false });
 
@@ -22940,11 +23015,15 @@
         clearTimeout(calDrag.longPressTimer);
         calDrag.longPressTimer = null;
       }
+      stopCalAutoScroll();
       if (calDrag.active) {
         calDrag.active = false;
         const sc = document.getElementById('calendar-scroll');
         const gr = document.getElementById('calendar-grid');
-        if (sc) sc.style.touchAction = '';
+        if (sc) {
+          sc.style.touchAction = '';
+          sc.style.overflowY = '';
+        }
         if (gr) gr.style.userSelect = '';
         renderAll();
         setTimeout(() => { calDrag.suppressNextClick = false; }, 100);
@@ -22952,6 +23031,8 @@
     };
     window.addEventListener('pointerup', endCalDrag);
     window.addEventListener('pointercancel', endCalDrag);
+    window.addEventListener('touchend', endCalDrag);
+    window.addEventListener('touchcancel', endCalDrag);
 
     let lastRenderedCalKey = '';
 
@@ -23109,13 +23190,18 @@
           calDrag.anchorDate = dateStr;
           calDrag.startX = e.clientX;
           calDrag.startY = e.clientY;
+          calDrag.lastX = e.clientX;
+          calDrag.lastY = e.clientY;
           calDrag.longPressTimer = setTimeout(() => {
             calDrag.longPressTimer = null;
             calDrag.active = true;
             calDrag.suppressNextClick = true;
             const sc = document.getElementById('calendar-scroll');
             const gr = document.getElementById('calendar-grid');
-            if (sc) sc.style.touchAction = 'none';
+            if (sc) {
+              sc.style.touchAction = 'none';
+              sc.style.overflowY = 'hidden';
+            }
             if (gr) gr.style.userSelect = 'none';
             state.rangeStart = dateStr;
             state.rangeDays = 1;
@@ -23852,7 +23938,7 @@
 
     function getWeatherIconInfo(dateStr, lat, lng) {
       const leadDays = Math.round((new Date(dateStr + 'T00:00:00') - new Date(TODAY_STR + 'T00:00:00')) / 86400000);
-      if (leadDays < 0 || leadDays > 6) return null; // アプリ起動日から1週間分(7日間)
+      if (leadDays < 0 || leadDays > 13) return null; // アプリ起動日から2週間分(14日間)
       const daily = getNearestWeatherDaily(lat, lng);
       if (!daily || !Array.isArray(daily.time)) return null;
       const idx = daily.time.indexOf(dateStr);
