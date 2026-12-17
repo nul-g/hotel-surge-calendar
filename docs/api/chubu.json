@@ -2897,13 +2897,13 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_15541",
+    "id": "jma_extra_847853",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
     "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6513,
     "lng": 138.181,
-    "startDate": "2026-12-16",
-    "endDate": "2026-12-17",
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-18",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -2916,13 +2916,13 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_92010",
+    "id": "jma_extra_81731",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (石川)",
     "venue": "石川内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.5947,
     "lng": 136.6256,
-    "startDate": "2026-12-16",
-    "endDate": "2026-12-17",
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-18",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
