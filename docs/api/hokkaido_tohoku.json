@@ -2565,7 +2565,26 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_156268",
+    "id": "jma_extra_780952",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
+    "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 37.9026,
+    "lng": 139.0236,
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-18",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_297663",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山形)",
     "venue": "山形内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2404,
@@ -2584,7 +2603,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_316518",
+    "id": "jma_extra_254005",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (秋田)",
     "venue": "秋田内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7186,
@@ -2603,7 +2622,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_858332",
+    "id": "jma_extra_557467",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岩手)",
     "venue": "岩手内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7036,
@@ -2622,7 +2641,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_92502",
+    "id": "rail_disrupt_718747",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2638,6 +2657,26 @@
     "trafficNote": "JR北海道公式情報で運転見合わせ・区間運休を検知。主要駅周辺の当日宿泊需要が急増する可能性があります。",
     "category": "鉄道運休",
     "source": "https://www3.jrhokkaido.co.jp/webunkou/",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "ferry_disrupt_261186",
+    "title": "【船・フェリー欠航警戒】新日本海フェリー",
+    "venue": "新日本海フェリー 発着港周辺",
+    "lat": 43.1907,
+    "lng": 140.9947,
+    "startDate": "2026-12-17",
+    "endDate": "2026-12-18",
+    "scale": 6000,
+    "awayRate": 0.7,
+    "isWideArea": true,
+    "earlyStart": false,
+    "hasTrafficRestriction": true,
+    "time": "終日 (海上欠航・港湾足止め)",
+    "trafficNote": "新日本海フェリー公式運航状況で欠航・海上荒天を検知。フェリーターミナル周辺での宿泊延長・振替需要が発生しやすくなります。",
+    "category": "船・フェリー欠航",
+    "source": "https://www.snf.jp/category/operation/",
     "status": "scheduled",
     "statusNote": ""
   }
