@@ -1306,6 +1306,35 @@ def rollover_annual_events(events_list: list[dict], today_str: str, limit_str: s
             existing_keys.add(key)
     return out
 
+
+def fetch_station_updates(today_str: str) -> dict:
+    """廃線・駅廃止・駅閉鎖・新駅開業などの更新情報をRSSから収集する"""
+    rss_url = "https://news.google.com/rss/search?q=" + quote_plus("廃線 OR 駅廃止 OR 駅閉鎖 OR 新駅開業") + "&hl=ja&gl=JP&ceid=JP:ja"
+    items = []
+    try:
+        xml_text = fetch_text(rss_url, timeout=15)
+        root = ET.fromstring(xml_text)
+        for item in root.findall("./channel/item")[:15]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub_date = (item.findtext("pubDate") or "").strip()
+            if title and any(k in title for k in ("廃線", "廃止", "閉鎖", "新駅", "開業", "休止")):
+                items.append({
+                    "title": title,
+                    "url": link,
+                    "publishedAt": pub_date,
+                })
+    except Exception as exc:
+        print(f"Station updates RSS skipped: {exc}")
+    return {
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "date": today_str,
+        "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
+        "stationApi": "https://express.heartrails.com/api.html",
+        "items": items[:10],
+    }
+
+
 def main() -> None:
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(MASTER_PATH, "r", encoding="utf-8") as f:
@@ -1418,6 +1447,11 @@ def main() -> None:
 
     with open(os.path.join(OUTPUT_DIR, "rakuten_hotels.json"), "w", encoding="utf-8") as f:
         json.dump(rakuten_snapshot, f, ensure_ascii=False, indent=2)
+
+    station_updates = fetch_station_updates(today_str)
+    with open(os.path.join(OUTPUT_DIR, "stations_updates.json"), "w", encoding="utf-8") as f:
+        json.dump(station_updates, f, ensure_ascii=False, indent=2)
+    print(f"Station updates saved: {len(station_updates.get('items', []))} items")
 
     google_hotels_snapshot = fetch_google_hotel_snapshots(today_str, all_events)
     with open(os.path.join(OUTPUT_DIR, "google_hotels.json"), "w", encoding="utf-8") as f:

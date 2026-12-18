@@ -260,6 +260,7 @@
     <span id="global-busy-text">処理中...</span>
   </div>
   <!-- 自動更新時の画面中央ウィンドウ -->
+  <div id="loc-toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[10005] max-w-[90vw] px-4 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transition-opacity duration-300" role="status" aria-live="polite"></div>
   <div id="center-sync-modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4" role="status" aria-live="polite">
     <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl px-6 py-5 flex flex-col items-center gap-3 max-w-xs w-full text-center">
       <svg class="w-8 h-8 text-blue-600 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -302,7 +303,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-semibold text-slate-800">1. 宿泊エリアを地図上で選択</h2>
           <div class="flex flex-wrap items-center gap-1.5" id="location-presets">
-            <button type="button" id="btn-my-location" class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium">自分の場所</button>
+            <button type="button" id="btn-my-location" class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium">自分の場所へ</button>
             <button type="button" id="btn-toggle-venues" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 font-medium">周辺会場を表示 (0)</button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs">
@@ -319,9 +320,13 @@
         <div class="space-y-1.5">
           <div id="region-tabs" class="flex items-center gap-1 overflow-x-auto pb-0.5" role="tablist" aria-label="エリア移動">
             <button type="button" data-region="北海道" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北海道</button>
-            <button type="button" data-region="東北" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">東北</button>
-            <button type="button" data-region="関東" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">関東</button>
-            <button type="button" data-region="中部" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">中部</button>
+            <button type="button" data-region="北東北" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北東北</button>
+            <button type="button" data-region="南東北" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">南東北</button>
+            <button type="button" data-region="北関東" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北関東</button>
+            <button type="button" data-region="首都圏" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">首都圏</button>
+            <button type="button" data-region="甲信越" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">甲信越</button>
+            <button type="button" data-region="北陸" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北陸</button>
+            <button type="button" data-region="東海" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">東海</button>
             <button type="button" data-region="近畿" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">近畿</button>
             <button type="button" data-region="中国" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">中国</button>
             <button type="button" data-region="四国" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">四国</button>
@@ -21652,7 +21657,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24810,16 +24815,40 @@
       panel.classList.remove('hidden');
       grid.innerHTML = '';
 
-      // 1. 上側: 指定ポイント近辺の情報（周辺ホテル営業状況も統合表示）
+      // 0. 最上部: 周辺ホテル営業状況（最重要のため独立枠で強調表示）
       const closureInfo = typeof getHotelClosureAdjustment === 'function'
         ? getHotelClosureAdjustment(targetDate, q.lat, q.lng)
         : { hasClosure: false, status: '災害による営業休止なし（通常営業）', note: '' };
-      const hasLocalAny = localCards.length > 0 || closureInfo.hasClosure;
+
+      const hotelTopWrap = document.createElement('div');
+      if (closureInfo.hasClosure) {
+        hotelTopWrap.className = 'col-span-full p-2.5 rounded-lg border-2 border-amber-300 bg-amber-50/70 space-y-1';
+        hotelTopWrap.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="text-xs font-bold text-amber-900">周辺ホテル営業状況 (${closureInfo.area}): ${closureInfo.status}</div>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold shrink-0">+${closureInfo.scoreBoost}点</span>
+          </div>
+          <div class="text-[10px] text-amber-900 leading-snug">${closureInfo.note}</div>
+          ${closureInfo.sourceUrl ? `<div class="text-[10px]"><a href="${closureInfo.sourceUrl}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">確認出典 ↗</a></div>` : ''}
+        `;
+      } else {
+        hotelTopWrap.className = 'col-span-full p-2.5 rounded-lg border-2 border-emerald-300 bg-emerald-50/70';
+        hotelTopWrap.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <div class="text-xs font-bold text-emerald-900">周辺ホテル営業状況: ${closureInfo.status}</div>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0">通常営業</span>
+          </div>
+        `;
+      }
+      grid.appendChild(hotelTopWrap);
+
+      // 1. 中段: 指定ポイント近辺の交通・警報情報
+      const hasLocalAny = localCards.length > 0;
 
       const localWrap = document.createElement('div');
       localWrap.className = hasLocalAny
         ? 'col-span-full p-2.5 rounded-lg border-2 border-amber-300 bg-amber-50/60 space-y-2'
-        : 'col-span-full p-2.5 rounded-lg border-2 border-emerald-300 bg-emerald-50/70 space-y-1';
+        : 'col-span-full p-2.5 rounded-lg border-2 border-emerald-300 bg-emerald-50/70';
 
       if (hasLocalAny) {
         const header = document.createElement('div');
@@ -24827,62 +24856,37 @@
         header.innerHTML = `<span class="font-bold text-slate-800 text-[11px]">指定ポイント近辺</span><span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">情報あり</span>`;
         localWrap.appendChild(header);
 
-        if (localCards.length > 0) {
-          const cardsGrid = document.createElement('div');
-          cardsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
-          localCards.forEach(c => {
-            const box = document.createElement('div');
-            box.className = 'p-2 rounded-lg border border-amber-200 bg-white/80 space-y-1';
-            const alertLines = [
-              ...(c.localItems || []).slice(0, 2).map(it => it.title),
-              ...(c.localAlerts || []).slice(0, 2).map(ev => {
-                const isPost = targetDate === addDays(ev.endDate, 1) && isSevereDisasterPostStay(ev);
-                const dateLabel = ev.startDate === ev.endDate ? formatSlashDate(ev.startDate) : `${formatSlashDate(ev.startDate)}〜${formatSlashDate(ev.endDate)}`;
-                return `${isPost ? '[大規模災害・翌日延泊警戒] ' : ''}${ev.title} (${dateLabel})`;
-              })
-            ];
-            const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
-            box.innerHTML = `
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-bold text-slate-800">${c.label}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
-              </div>
-              <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
-              <div class="text-[10px] text-slate-500">${linksHtml}</div>
-            `;
-            cardsGrid.appendChild(box);
-          });
-          localWrap.appendChild(cardsGrid);
-        } else {
-          const noDisruptLine = document.createElement('div');
-          noDisruptLine.className = 'text-[10px] text-slate-600';
-          noDisruptLine.textContent = '交通・警報: 情報の発表はありません。';
-          localWrap.appendChild(noDisruptLine);
-        }
-
-        const hotelRow = document.createElement('div');
-        if (closureInfo.hasClosure) {
-          hotelRow.className = 'p-2 rounded-lg border border-amber-300 bg-white/80 space-y-1';
-          hotelRow.innerHTML = `
+        const cardsGrid = document.createElement('div');
+        cardsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+        localCards.forEach(c => {
+          const box = document.createElement('div');
+          box.className = 'p-2 rounded-lg border border-amber-200 bg-white/80 space-y-1';
+          const alertLines = [
+            ...(c.localItems || []).slice(0, 2).map(it => it.title),
+            ...(c.localAlerts || []).slice(0, 2).map(ev => {
+              const isPost = targetDate === addDays(ev.endDate, 1) && isSevereDisasterPostStay(ev);
+              const dateLabel = ev.startDate === ev.endDate ? formatSlashDate(ev.startDate) : `${formatSlashDate(ev.startDate)}〜${formatSlashDate(ev.endDate)}`;
+              return `${isPost ? '[大規模災害・翌日延泊警戒] ' : ''}${ev.title} (${dateLabel})`;
+            })
+          ];
+          const linksHtml = c.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">${l.name}</a>`).join(' · ');
+          box.innerHTML = `
             <div class="flex items-center justify-between gap-1">
-              <span class="font-bold text-slate-800 text-[11px]">周辺ホテル営業状況 (${closureInfo.area})</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">${closureInfo.status} (+${closureInfo.scoreBoost}点)</span>
+              <span class="font-bold text-slate-800">${c.label}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">情報あり</span>
             </div>
-            <div class="text-[10px] text-amber-900 leading-snug">${closureInfo.note}</div>
-            ${closureInfo.sourceUrl ? `<div class="text-[10px]"><a href="${closureInfo.sourceUrl}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium">確認出典 ↗</a></div>` : ''}
+            <div class="text-[10px] text-rose-800 leading-snug">${alertLines.join(' / ')}</div>
+            <div class="text-[10px] text-slate-500">${linksHtml}</div>
           `;
-        } else {
-          hotelRow.className = 'pt-1 border-t border-amber-200/70 text-[10px] font-semibold text-slate-600';
-          hotelRow.textContent = `周辺ホテル営業状況: ${closureInfo.status}`;
-        }
-        localWrap.appendChild(hotelRow);
+          cardsGrid.appendChild(box);
+        });
+        localWrap.appendChild(cardsGrid);
       } else {
         localWrap.innerHTML = `
           <div class="flex items-center justify-between gap-1.5">
             <div class="text-xs font-bold text-emerald-900">指定ポイント近辺: 情報の発表はありません。</div>
             <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0">発表なし</span>
           </div>
-          <div class="text-[10px] font-medium text-slate-600">周辺ホテル営業状況: ${closureInfo.status}</div>
         `;
       }
       grid.appendChild(localWrap);
@@ -25064,7 +25068,7 @@
         : 'text-xs px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800';
     }
 
-    function moveToLocation(lat, lng, name, isMyLoc = false) {
+    function moveToLocation(lat, lng, name, isMyLoc = false, skipZoom = false) {
       state.lat = lat;
       state.lng = lng;
       const est = estimateCityFactor(lat, lng);
@@ -25081,15 +25085,17 @@
       if (myBtn) {
         if (isMyLoc) {
           myBtn.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-600 text-white font-medium';
-          myBtn.textContent = '自分の場所 (取得済み)';
+          myBtn.textContent = '自分の場所へ';
         } else {
           myBtn.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-medium';
         }
       }
-      map.setView([lat, lng], 12);
-      if (gmapInstance && state.mapStyle === 'google') {
-        gmapInstance.setCenter({ lat, lng });
-        gmapInstance.setZoom(12);
+      if (!skipZoom) {
+        map.setView([lat, lng], 12);
+        if (gmapInstance && state.mapStyle === 'google') {
+          gmapInstance.setCenter({ lat, lng });
+          gmapInstance.setZoom(12);
+        }
       }
       ensureSelectedDateOnMapPick();
       syncAppliedQueryFromState();
@@ -25387,18 +25393,86 @@
       if (e.key === 'Escape') closeDayModal();
     });
 
+    let locToastTimer = null;
+    function showLocToast(msg, tone = 'success', durationMs = 2800) {
+      const el = document.getElementById('loc-toast');
+      if (!el || !msg) return;
+      if (locToastTimer) {
+        clearTimeout(locToastTimer);
+        locToastTimer = null;
+      }
+      const cls = tone === 'warn'
+        ? 'fixed top-4 left-1/2 -translate-x-1/2 z-[10005] max-w-[90vw] px-4 py-2.5 rounded-xl shadow-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs font-semibold flex items-center gap-2 transition-opacity duration-300'
+        : 'fixed top-4 left-1/2 -translate-x-1/2 z-[10005] max-w-[90vw] px-4 py-2.5 rounded-xl shadow-lg border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-semibold flex items-center gap-2 transition-opacity duration-300';
+      el.className = cls;
+      el.textContent = msg;
+      el.style.opacity = '1';
+      locToastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => {
+          el.classList.add('hidden');
+          el.style.opacity = '';
+        }, 300);
+      }, durationMs);
+    }
+
+    async function fetchIpFallbackLocation() {
+      const isInJapan = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat >= 20 && lat <= 46 && lng >= 122 && lng <= 154;
+      // 1) GeoJS (無料・キー不要・CORS対応)
+      try {
+        const r = await fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store' });
+        if (r.ok) {
+          const d = await r.json();
+          const lat = parseFloat(d.latitude);
+          const lng = parseFloat(d.longitude);
+          if (isInJapan(lat, lng)) {
+            const label = [d.region, d.city].filter(Boolean).join(' ') || 'ネット回線推定エリア';
+            return { lat, lng, label };
+          }
+        }
+      } catch (_) {}
+      // 2) ipwho.is フォールバック (無料・キー不要・CORS対応)
+      try {
+        const r2 = await fetch('https://ipwho.is/', { cache: 'no-store' });
+        if (r2.ok) {
+          const d2 = await r2.json();
+          if (d2 && d2.success !== false) {
+            const lat = Number(d2.latitude);
+            const lng = Number(d2.longitude);
+            if (isInJapan(lat, lng)) {
+              const label = [d2.region, d2.city].filter(Boolean).join(' ') || 'ネット回線推定エリア';
+              return { lat, lng, label };
+            }
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function handleLocationFallback(moveOnResult) {
+      const ipLoc = await fetchIpFallbackLocation();
+      if (ipLoc) {
+        myLocation = { lat: ipLoc.lat, lng: ipLoc.lng };
+        if (moveOnResult) {
+          moveToLocation(ipLoc.lat, ipLoc.lng, '自分の現在地（回線推定）', true);
+          renderAll();
+        }
+        showLocToast(`GPSが取得できないため、ネット回線の位置（${ipLoc.label}付近）へ移動しました`, 'warn', 3800);
+        return;
+      }
+      showLocToast('現在地を取得できませんでした。地図タップまたは場所検索をご利用ください', 'warn', 3800);
+    }
+
     function fetchInitialMyLocation(moveOnResult = true, isUserTriggered = false) {
       if (!('geolocation' in navigator)) {
-        if (isUserTriggered) {
-          showGeoNotice('このブラウザは位置情報取得に対応していません。地図をタップして場所を指定してください。', true);
-        }
+        handleLocationFallback(moveOnResult);
         return;
       }
       showGeoNotice('');
       showBusyClock('現在地を取得中...');
       const opts = {
         enableHighAccuracy: isTouchDevice || isUserTriggered,
-        timeout: 10000,
+        timeout: 8000,
         maximumAge: 60000
       };
       navigator.geolocation.getCurrentPosition(
@@ -25410,22 +25484,13 @@
           };
           if (moveOnResult) {
             moveToLocation(myLocation.lat, myLocation.lng, '自分の現在地', true);
-            if (isUserTriggered) {
-              showGeoNotice('現在地を取得して地図を移動しました。', false);
-            }
+            renderAll();
           }
+          showLocToast('自分の場所を取得しました', 'success', 2600);
         },
-        (err) => {
+        () => {
           hideBusyClock();
-          if (isUserTriggered) {
-            let reason = '現在地を取得できませんでした。';
-            if (err && err.code === 1) {
-              reason = '位置情報の利用が許可されていません。端末・ブラウザの設定で位置情報を許可するか、地図上をタップして場所を選んでください。';
-            } else if (err && err.code === 3) {
-              reason = '現在地の取得がタイムアウトしました。電波状況を確認して再試行するか、地図上をタップしてください。';
-            }
-            showGeoNotice(reason, true);
-          }
+          handleLocationFallback(moveOnResult);
         },
         opts
       );
@@ -25460,18 +25525,22 @@
     // 場所検索（国土地理院 AddressSearch API・無料/キー不要 + 登録会場名フォールバック）
     // 地方区分・都道府県の地図表示範囲テーブル（検索時にエリア全体を表示）
     const JAPAN_REGION_BOUNDS = [
-      { keys: ['関東', '関東地方', '首都圏'], label: '関東エリア', bounds: [[34.90, 138.40], [37.00, 140.90]], center: [35.6812, 139.7671] },
-      { keys: ['東北', '東北地方'], label: '東北エリア', bounds: [[36.80, 139.00], [41.55, 142.10]], center: [38.2688, 140.8721] },
-      { keys: ['甲信越'], label: '甲信越エリア', bounds: [[35.15, 137.35], [38.55, 140.00]], center: [36.6513, 138.1810] },
-      { keys: ['北陸', '北陸地方'], label: '北陸エリア', bounds: [[35.45, 135.45], [38.55, 139.90]], center: [36.5947, 136.6256] },
-      { keys: ['東海', '東海地方'], label: '東海エリア', bounds: [[33.70, 135.85], [36.45, 139.20]], center: [35.1802, 136.9066] },
-      { keys: ['中部', '中部地方'], label: '中部エリア', bounds: [[33.70, 135.45], [38.55, 139.90]], center: [35.1802, 136.9066] },
-      { keys: ['関西', '関西地方', '近畿', '近畿地方'], label: '関西・近畿エリア', bounds: [[33.40, 134.25], [35.80, 136.85]], center: [34.6937, 135.5023] },
-      { keys: ['中国', '中国地方'], label: '中国エリア', bounds: [[33.70, 130.75], [35.65, 134.55]], center: [34.3966, 132.4596] },
-      { keys: ['四国', '四国地方'], label: '四国エリア', bounds: [[32.70, 132.00], [34.55, 134.80]], center: [34.3401, 134.0434] },
-      { keys: ['九州', '九州地方'], label: '九州エリア', bounds: [[30.15, 128.55], [34.00, 132.10]], center: [33.5902, 130.4207] },
-      { keys: ['北海道', '北海道地方'], label: '北海道エリア', bounds: [[41.35, 139.30], [45.55, 145.85]], center: [43.0642, 141.3469] },
-      { keys: ['沖縄', '沖縄県', '沖縄地方'], label: '沖縄エリア', bounds: [[24.00, 122.90], [27.00, 128.40]], center: [26.2124, 127.6809] }
+      { keys: ['北東北'], label: '北東北エリア', bounds: [[39.48, 139.82], [41.04, 141.43]], center: [39.7036, 141.1527] },
+      { keys: ['南東北'], label: '南東北エリア', bounds: [[37.53, 140.08], [38.49, 141.15]], center: [38.2688, 140.8721] },
+      { keys: ['東北', '東北地方'], label: '東北エリア', bounds: [[37.49, 139.76], [41.08, 141.49]], center: [38.2688, 140.8721] },
+      { keys: ['北関東'], label: '北関東エリア', bounds: [[36.12, 138.78], [36.79, 140.73]], center: [36.5657, 139.8836] },
+      { keys: ['首都圏', '南関東'], label: '首都圏エリア', bounds: [[35.19, 139.30], [36.12, 140.46]], center: [35.6812, 139.7671] },
+      { keys: ['関東', '関東地方'], label: '関東エリア', bounds: [[35.19, 138.72], [36.83, 140.79]], center: [35.6812, 139.7671] },
+      { keys: ['甲信越', '信州', '信州甲信越'], label: '甲信越エリア', bounds: [[35.44, 137.90], [38.12, 139.30]], center: [36.6513, 138.1810] },
+      { keys: ['北陸', '北陸地方'], label: '北陸エリア', bounds: [[35.85, 135.94], [36.92, 137.49]], center: [36.5947, 136.6256] },
+      { keys: ['東海', '東海地方'], label: '東海エリア', bounds: [[34.47, 136.17], [35.65, 138.72]], center: [35.1802, 136.9066] },
+      { keys: ['中部', '中部地方'], label: '中部エリア', bounds: [[34.72, 135.88], [38.16, 139.36]], center: [35.1802, 136.9066] },
+      { keys: ['関西', '関西地方', '近畿', '近畿地方'], label: '関西・近畿エリア', bounds: [[33.97, 134.83], [35.28, 136.21]], center: [34.6937, 135.5023] },
+      { keys: ['中国', '中国地方'], label: '中国エリア', bounds: [[33.93, 131.13], [35.76, 134.58]], center: [34.3966, 132.4596] },
+      { keys: ['四国', '四国地方'], label: '四国エリア', bounds: [[33.30, 132.43], [34.60, 134.90]], center: [34.3401, 134.0434] },
+      { keys: ['九州', '九州地方'], label: '九州エリア', bounds: [[31.30, 129.53], [33.85, 131.95]], center: [33.5902, 130.4207] },
+      { keys: ['北海道', '北海道地方'], label: '北海道エリア', bounds: [[41.51, 140.39], [44.28, 144.72]], center: [43.0642, 141.3469] },
+      { keys: ['沖縄', '沖縄県', '沖縄地方'], label: '沖縄エリア', bounds: [[25.99, 127.40], [26.81, 128.26]], center: [26.2124, 127.6809] }
     ];
 
     function getPrefectureBounds(prefName, centerLat, centerLng) {
@@ -25511,6 +25580,7 @@
             lat: reg.center[0],
             lng: reg.center[1],
             bounds: reg.bounds,
+            minZoom: reg.minZoom || 7,
             sourceLabel: 'エリア全体'
           };
         }
@@ -25537,14 +25607,15 @@
       if (!Array.isArray(bounds) || bounds.length !== 2) return;
       const [[south, west], [north, east]] = bounds;
       if (typeof map !== 'undefined' && map && map.fitBounds) {
-        map.fitBounds([[south, west], [north, east]], { padding: [24, 24], maxZoom: 11 });
+        map.stop();
+        map.fitBounds([[south, west], [north, east]], { padding: [18, 18], maxZoom: 10, animate: false });
       }
       if (typeof gmapInstance !== 'undefined' && gmapInstance && window.google && window.google.maps) {
         const gb = new window.google.maps.LatLngBounds(
           { lat: south, lng: west },
           { lat: north, lng: east }
         );
-        gmapInstance.fitBounds(gb, 24);
+        gmapInstance.fitBounds(gb, 18);
       }
     }
 
@@ -25567,16 +25638,16 @@
       };
     }
 
-    function selectSearchCandidate(item) {
+    function selectSearchCandidate(item, skipInputFill = false) {
       const inputEl = document.getElementById('place-search-input');
       const resEl = document.getElementById('place-search-results');
-      if (inputEl) inputEl.value = item.title;
+      if (inputEl && !skipInputFill) inputEl.value = item.title;
       if (resEl) {
         resEl.classList.add('hidden');
         resEl.innerHTML = '';
       }
       showGeoNotice('');
-      moveToLocation(item.lat, item.lng, item.title, false);
+      moveToLocation(item.lat, item.lng, item.title, false, Boolean(item.bounds));
       if (item.bounds) {
         fitMapToBounds(item.bounds);
       }
@@ -25631,7 +25702,111 @@
         btn.addEventListener('click', () => selectSearchCandidate(item));
         resEl.appendChild(btn);
       });
+      if (items.some(it => it.sourceLabel === '駅')) {
+        const credit = document.createElement('div');
+        credit.className = 'px-2.5 py-1 bg-slate-50 text-[9px] text-slate-400 text-right';
+        credit.textContent = '駅・路線データ: HeartRails Express';
+        resEl.appendChild(credit);
+      }
       resEl.classList.remove('hidden');
+    }
+
+    // 主要・同名駅フォールバック（検証済み座標・路線名付き）
+    // 全国9,000超の全駅は HeartRails Express API（無料・キー不要）でリアルタイム照会
+    const BUILTIN_STATIONS = [
+      { name: '赤坂', pref: '東京都', line: '東京メトロ千代田線', lat: 35.67219, lng: 139.73633 },
+      { name: '赤坂', pref: '福岡県', line: '福岡市地下鉄空港線', lat: 33.58906, lng: 130.39065 },
+      { name: '赤坂', pref: '群馬県', line: '上毛電気鉄道上毛線', lat: 36.39745, lng: 139.11745 },
+      { name: '赤坂', pref: '山梨県', line: '富士山麓電気鉄道富士急行線', lat: 35.56614, lng: 138.91624 },
+      { name: '美濃赤坂', pref: '岐阜県', line: 'JR東海道本線(美濃赤坂支線)', lat: 35.38730, lng: 136.58185 },
+      { name: '博多', pref: '福岡県', line: 'JR山陽・九州新幹線 / 福岡市地下鉄空港線', lat: 33.59020, lng: 130.42070 },
+      { name: '天神', pref: '福岡県', line: '福岡市地下鉄空港線', lat: 33.59140, lng: 130.39890 },
+      { name: '東京', pref: '東京都', line: 'JR各線・東海道/東北新幹線・東京メトロ丸ノ内線', lat: 35.68124, lng: 139.76712 },
+      { name: '新宿', pref: '東京都', line: 'JR各線・小田急線・京王線・東京メトロ丸ノ内線', lat: 35.68961, lng: 139.70057 },
+      { name: '渋谷', pref: '東京都', line: 'JR各線・東急線・東京メトロ各線・京王井の頭線', lat: 35.65803, lng: 139.70164 },
+      { name: '品川', pref: '東京都', line: 'JR各線・東海道新幹線・京急本線', lat: 35.62847, lng: 139.73876 },
+      { name: '横浜', pref: '神奈川県', line: 'JR各線・東急東横線・京急本線・相鉄線', lat: 35.46579, lng: 139.62231 },
+      { name: '大阪', pref: '大阪府', line: 'JR各線', lat: 34.70249, lng: 135.49595 },
+      { name: '京都', pref: '京都府', line: 'JR各線・東海道新幹線・近鉄京都線・京都市地下鉄', lat: 34.98585, lng: 135.75877 },
+      { name: '名古屋', pref: '愛知県', line: 'JR各線・東海道新幹線・名鉄・近鉄・地下鉄', lat: 35.17092, lng: 136.88154 },
+      { name: '札幌', pref: '北海道', line: 'JR函館本線・千歳線・札沼線', lat: 43.06866, lng: 141.35076 },
+      { name: '仙台', pref: '宮城県', line: 'JR各線・東北新幹線・仙台市地下鉄', lat: 38.26014, lng: 140.88243 },
+      { name: '広島', pref: '広島県', line: 'JR各線・山陽新幹線', lat: 34.39767, lng: 132.47536 }
+    ];
+
+    const STATION_PREF_PRIORITY = new Map([
+      ['東京都', 1], ['大阪府', 2], ['愛知県', 3], ['福岡県', 4],
+      ['神奈川県', 5], ['北海道', 6], ['京都府', 7], ['兵庫県', 8],
+      ['宮城県', 9], ['広島県', 10]
+    ]);
+
+    function fetchHeartRailsStationsJsonp(stationName) {
+      return new Promise((resolve) => {
+        const cbName = '__hrStationCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); resolve([]); }, 5000);
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) {}
+        }
+        window[cbName] = (payload) => {
+          cleanup();
+          const list = payload && payload.response && payload.response.station;
+          resolve(Array.isArray(list) ? list : []);
+        };
+        script.onerror = () => { cleanup(); resolve([]); };
+        script.src = `https://express.heartrails.com/api/json?method=getStations&name=${encodeURIComponent(stationName)}&jsonp=${encodeURIComponent(cbName)}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function fetchStationsByName(stationName) {
+      const q = String(stationName || '').trim().replace(/駅$/, '');
+      if (!q) return [];
+      const results = [];
+      // 1) HeartRails Express API（全国全駅・路線名付き）
+      try {
+        const resp = await fetch(`https://express.heartrails.com/api/json?method=getStations&name=${encodeURIComponent(q)}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          const list = data && data.response && data.response.station;
+          if (Array.isArray(list)) {
+            list.forEach(s => {
+              if (s && s.name && s.y && s.x) {
+                results.push({
+                  name: String(s.name),
+                  pref: String(s.prefecture || ''),
+                  line: String(s.line || ''),
+                  lat: Number(s.y),
+                  lng: Number(s.x)
+                });
+              }
+            });
+          }
+        }
+      } catch (_) {}
+      if (results.length === 0) {
+        const jsonpList = await fetchHeartRailsStationsJsonp(q);
+        jsonpList.forEach(s => {
+          if (s && s.name && s.y && s.x) {
+            results.push({
+              name: String(s.name),
+              pref: String(s.prefecture || ''),
+              line: String(s.line || ''),
+              lat: Number(s.y),
+              lng: Number(s.x)
+            });
+          }
+        });
+      }
+      // 2) 内蔵主要・同名駅フォールバック補完
+      BUILTIN_STATIONS.forEach(s => {
+        if (s.name === q || s.name.includes(q)) {
+          results.push(s);
+        }
+      });
+      return results;
     }
 
     async function searchPlacesOnMap(rawQuery) {
@@ -25647,7 +25822,7 @@
       const areaHit = findMatchingAreaBounds(qText);
       if (areaHit) {
         if (btn) { btn.disabled = false; btn.textContent = '検索'; }
-        selectSearchCandidate(areaHit);
+        selectSearchCandidate(areaHit, true);
         return;
       }
 
@@ -25678,7 +25853,36 @@
         });
       };
 
-      // 1. 登録済みイベント会場名からの検索（即時ヒット）
+      const isStationQuery = qText.endsWith('駅');
+      const stationKeyword = qText.replace(/駅$/, '').trim();
+
+      // 1. 全国の鉄道駅検索（HeartRails Express API・路線名付き + 内蔵主要/同名駅補完）
+      const stationMatches = await fetchStationsByName(stationKeyword || qText);
+      stationMatches
+        .sort((a, b) => {
+          const exactA = a.name === stationKeyword ? 0 : 1;
+          const exactB = b.name === stationKeyword ? 0 : 1;
+          if (exactA !== exactB) return exactA - exactB;
+          const pA = STATION_PREF_PRIORITY.get(a.pref) || 99;
+          const pB = STATION_PREF_PRIORITY.get(b.pref) || 99;
+          return pA - pB;
+        })
+        .forEach(st => {
+          if (!Number.isFinite(st.lat) || !Number.isFinite(st.lng)) return;
+          const stTitle = `${st.name}駅`;
+          const dedup = `st:${st.name}:${st.pref}:${st.line}`;
+          if (seenKey.has(dedup)) return;
+          seenKey.add(dedup);
+          candidates.push({
+            title: stTitle,
+            region: [st.pref, st.line].filter(Boolean).join(' · '),
+            lat: st.lat,
+            lng: st.lng,
+            sourceLabel: '駅'
+          });
+        });
+
+      // 2. 登録済みイベント会場名からの検索（駅検索時は後ろへ）
       const qLower = qText.toLowerCase();
       EVENTS.forEach(ev => {
         if (!ev || !ev.venue) return;
@@ -25687,25 +25891,27 @@
         }
       });
 
-      // 2. 国土地理院 住所・地名検索API（無料・APIキー不要）
-      try {
-        const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(qText)}`;
-        const resp = await fetch(url);
-        if (resp.ok) {
-          const data = await resp.json();
-          if (Array.isArray(data)) {
-            data.forEach(f => {
-              const coords = f && f.geometry && f.geometry.coordinates;
-              const title = f && f.properties && f.properties.title;
-              if (Array.isArray(coords) && coords.length >= 2 && title) {
-                pushCandidate(title, Number(coords[1]), Number(coords[0]), '地名');
-              }
-            });
+      // 3. 国土地理院 住所・地名検索API（駅名指定時は既に駅候補があれば住所のノイズを抑制）
+      if (!isStationQuery || candidates.length === 0) {
+        try {
+          const url = `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(qText)}`;
+          const resp = await fetch(url);
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data)) {
+              data.forEach(f => {
+                const coords = f && f.geometry && f.geometry.coordinates;
+                const title = f && f.properties && f.properties.title;
+                if (Array.isArray(coords) && coords.length >= 2 && title) {
+                  pushCandidate(title, Number(coords[1]), Number(coords[0]), '地名');
+                }
+              });
+            }
           }
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
-      // 3. 都道府県フォールバック
+      // 4. 都道府県フォールバック
       if (typeof PREF_INFRA_47 !== 'undefined' && Array.isArray(PREF_INFRA_47)) {
         PREF_INFRA_47.forEach(p => {
           if (p.name && (p.name === qText || p.name.includes(qText))) {
@@ -25715,7 +25921,7 @@
       }
 
       if (btn) { btn.disabled = false; btn.textContent = '検索'; }
-      renderPlaceSearchResults(candidates.slice(0, 8), qText);
+      renderPlaceSearchResults(candidates.slice(0, 10), qText);
     }
 
     const placeSearchForm = document.getElementById('place-search-form');
