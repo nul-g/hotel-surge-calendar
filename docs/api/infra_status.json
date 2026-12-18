@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T21:30:13.587051+00:00",
+  "checkedAt": "2026-12-18T22:29:36.445894+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -23,19 +23,13 @@
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
   },
   "ferry": {
-    "status": "2件検知",
+    "status": "1件検知",
     "items": [
       {
         "title": "新日本海フェリー: 欠航・海上荒天・運休情報あり",
         "url": "https://www.snf.jp/category/operation/",
         "lat": 43.1907,
         "lng": 140.9947
-      },
-      {
-        "title": "津軽海峡フェリー: 欠航・海上荒天・運休情報あり",
-        "url": "https://www.tsugarukaikyo.co.jp/category/unkoujoukyou/",
-        "lat": 41.7687,
-        "lng": 140.7288
       }
     ],
     "url": "https://www.snf.jp/category/operation/"
@@ -45,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-18T21:30:22.376109+00:00",
+    "updatedAt": "2026-12-18T22:29:43.484735+00:00",
     "summary": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -83,6 +77,22 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【千葉県気象解説情報（大雪）】千葉県北西部では、２０日夜のはじめ頃から２１日にかけて、大雪となる所があるでしょう。大雪や路面の凍",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "千葉",
+        "lat": 35.6051,
+        "lng": 140.1233
+      },
+      {
+        "title": "【山梨県気象解説情報（大雪）】山梨県では、２０日夕方から２１日にかけて、山地を中心に大雪となる所があるでしょう。積雪や路面の凍結",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "山梨",
+        "lat": 35.6642,
+        "lng": 138.5684
+      },
+      {
         "title": "【岩手県気象警報・注意報】沿岸北部では、強風に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -113,22 +123,6 @@
         "pref": "青森",
         "lat": 40.8244,
         "lng": 140.74
-      },
-      {
-        "title": "【栃木県気象解説情報（大雪）】栃木県では、２０日夜のはじめ頃から２１日にかけて雪や雨が降り、大雪となる所がある見込みです。大雪や",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "栃木",
-        "lat": 36.5657,
-        "lng": 139.8836
-      },
-      {
-        "title": "【群馬県気象解説情報（大雪）】群馬県では２０日夜遅くから２１日にかけて、大雪による交通障害に注意・警戒してください。また、ビニー",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "群馬",
-        "lat": 36.3912,
-        "lng": 139.0609
       }
     ],
     "hotelClosures": [
