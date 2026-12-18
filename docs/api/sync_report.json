@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-18T19:40:50.055775",
+  "checkedAt": "2026-12-18T20:30:22.284675",
   "masterTotal": 1242,
-  "feedFetched": 17,
-  "checkedCount": 1259,
+  "feedFetched": 20,
+  "checkedCount": 1262,
   "fixedCount": 447,
   "updatedCount": 0,
   "postponedCount": 0,
   "cancelledCount": 0,
-  "addedCount": 16,
-  "disasterAlertCount": 13,
+  "addedCount": 19,
+  "disasterAlertCount": 16,
   "scope": "nationwide",
   "regionsChecked": 6,
-  "outputCount": 956
+  "outputCount": 959
 }

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T19:40:39.730291+00:00",
+  "checkedAt": "2026-12-18T20:30:13.691148+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -45,7 +45,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-18T19:40:49.890579+00:00",
+    "updatedAt": "2026-12-18T20:30:21.987646+00:00",
     "summary": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -83,52 +83,40 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【石川県気象警報・注意報】石川県では、高波や落雷に注意してください。",
+        "title": "【上川・留萌地方気象解説情報（暴風雪・高波）】留萌地方では、１９日夜遅くにかけて、猛ふぶきや吹きだまりによる交通障害、暴風、高波",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "石川",
-        "lat": 36.5947,
-        "lng": 136.6256
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【石川県雷注意報】石川県では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "石川",
-        "lat": 36.5947,
-        "lng": 136.6256
-      },
-      {
-        "title": "【新潟県気象警報・注意報】新潟県では、高波に注意してください。中越、上越では、落雷に注意してください。",
+        "title": "【長野県気象警報・注意報】中部では、濃霧による視程障害に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "新潟",
-        "lat": 37.9026,
-        "lng": 139.0236
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
       },
       {
-        "title": "【新潟県雷注意報】中越、上越では、落雷に注意してください。",
+        "title": "【胆振・日高地方気象解説情報（暴風）】日高東部の暴風のピークは過ぎ、胆振中部で暴風となる可能性は低くなりました。胆振・日高地方で",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【宮古島地方気象警報・注意報】宮古島地方では、高波や落雷に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【沖縄本島地方気象警報・注意報】沖縄本島地方では、強風や高波、竜巻などの激しい突風、落雷に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "新潟",
-        "lat": 37.9026,
-        "lng": 139.0236
+        "pref": "沖縄",
+        "lat": 26.2124,
+        "lng": 127.6809
       },
       {
-        "title": "【島根県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "島根",
-        "lat": 35.4723,
-        "lng": 133.0505
-      },
-      {
-        "title": "【宮城県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "宮城",
-        "lat": 38.2688,
-        "lng": 140.8721
+        "title": "【八重山地方気象警報・注意報】八重山地方では、高波や落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "hotelClosures": [
@@ -169,39 +157,15 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "id": "live_新潟_7",
-        "area": "新潟周辺",
-        "lat": 37.9026,
-        "lng": 139.0236,
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【新潟県気象警報・注意報】新潟県では、高波に注意してください。中越、上越では、落雷に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_島根_7",
-        "area": "島根周辺",
-        "lat": 35.4723,
-        "lng": 133.0505,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【島根県気象警報・注意報】注意報を解除します。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_宮城_7",
-        "area": "宮城周辺",
-        "lat": 38.2688,
-        "lng": 140.8721,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【宮城県気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】中部では、濃霧による視程障害に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
