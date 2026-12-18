@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T12:44:47.677758+00:00",
+  "checkedAt": "2026-12-18T13:48:15.593570+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -44,96 +44,79 @@
     "rank": 7,
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
-    "maxShindo": "震度2以下",
-    "updatedAt": "2026-12-18T12:44:56.358333+00:00",
-    "summary": "【上川・留萌地方気象警報・注意報】留萌地方では、暴風雪に警戒してください。 / 【宗谷地方気象警報・注意報】宗谷地方では、暴風雪に警戒してください。 / 【宗谷地方大雪警報・注意報】宗谷地方では、大雪に注意してください。",
+    "maxShindo": "5+",
+    "updatedAt": "2026-12-18T13:48:25.431228+00:00",
+    "summary": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
-        "title": "【上川・留萌地方気象警報・注意報】留萌地方では、暴風雪に警戒してください。",
+        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 43.7,
+        "lng": 147.0
+      },
+      {
+        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 43.7,
+        "lng": 147.0
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "【石狩・空知・後志地方気象警報・注意報】石狩地方では、暴風雪に警戒してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【宗谷地方気象警報・注意報】宗谷地方では、暴風雪に警戒してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【宗谷地方大雪警報・注意報】宗谷地方では、大雪に注意してください。",
+        "title": "【石狩・空知・後志地方大雪警報・注意報】石狩地方では、大雪に注意してください。",
         "level": 4,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【青森県気象警報・注意報】青森県では、風雪や高波に注意してください。",
+        "title": "【静岡県気象警報・注意報】伊豆では、強風に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "青森",
-        "lat": 40.8244,
-        "lng": 140.74
+        "pref": "静岡",
+        "lat": 34.9769,
+        "lng": 138.3831
       },
       {
-        "title": "【青森県暴風（雪）警報・注意報】青森県では、風雪に注意してください。",
+        "title": "【静岡県暴風（雪）警報・注意報】伊豆では、強風に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "青森",
-        "lat": 40.8244,
-        "lng": 140.74
+        "pref": "静岡",
+        "lat": 34.9769,
+        "lng": 138.3831
       },
       {
-        "title": "【山形県気象警報・注意報】山形県では、高波に注意してください。",
+        "title": "【網走・北見・紋別地方気象警報・注意報】網走、北見、紋別地方では、風雪に注意してください。網走、紋別地方では、高波に注意してくだ",
         "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "山形",
-        "lat": 38.2404,
-        "lng": 140.3636
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【秋田県気象警報・注意報】沿岸では、風雪に注意してください。秋田県では、高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【山形県暴風（雪）警報・注意報】注意報を解除します。",
+        "title": "【網走・北見・紋別地方暴風（雪）警報・注意報】網走、北見、紋別地方では、風雪に注意してください。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "山形",
-        "lat": 38.2404,
-        "lng": 140.3636
-      },
-      {
-        "title": "【秋田県暴風（雪）警報・注意報】沿岸では、風雪に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【鳥取県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鳥取",
-        "lat": 35.5039,
-        "lng": 134.2377
-      },
-      {
-        "title": "【島根県気象警報・注意報】隠岐では、高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "島根",
-        "lat": 35.4723,
-        "lng": 133.0505
-      },
-      {
-        "title": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、土砂災害や強風、高波、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鹿児島",
-        "lat": 31.5602,
-        "lng": 130.5581
+        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "hotelClosures": [
@@ -162,75 +145,27 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
-        "id": "live_青森_7",
-        "area": "青森周辺",
-        "lat": 40.8244,
-        "lng": 140.74,
+        "id": "live_発災周辺_6",
+        "area": "発災周辺周辺",
+        "lat": 43.7,
+        "lng": 147.0,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【青森県気象警報・注意報】青森県では、風雪や高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
+        "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "id": "live_山形_7",
-        "area": "山形周辺",
-        "lat": 38.2404,
-        "lng": 140.3636,
+        "id": "live_静岡_7",
+        "area": "静岡周辺",
+        "lat": 34.9769,
+        "lng": 138.3831,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【山形県気象警報・注意報】山形県では、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_秋田_7",
-        "area": "秋田周辺",
-        "lat": 39.7186,
-        "lng": 140.1024,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【秋田県気象警報・注意報】沿岸では、風雪に注意してください。秋田県では、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_鳥取_7",
-        "area": "鳥取周辺",
-        "lat": 35.5039,
-        "lng": 134.2377,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【鳥取県気象警報・注意報】注意報を解除します。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_島根_7",
-        "area": "島根周辺",
-        "lat": 35.4723,
-        "lng": 133.0505,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【島根県気象警報・注意報】隠岐では、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_鹿児島_7",
-        "area": "鹿児島周辺",
-        "lat": 31.5602,
-        "lng": 130.5581,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、土砂災害や強風、高波、落雷に注意してください。",
+        "note": "気象庁警報連動: 【静岡県気象警報・注意報】伊豆では、強風に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
