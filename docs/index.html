@@ -194,7 +194,25 @@
 
     html.dark .bg-blue-50, html.dark .bg-indigo-50 { background-color: #152238 !important; }
     html.dark .bg-blue-100, html.dark .bg-indigo-100 { background-color: #1c2f4f !important; }
+    html.dark .hover\:bg-blue-50:hover,
+    html.dark .active\:bg-blue-50:active,
+    html.dark .active\:bg-blue-100:active { background-color: #1e3a5f !important; }
     html.dark .hover\:bg-blue-100:hover { background-color: #243c66 !important; }
+    html.dark #place-search-results button {
+      background-color: #0f172a;
+      -webkit-tap-highlight-color: rgba(56, 189, 248, 0.22);
+    }
+    html.dark #place-search-results button.place-search-child-btn {
+      background-color: #0b1220;
+      border-left-color: #2c4a7a !important;
+    }
+    html.dark #place-search-results button:hover,
+    html.dark #place-search-results button:active,
+    html.dark #place-search-results button:focus,
+    html.dark #place-search-results button:focus-visible {
+      background-color: #1e3a5f !important;
+      color: #f1f5f9 !important;
+    }
     html.dark .border-blue-200, html.dark .border-indigo-200 { border-color: #2c4a7a !important; }
     html.dark .text-blue-900, html.dark .text-blue-800, html.dark .text-blue-700,
     html.dark .text-indigo-800, html.dark .text-indigo-700 { color: #93c5fd !important; }
@@ -21657,7 +21675,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -25621,27 +25639,36 @@
 
     function extractPrefCityLabel(title, lat, lng) {
       const s = String(title || '').trim();
-      const m = s.match(/^(北海道|東京都|(?:京都|大阪)府|.{2,3}県)([^\s　]*?(?:市|区|町|村|郡))?/);
+      // 政令市の「市〇〇区」や郡の「郡〇〇町/村」、さらに町名・大字まで保持する
+      const m = s.match(/^(北海道|東京都|(?:京都|大阪)府|.{2,3}県)([^\s　]*?(?:市[^\s　]*?区|郡[^\s　]*?(?:町|村)|市|区|町|村))?(.*)$/);
       if (m) {
         const pref = m[1];
-        const city = m[2] || '';
+        const city = (m[2] || '').trim();
+        const rest = (m[3] || '').trim().replace(/(?:[〇一二三四五六七八九十0-9]+丁目.*|[0-9０-９]+番.*|[0-9０-９]+[-－][0-9０-９].*)$/, '').trim();
+        const regionParts = [pref, city].filter(Boolean);
         return {
-          region: city ? `${pref}／${city}` : pref,
-          displayName: s
+          pref,
+          city,
+          detail: rest,
+          region: regionParts.join('／'),
+          displayName: [pref, city, rest].filter(Boolean).join('')
         };
       }
       const nearest = (typeof getNearestPrefInfra === 'function') ? getNearestPrefInfra(lat, lng) : null;
       const prefName = nearest && nearest.name ? nearest.name : '';
       return {
-        region: prefName || '国内地点',
-        displayName: prefName ? `${s} (${prefName})` : s
+        pref: '',
+        city: '',
+        detail: '',
+        region: prefName ? `${prefName}周辺` : '国内地点',
+        displayName: s
       };
     }
 
     function selectSearchCandidate(item, skipInputFill = false) {
       const inputEl = document.getElementById('place-search-input');
       const resEl = document.getElementById('place-search-results');
-      if (inputEl && !skipInputFill) inputEl.value = item.title;
+      if (inputEl) inputEl.value = '';
       if (resEl) {
         resEl.classList.add('hidden');
         resEl.innerHTML = '';
@@ -25652,6 +25679,61 @@
         fitMapToBounds(item.bounds);
       }
       renderAll();
+    }
+
+    function toFullPrefName(name) {
+      const s = String(name || '').trim();
+      if (!s) return '';
+      if (s === '北海道' || /(都|府|県)$/.test(s)) return s;
+      if (s === '東京') return '東京都';
+      if (s === '大阪') return '大阪府';
+      if (s === '京都') return '京都府';
+      return `${s}県`;
+    }
+
+    function groupSearchCandidatesByPrefecture(items) {
+      const prefMap = new Map();
+      items.forEach(it => {
+        let pref = toFullPrefName(it.pref || extractPrefFromCandidate(it));
+        if (!pref && typeof getNearestPrefInfra === 'function' && Number.isFinite(it.lat) && Number.isFinite(it.lng)) {
+          const nearest = getNearestPrefInfra(it.lat, it.lng);
+          if (nearest && nearest.name) pref = toFullPrefName(nearest.name);
+        }
+        const key = pref || 'その他';
+        if (!prefMap.has(key)) prefMap.set(key, []);
+        prefMap.get(key).push(it);
+      });
+
+      const groups = [];
+      prefMap.forEach((list, prefName) => {
+        list.sort((a, b) => {
+          const sa = a._rankScore || 0;
+          const sb = b._rankScore || 0;
+          if (sb !== sa) return sb - sa;
+          return (a.title || '').length - (b.title || '').length;
+        });
+        const best = list[0];
+        // 表示用サブラベル（その県で代表となる駅・施設・地点名）
+        const rep = best.sourceLabel === '駅' && best.detail
+          ? `${best.title}（${best.detail}）`
+          : best.title;
+        groups.push({
+          prefName,
+          best,
+          repLabel: rep,
+          count: list.length,
+          score: best._rankScore || 0
+        });
+      });
+
+      groups.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        const pA = STATION_PREF_PRIORITY.get(a.prefName) || 99;
+        const pB = STATION_PREF_PRIORITY.get(b.prefName) || 99;
+        if (pA !== pB) return pA - pB;
+        return a.prefName.localeCompare(b.prefName, 'ja');
+      });
+      return groups;
     }
 
     function renderPlaceSearchResults(items, queryText) {
@@ -25666,42 +25748,59 @@
         resEl.classList.remove('hidden');
         return;
       }
-      if (items.length === 1) {
-        selectSearchCandidate(items[0]);
+
+      const prefGroups = groupSearchCandidatesByPrefecture(items);
+      if (prefGroups.length === 1) {
+        selectSearchCandidate(prefGroups[0].best);
         return;
       }
+
       const header = document.createElement('div');
       header.className = 'px-2.5 py-1.5 bg-slate-50 text-[11px] font-semibold text-slate-600 flex items-center justify-between';
-      header.innerHTML = `<span>候補が ${items.length} 件あります（選択してください）</span><button type="button" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="閉じる">×</button>`;
+      header.innerHTML = `<span>該当する都道府県が ${prefGroups.length} 件あります（選択して移動）</span><button type="button" class="text-slate-400 hover:text-slate-700 font-bold px-1" aria-label="閉じる">×</button>`;
       header.querySelector('button').addEventListener('click', () => {
         resEl.classList.add('hidden');
         resEl.innerHTML = '';
       });
       resEl.appendChild(header);
 
-      items.forEach(item => {
+      prefGroups.forEach((group, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full text-left px-2.5 py-2 hover:bg-blue-50 transition-colors flex items-center justify-between gap-2';
+        btn.className = 'w-full text-left px-2.5 py-2 bg-white hover:bg-blue-50 active:bg-blue-100 transition-colors flex items-center justify-between gap-2';
+
         const left = document.createElement('div');
-        left.className = 'min-w-0';
+        left.className = 'min-w-0 flex items-center gap-2';
+
+        const rankSpan = document.createElement('span');
+        rankSpan.className = 'text-[10px] font-bold text-slate-400 tabular-nums w-4 text-center shrink-0';
+        rankSpan.textContent = String(idx + 1);
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0';
         const titleDiv = document.createElement('div');
         titleDiv.className = 'font-semibold text-slate-800 truncate';
-        titleDiv.textContent = item.title;
+        titleDiv.textContent = group.prefName;
+
         const subDiv = document.createElement('div');
         subDiv.className = 'text-[10px] text-slate-500 truncate';
-        subDiv.textContent = item.region + (item.sourceLabel ? ` · ${item.sourceLabel}` : '');
-        left.appendChild(titleDiv);
-        left.appendChild(subDiv);
+        const extraCnt = group.count > 1 ? ` 他${group.count - 1}件` : '';
+        subDiv.textContent = `${group.repLabel}${extraCnt}`;
+
+        textWrap.appendChild(titleDiv);
+        textWrap.appendChild(subDiv);
+        left.appendChild(rankSpan);
+        left.appendChild(textWrap);
 
         const moveTag = document.createElement('span');
         moveTag.className = 'text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium shrink-0';
         moveTag.textContent = '移動';
         btn.appendChild(left);
         btn.appendChild(moveTag);
-        btn.addEventListener('click', () => selectSearchCandidate(item));
+        btn.addEventListener('click', () => selectSearchCandidate(group.best));
         resEl.appendChild(btn);
       });
+
       if (items.some(it => it.sourceLabel === '駅')) {
         const credit = document.createElement('div');
         credit.className = 'px-2.5 py-1 bg-slate-50 text-[9px] text-slate-400 text-right';
@@ -25737,8 +25836,90 @@
     const STATION_PREF_PRIORITY = new Map([
       ['東京都', 1], ['大阪府', 2], ['愛知県', 3], ['福岡県', 4],
       ['神奈川県', 5], ['北海道', 6], ['京都府', 7], ['兵庫県', 8],
-      ['宮城県', 9], ['広島県', 10]
+      ['宮城県', 9], ['広島県', 10], ['埼玉県', 11], ['千葉県', 12],
+      ['静岡県', 13], ['沖縄県', 14]
     ]);
+
+    const MAJOR_CITY_NAMES = [
+      '札幌市', '仙台市', 'さいたま市', '千葉市', '横浜市', '川崎市', '相模原市',
+      '新潟市', '静岡市', '浜松市', '名古屋市', '京都市', '大阪市', '堺市',
+      '神戸市', '岡山市', '広島市', '北九州市', '福岡市', '熊本市'
+    ];
+
+    const MAJOR_RAIL_REGEX = /(JR|新幹線|東京メトロ|都営|地下鉄|山手|中央線|東海道|阪急|阪神|近鉄|東急|小田急|京王|京急|名鉄|西鉄|南海|京阪|東武|西武)/;
+
+    function extractPrefFromCandidate(item) {
+      const text = `${item.title || ''} ${item.region || ''}`;
+      const m = text.match(/(北海道|東京都|(?:京都|大阪)府|.{2,3}県)/);
+      if (m) return m[1];
+      if (text.includes('東京')) return '東京都';
+      if (text.includes('大阪')) return '大阪府';
+      if (text.includes('愛知')) return '愛知県';
+      if (text.includes('福岡')) return '福岡県';
+      if (text.includes('兵庫')) return '兵庫県';
+      if (text.includes('京都')) return '京都府';
+      if (text.includes('神奈川')) return '神奈川県';
+      if (text.includes('北海道')) return '北海道';
+      return '';
+    }
+
+    function scoreSearchCandidate(item, rawQuery, stationKeyword) {
+      const q = String(rawQuery || '').trim();
+      const qBase = String(stationKeyword || q).trim();
+      const title = String(item.title || '');
+      const region = String(item.region || '');
+      const city = String(item.city || '');
+      const detail = String(item.detail || '');
+      let score = 0;
+
+      // 1) 検索語との一致度
+      if (title === q || (qBase && title === `${qBase}駅`)) {
+        score += 50;
+      } else if (title.startsWith(q) || (qBase && title.startsWith(qBase))) {
+        score += 28;
+      } else if (city && qBase && city.includes(qBase)) {
+        // 政令市の区名・市名そのものに一致（例: 神戸市須磨区）
+        score += 36;
+      } else if (detail && qBase && detail === qBase) {
+        score += 24;
+      } else if (detail && qBase && detail.includes(qBase)) {
+        score += 16;
+      } else if (title.includes(q) || (qBase && title.includes(qBase))) {
+        score += 10;
+      }
+
+      // 2) 種別・都市規模・重要度
+      if (item.sourceLabel === '駅') {
+        score += 26;
+        if (MAJOR_RAIL_REGEX.test(region)) score += 10;
+        if (item.nameExact) score += 14;
+      } else if (item.sourceLabel === '会場') {
+        score += 28;
+        if (item.eventScale >= 50000) score += 12;
+        else if (item.eventScale >= 20000) score += 8;
+        else if (item.eventScale >= 10000) score += 4;
+      } else if (item.sourceLabel === '都道府県') {
+        score += 30;
+      } else if (item.sourceLabel === '地名') {
+        score += 10;
+        if (MAJOR_CITY_NAMES.some(mc => title.includes(mc) || region.includes(mc))) {
+          score += 16;
+        } else if (title.includes('区') || city.includes('区')) {
+          score += 10;
+        } else if (title.includes('市') || city.includes('市')) {
+          score += 6;
+        }
+        // 県名接頭辞がない曖昧な地名（例: 県名だけ補完された結果）は下位へ
+        if (!item.pref) score -= 25;
+      }
+
+      // 3) 主要都道府県の重み
+      const pref = item.pref || extractPrefFromCandidate(item);
+      const pRank = STATION_PREF_PRIORITY.get(pref);
+      if (pRank) score += Math.max(2, 16 - pRank);
+
+      return score;
+    }
 
     function fetchHeartRailsStationsJsonp(stationName) {
       return new Promise((resolve) => {
@@ -25828,25 +26009,36 @@
 
       const candidates = [];
       const seenKey = new Set();
-      const pushCandidate = (title, lat, lng, sourceLabel) => {
+      const pushCandidate = (title, lat, lng, sourceLabel, extra = null) => {
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
         if (lat < 20 || lat > 46 || lng < 122 || lng > 154) return;
         const cleanTitle = String(title || '').trim();
         if (!cleanTitle) return;
         const info = extractPrefCityLabel(cleanTitle, lat, lng);
-        // 町名・丁目での重複はまとめ、地名は「県名／市区町村」単位で1件に集約
         const isAddress = sourceLabel === '地名';
-        const displayTitle = (isAddress && info.region && info.region !== '国内地点')
-          ? info.region.replace('／', '')
+        const qBase = qText.replace(/駅$/, '').trim();
+        const cityMatchesQuery = Boolean(info.city && qBase && info.city.includes(qBase));
+        // 地名は「都道府県＋市区町村」単位のエリア親に集約し、町/区の多重表示を防ぐ
+        // （ただし「愛知の須磨町」のように市区町村名に検索語がない場合のみ詳細町名をタイトルに残す）
+        const displayTitle = isAddress
+          ? (info.pref
+              ? `${info.pref}${info.city || ''}`
+              : cleanTitle)
           : cleanTitle;
         const dedup = isAddress
-          ? `addr:${info.region}`
+          ? (info.pref && info.city ? `addr:${info.pref}:${info.city}` : `addr:${cleanTitle}:${info.region}`)
           : `place:${cleanTitle}:${info.region}`;
         if (seenKey.has(dedup)) return;
         seenKey.add(dedup);
         candidates.push({
           title: displayTitle,
-          region: info.region,
+          region: isAddress && info.pref
+            ? (cityMatchesQuery || !info.detail ? info.region : `${info.region}（${info.detail}）`)
+            : info.region,
+          pref: info.pref || '',
+          city: info.city || '',
+          detail: info.detail || '',
+          eventScale: extra && Number.isFinite(extra.scale) ? extra.scale : 0,
           lat,
           lng,
           sourceLabel
@@ -25876,6 +26068,10 @@
           candidates.push({
             title: stTitle,
             region: [st.pref, st.line].filter(Boolean).join(' · '),
+            pref: st.pref || '',
+            city: '',
+            detail: st.line || '',
+            nameExact: st.name === (stationKeyword || qText),
             lat: st.lat,
             lng: st.lng,
             sourceLabel: '駅'
@@ -25887,7 +26083,7 @@
       EVENTS.forEach(ev => {
         if (!ev || !ev.venue) return;
         if (ev.venue.toLowerCase().includes(qLower) || (ev.title && ev.title.toLowerCase().includes(qLower) && ev.venue.length <= 28)) {
-          pushCandidate(ev.venue, Number(ev.lat), Number(ev.lng), '会場');
+          pushCandidate(ev.venue, Number(ev.lat), Number(ev.lng), '会場', { scale: Number(ev.scale || 0) });
         }
       });
 
@@ -25921,7 +26117,13 @@
       }
 
       if (btn) { btn.disabled = false; btn.textContent = '検索'; }
-      renderPlaceSearchResults(candidates.slice(0, 10), qText);
+      candidates.forEach(it => { it._rankScore = scoreSearchCandidate(it, qText, stationKeyword || qText); });
+      candidates.sort((a, b) => {
+        if (b._rankScore !== a._rankScore) return b._rankScore - a._rankScore;
+        if (a.title.length !== b.title.length) return a.title.length - b.title.length;
+        return a.title.localeCompare(b.title, 'ja');
+      });
+      renderPlaceSearchResults(candidates, qText);
     }
 
     const placeSearchForm = document.getElementById('place-search-form');
