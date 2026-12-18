@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T14:41:52.941248+00:00",
+  "checkedAt": "2026-12-18T15:34:50.331329+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -45,7 +45,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-18T14:42:03.644346+00:00",
+    "updatedAt": "2026-12-18T15:34:59.894692+00:00",
     "summary": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55) / 地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -83,6 +83,22 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【新潟県気象警報・注意報】新潟県では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "新潟",
+        "lat": 37.9026,
+        "lng": 139.0236
+      },
+      {
+        "title": "【新潟県暴風（雪）警報・注意報】注意報を解除します。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "新潟",
+        "lat": 37.9026,
+        "lng": 139.0236
+      },
+      {
         "title": "【岩手県気象警報・注意報】沿岸北部、沿岸南部では、強風に注意してください。内陸では、風雪に注意してください。沿岸北部では、高波に",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -113,16 +129,6 @@
         "pref": "沖縄",
         "lat": 26.2124,
         "lng": 127.6809
-      },
-      {
-        "title": "【宮古島地方気象警報・注意報】宮古島地方では、高波や落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【八重山地方気象警報・注意報】八重山地方では、高波や落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "hotelClosures": [
@@ -161,6 +167,18 @@
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "id": "live_新潟_7",
+        "area": "新潟周辺",
+        "lat": 37.9026,
+        "lng": 139.0236,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【新潟県気象警報・注意報】新潟県では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
         "id": "live_岩手_7",
