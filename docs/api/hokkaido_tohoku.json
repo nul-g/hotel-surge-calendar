@@ -2584,7 +2584,26 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_667968",
+    "id": "jma_extra_127278",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
+    "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 37.9026,
+    "lng": 139.0236,
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-20",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "rail_disrupt_287450",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2604,7 +2623,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_710988",
+    "id": "ferry_disrupt_808906",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
