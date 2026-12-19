@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-14T12:16:00+00:00",
+  "checkedAt": "2026-12-19T21:26:30.294637+00:00",
   "road": {
-    "status": "公式ポータル参照",
+    "status": "監視中",
     "items": [],
     "url": "https://www.road-info-prvs.mlit.go.jp/roadinfo/pc/"
   },
@@ -11,50 +11,194 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "概ね平常",
-    "items": [],
+    "status": "1件検知",
+    "items": [
+      {
+        "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
+        "url": "https://www3.jrhokkaido.co.jp/webunkou/",
+        "lat": 43.0686,
+        "lng": 141.3507
+      }
+    ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
   },
   "ferry": {
-    "status": "平常運航",
-    "items": [],
+    "status": "1件検知",
+    "items": [
+      {
+        "title": "新日本海フェリー: 欠航・海上荒天・運休情報あり",
+        "url": "https://www.snf.jp/category/operation/",
+        "lat": 43.1907,
+        "lng": 140.9947
+      }
+    ],
     "url": "https://www.snf.jp/category/operation/"
   },
   "disasterStatus": {
-    "rank": 2,
+    "rank": 7,
     "maxRank": 10,
-    "label": "軽微・注意報級",
-    "maxShindo": "震度4(12/11)・震度3(12/14)",
-    "updatedAt": "2026-12-14T12:16:00+00:00",
-    "summary": "岩手県沖(最大震度3・12/14 01:53) / 北海道石狩・後志 大雪注意報(12/14) / 桜島 火口周辺警報(噴火警戒レベル3)継続中。広域の交通麻痺はなし。",
+    "label": "災害救助法・特別警報級",
+    "maxShindo": "5+",
+    "updatedAt": "2026-12-19T21:26:38.608866+00:00",
+    "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
-        "title": "地震: 岩手県沖 M4.4 最大震度3 (12/14 01:53・津波なし)",
-        "lat": 39.3,
-        "lng": 142.1,
+        "title": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16)",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 35.9,
+        "lng": 136.6
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度3 (2026-12-19 11:16)",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "地震: 浦河沖 M5.0 最大震度4 (12/11 21:58・津波なし)",
-        "lat": 41.7,
-        "lng": 142.0,
-        "level": 2,
+        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 43.7,
+        "lng": 147.0
+      },
+      {
+        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 43.7,
+        "lng": 147.0
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "気象庁注意報: 北海道石狩・後志 大雪注意報 / 新潟・石川・島根・千葉 強風高波注意報 (12/14)",
-        "lat": 43.0686,
-        "lng": 141.3507,
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=warning"
+        "title": "地震: 国内震源域 M 最大震度5+ (2026-12-18 21:55)",
+        "level": 6,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "火山警報: 桜島 火口周辺警報(噴火警戒レベル3)継続 / 霧島山新燃岳・阿蘇山 レベル2",
-        "lat": 31.5858,
-        "lng": 130.6572,
+        "title": "【山口県気象警報・注意報】西部、東部、北部では、強風に注意してください。西部、北部では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "山口",
+        "lat": 34.1859,
+        "lng": 131.4714
+      },
+      {
+        "title": "【山口県暴風（雪）警報・注意報】西部、東部、北部では、強風に注意してください。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=volcano"
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "山口",
+        "lat": 34.1859,
+        "lng": 131.4714
+      },
+      {
+        "title": "【沖縄本島地方気象警報・注意報】本島中南部、本島北部では、低い土地の浸水に警戒してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "沖縄",
+        "lat": 26.2124,
+        "lng": 127.6809
+      },
+      {
+        "title": "【沖縄本島地方土砂災害警報・注意報】本島中南部、本島北部では、土砂災害に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "沖縄",
+        "lat": 26.2124,
+        "lng": 127.6809
+      },
+      {
+        "title": "【長崎県気象警報・注意報】長崎県では、強風に注意してください。北部、壱岐・対馬、五島では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長崎",
+        "lat": 32.7448,
+        "lng": 129.8737
+      },
+      {
+        "title": "【長崎県暴風（雪）警報・注意報】長崎県では、強風に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長崎",
+        "lat": 32.7448,
+        "lng": 129.8737
+      }
+    ],
+    "hotelClosures": [
+      {
+        "id": "closure_kumamoto_yatsushiro_2026",
+        "area": "熊本県八代・県南周辺",
+        "lat": 32.507,
+        "lng": 130.601,
+        "radiusKm": 35,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "一部営業休止・供給減",
+        "note": "令和8年熊本地震に伴う一部宿泊施設の休止・修繕により残存施設へ復旧需要が集中",
+        "sourceUrl": "https://www.bousai.go.jp/updates/r8kumamoto_jishin/status/pdf/r8kumamoto_jishin_20261005.pdf"
+      },
+      {
+        "id": "closure_ishikawa_noto_wakura_2024",
+        "area": "石川県七尾・和倉温泉・能登周辺",
+        "lat": 37.09,
+        "lng": 136.915,
+        "radiusKm": 35,
+        "scoreBoost": 8,
+        "surgePct": 15,
+        "status": "一部休業・縮小営業継続",
+        "note": "能登半島地震に伴う旅館等の長期休業・客室縮小により営業中施設へ復興・派遣需要が集中",
+        "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
+      },
+      {
+        "id": "live_発災周辺_6",
+        "area": "発災周辺周辺",
+        "lat": 43.7,
+        "lng": 147.0,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
+        "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "id": "live_山口_7",
+        "area": "山口周辺",
+        "lat": 34.1859,
+        "lng": 131.4714,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【山口県気象警報・注意報】西部、東部、北部では、強風に注意してください。西部、北部では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_沖縄_7",
+        "area": "沖縄周辺",
+        "lat": 26.2124,
+        "lng": 127.6809,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【沖縄本島地方気象警報・注意報】本島中南部、本島北部では、低い土地の浸水に警戒してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_長崎_7",
+        "area": "長崎周辺",
+        "lat": 32.7448,
+        "lng": 129.8737,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長崎県気象警報・注意報】長崎県では、強風に注意してください。北部、壱岐・対馬、五島では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
     "sourceUrl": "https://www.jma.go.jp/bosai/"
