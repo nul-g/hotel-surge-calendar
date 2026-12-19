@@ -21675,7 +21675,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24824,7 +24824,38 @@
           ...(dPrefName ? [dPrefName] : []),
           ...(DISASTER_PREF_ALIASES[dPrefName] || [])
         ];
-        const dSplit = splitInfraItemsByPoint(dItems, dKeys.length ? dKeys : ['__none__'], q.lat, q.lng);
+        const VOLCANO_CRATER_COORDS = [
+          { names: ['桜島'], lat: 31.5858, lng: 130.6572, craterRadiusKm: 7 },
+          { names: ['新燃岳', 'えびの高原', '霧島'], lat: 31.9097, lng: 130.8639, craterRadiusKm: 7 },
+          { names: ['口永良部'], lat: 30.4436, lng: 130.2175, craterRadiusKm: 7 },
+          { names: ['諏訪之瀬'], lat: 29.6378, lng: 129.7147, craterRadiusKm: 7 },
+          { names: ['阿蘇'], lat: 32.8842, lng: 131.1040, craterRadiusKm: 7 },
+          { names: ['浅間山'], lat: 36.4061, lng: 138.5233, craterRadiusKm: 7 },
+          { names: ['御嶽山'], lat: 35.8928, lng: 137.4803, craterRadiusKm: 7 },
+          { names: ['草津白根'], lat: 36.6431, lng: 138.5364, craterRadiusKm: 7 },
+          { names: ['焼岳'], lat: 36.2269, lng: 137.5869, craterRadiusKm: 7 },
+          { names: ['十勝岳'], lat: 43.4178, lng: 142.6861, craterRadiusKm: 7 },
+          { names: ['有珠山'], lat: 42.5419, lng: 140.8400, craterRadiusKm: 7 },
+          { names: ['樽前山'], lat: 42.6906, lng: 141.3761, craterRadiusKm: 7 },
+          { names: ['雌阿寒岳'], lat: 43.3867, lng: 144.0103, craterRadiusKm: 7 },
+          { names: ['蔵王'], lat: 38.1444, lng: 140.4408, craterRadiusKm: 7 }
+        ];
+        const filteredDisasterItems = dItems.filter(it => {
+          const title = String(it && it.title || '');
+          const isCraterOnly = title.includes('火口周辺警報') &&
+            !/(レベル[45４５]|避難|居住地域|特別警報|大規模噴火)/.test(title);
+          if (!isCraterOnly) return true;
+          const hasCoord = Number.isFinite(it.lat) && Number.isFinite(it.lng);
+          if (hasCoord) {
+            return haversineKm(q.lat, q.lng, it.lat, it.lng) <= 7;
+          }
+          const hitV = VOLCANO_CRATER_COORDS.find(v => v.names.some(n => title.includes(n)));
+          if (hitV) {
+            return haversineKm(q.lat, q.lng, hitV.lat, hitV.lng) <= hitV.craterRadiusKm;
+          }
+          return true;
+        });
+        const dSplit = splitInfraItemsByPoint(filteredDisasterItems, dKeys.length ? dKeys : ['__none__'], q.lat, q.lng);
         let disasterBadgeHtml = '';
         if (dRank !== null) {
           const rankToneCls = dRank >= 7
