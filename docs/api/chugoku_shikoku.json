@@ -2187,25 +2187,5 @@
     "statusNote": "例年実績に基づく翌年自動繰越（公式発表時に自動更新）",
     "hasTrafficRestriction": true,
     "status": "scheduled"
-  },
-  {
-    "id": "nat_hiroshima_mens_ekiden_2027_yr2028",
-    "title": "天皇盃 第32回全国都道府県対抗男子駅伝競走大会（ひろしま男子駅伝）",
-    "venue": "平和記念公園前（広島市中区）発着〜宮島街道",
-    "lat": 34.3955,
-    "lng": 132.4536,
-    "startDate": "2028-01-23",
-    "endDate": "2028-01-23",
-    "scale": 30000,
-    "awayRate": 0.55,
-    "isWideArea": true,
-    "earlyStart": false,
-    "hasTrafficRestriction": true,
-    "trafficNote": "47都道府県代表選手団・応援団の広島市内宿泊および平和大通り・宮島街道交通規制",
-    "time": "12:30-",
-    "status": "scheduled",
-    "statusNote": "公式発表済（2027年1月24日）",
-    "category": "駅伝",
-    "sourceUrl": "https://www.hiroshima-ekiden.com/about/"
   }
 ]
