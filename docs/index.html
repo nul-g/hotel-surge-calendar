@@ -336,7 +336,9 @@
         </div>
 
         <div class="space-y-1.5">
-          <div id="region-tabs" class="flex items-center gap-1 overflow-x-auto pb-0.5" role="tablist" aria-label="エリア移動">
+          <div class="flex items-center gap-1">
+            <button type="button" id="region-scroll-left" aria-label="左へスクロール" class="shrink-0 w-6 h-6 rounded-md border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center transition-opacity opacity-30 pointer-events-none">&laquo;</button>
+            <div id="region-tabs" class="flex-1 min-w-0 flex items-center gap-1 overflow-x-auto pb-0.5" role="tablist" aria-label="エリア移動">
             <button type="button" data-region="北海道" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北海道</button>
             <button type="button" data-region="北東北" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">北東北</button>
             <button type="button" data-region="南東北" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">南東北</button>
@@ -350,6 +352,8 @@
             <button type="button" data-region="四国" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">四国</button>
             <button type="button" data-region="九州" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">九州</button>
             <button type="button" data-region="沖縄" class="region-tab-btn shrink-0 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 text-[11px] font-medium transition-colors">沖縄</button>
+            </div>
+            <button type="button" id="region-scroll-right" aria-label="右へスクロール" class="shrink-0 w-6 h-6 rounded-md border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center transition-opacity">&raquo;</button>
           </div>
           <form id="place-search-form" class="flex items-center gap-1.5" autocomplete="off">
             <input id="place-search-input" type="search" placeholder="場所・駅名・市区町村・会場名で検索 (例: 府中, 博多, 東京ドーム)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500">
@@ -372,7 +376,7 @@
           </div>
           <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
             <div class="flex justify-between text-slate-500">
-              <label for="radius-range">検索半径</label>
+              <label for="radius-range">ホテル検索半径</label>
               <span id="radius-label" class="font-semibold text-slate-800">6 km</span>
             </div>
             <input id="radius-range" type="range" min="1" max="10" step="1" value="6" class="w-full mt-1.5 accent-blue-600">
@@ -21675,7 +21679,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -26233,6 +26237,29 @@
         }
       });
     }
+
+        (function initRegionTabScrollArrows() {
+      const strip = document.getElementById('region-tabs');
+      const btnL = document.getElementById('region-scroll-left');
+      const btnR = document.getElementById('region-scroll-right');
+      if (!strip || !btnL || !btnR) return;
+      const updateArrows = () => {
+        const canLeft = strip.scrollLeft > 2;
+        const canRight = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2;
+        const isOverflowing = strip.scrollWidth > strip.clientWidth + 2;
+        btnL.classList.toggle('hidden', !isOverflowing);
+        btnR.classList.toggle('hidden', !isOverflowing);
+        btnL.classList.toggle('opacity-30', !canLeft);
+        btnL.classList.toggle('pointer-events-none', !canLeft);
+        btnR.classList.toggle('opacity-30', !canRight);
+        btnR.classList.toggle('pointer-events-none', !canRight);
+      };
+      btnL.addEventListener('click', () => strip.scrollBy({ left: -160, behavior: 'smooth' }));
+      btnR.addEventListener('click', () => strip.scrollBy({ left: 160, behavior: 'smooth' }));
+      strip.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      requestAnimationFrame(updateArrows);
+    })();
 
     document.querySelectorAll('.region-tab-btn').forEach(tabBtn => {
       tabBtn.addEventListener('click', () => {
