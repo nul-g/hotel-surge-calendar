@@ -21675,7 +21675,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -23715,7 +23715,7 @@
             const dPct = peakExt.disasterSurgePct !== 0
               ? ` (${peakExt.disasterSurgePct > 0 ? '+' : ''}${peakExt.disasterSurgePct}%)`
               : '';
-            parts.unshift(`実災害ランク: ${peakExt.disasterRank}/10(${peakExt.disasterLabel})${dPct}`);
+            parts.unshift(`実災害ランク: 10点中 >${peakExt.disasterRank}点(${peakExt.disasterLabel})${dPct}`);
           }
           if (peakExt.weatherLabel) {
             const sign = peakExt.weatherSurgePct >= 0 ? '+' : '';
@@ -24803,7 +24803,7 @@
         cards.unshift({
           key: 'disaster',
           label: dRank !== null
-            ? `災害・インフラ警戒 / 実災害 (ランク ${dRank}/10 · ${ds.label || '平常'})`
+            ? `災害・インフラ警戒 / 実災害 (ランク10点中 >${dRank}点 · ${ds.label || '平常'})`
             : '災害・インフラ警戒',
           localItems: dSplit.localItems.slice(0, 2),
           nationwideItems: dSplit.nationwideItems.slice(0, 4),
