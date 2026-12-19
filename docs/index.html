@@ -21675,7 +21675,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -24880,7 +24880,7 @@
           const box = document.createElement('div');
           box.className = 'p-2 rounded-lg border border-amber-200 bg-white/80 space-y-1';
           const alertLines = [
-            ...(c.localItems || []).slice(0, 2).map(it => it.title),
+            ...(c.localItems || []).slice(0, 2).map(it => formatSlashDate(it.title)),
             ...(c.localAlerts || []).slice(0, 2).map(ev => {
               const isPost = targetDate === addDays(ev.endDate, 1) && isSevereDisasterPostStay(ev);
               const dateLabel = ev.startDate === ev.endDate ? formatSlashDate(ev.startDate) : `${formatSlashDate(ev.startDate)}〜${formatSlashDate(ev.endDate)}`;
@@ -24921,7 +24921,7 @@
           ferry: { label: '航路', cls: 'bg-teal-100 text-teal-800 border-teal-200' }
         };
         const itemsHtml = nationwideAll.map(it => {
-          const shortTitle = String(it.title || '全国情報');
+          const shortTitle = formatSlashDate(it.title || '全国情報');
           const b = keyBadgeMap[it.key] || { label: '情報', cls: 'bg-rose-100 text-rose-800 border-rose-200' };
           const badge = `<span class="inline-block text-[9px] font-bold px-1 py-0.2 rounded border mr-1 ${b.cls}">${b.label}</span>`;
           return it.url
