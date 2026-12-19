@@ -21679,7 +21679,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -25582,13 +25582,24 @@
       }
       showGeoNotice('');
       showBusyClock('現在地を取得中...');
+      let settled = false;
+      const fallbackTimer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        hideBusyClock();
+        handleLocationFallback(moveOnResult);
+      }, 6500);
       const opts = {
-        enableHighAccuracy: isTouchDevice || isUserTriggered,
-        timeout: 8000,
-        maximumAge: 60000
+        // 起動時は屋内でも高速に測位できるよう高精度をオフにし、手動ボタン押下時のみ高精度を使用
+        enableHighAccuracy: Boolean(isUserTriggered),
+        timeout: 6000,
+        maximumAge: isUserTriggered ? 60000 : 300000
       };
       navigator.geolocation.getCurrentPosition(
         (pos) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(fallbackTimer);
           hideBusyClock();
           myLocation = {
             lat: pos.coords.latitude,
@@ -25601,6 +25612,9 @@
           showLocToast('自分の場所を取得しました', 'success', 2600);
         },
         () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(fallbackTimer);
           hideBusyClock();
           handleLocationFallback(moveOnResult);
         },
