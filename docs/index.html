@@ -21679,7 +21679,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -25575,7 +25575,12 @@
       return null;
     }
 
-    async function handleLocationFallback(moveOnResult) {
+    async function handleLocationFallback(moveOnResult, isUserTriggered = false) {
+      // 自動起動時はプロバイダ中継地（大阪等）への誤ジャンプを防ぐため、初期位置（博多駅周辺）を維持する
+      if (!isUserTriggered) {
+        showLocToast('位置情報を取得できないため、初期位置（博多駅周辺）を表示しています。許可設定または場所検索をご利用ください', 'warn', 3800);
+        return;
+      }
       const ipLoc = await fetchIpFallbackLocation();
       if (ipLoc) {
         myLocation = { lat: ipLoc.lat, lng: ipLoc.lng };
@@ -25591,7 +25596,7 @@
 
     function fetchInitialMyLocation(moveOnResult = true, isUserTriggered = false) {
       if (!('geolocation' in navigator)) {
-        handleLocationFallback(moveOnResult);
+        handleLocationFallback(moveOnResult, isUserTriggered);
         return;
       }
       showGeoNotice('');
@@ -25601,7 +25606,7 @@
         if (settled) return;
         settled = true;
         hideBusyClock();
-        handleLocationFallback(moveOnResult);
+        handleLocationFallback(moveOnResult, isUserTriggered);
       }, 6500);
       const opts = {
         // 起動時は屋内でも高速に測位できるよう高精度をオフにし、手動ボタン押下時のみ高精度を使用
@@ -25630,7 +25635,7 @@
           settled = true;
           clearTimeout(fallbackTimer);
           hideBusyClock();
-          handleLocationFallback(moveOnResult);
+          handleLocationFallback(moveOnResult, isUserTriggered);
         },
         opts
       );
