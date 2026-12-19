@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T06:43:55.553456+00:00",
+  "updatedAt": "2026-12-19T07:44:12.748422+00:00",
   "date": "2026-12-19",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -35,14 +35,14 @@
       "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
     },
     {
-      "title": "東京のすぐ隣で「時間が止まった駅」廃止が決まったJR久留里線の終着・上総亀山駅 - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBZWoteWNOV1N2VlFPTWp2VXdzYmJKeHNmNlA0VS1iaTNTaGpiQlV5ZVhkcVV2OEdlNDItLXlCTGtzMFNCRlVScEhOTVhxVmFsMEdTSEh4ZVVPMm1mYnpN?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 23:00:00 GMT"
-    },
-    {
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
       "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "東京のすぐ隣で「時間が止まった駅」廃止が決まったJR久留里線の終着・上総亀山駅 - ライブドアニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBZWoteWNOV1N2VlFPTWp2VXdzYmJKeHNmNlA0VS1iaTNTaGpiQlV5ZVhkcVV2OEdlNDItLXlCTGtzMFNCRlVScEhOTVhxVmFsMEdTSEh4ZVVPMm1mYnpN?oc=5",
+      "publishedAt": "Fri, 18 Dec 2026 23:00:00 GMT"
     },
     {
       "title": "鉄道遺産を巡る、福知山線廃線敷ハイキング - 山と溪谷オンライン",
