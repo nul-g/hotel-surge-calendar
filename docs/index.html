@@ -21679,7 +21679,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -23869,7 +23869,15 @@
 
           const dExt = de.ext || evaluateExternalFactors(de.dateStr, q.lat, q.lng, de.score);
           const extBox = document.createElement('div');
-          extBox.className = 'text-[11px] text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 space-y-0.5';
+          const sPct = Number(dExt.totalSurgePct || 0);
+          const surgeTone = sPct >= 60
+            ? { box: 'border-rose-300 bg-rose-50', title: 'text-rose-900', pill: 'bg-rose-100 text-rose-800 border-rose-200' }
+            : sPct >= 30
+              ? { box: 'border-amber-300 bg-amber-50', title: 'text-amber-900', pill: 'bg-amber-100 text-amber-900 border-amber-200' }
+              : sPct >= 10
+                ? { box: 'border-blue-200 bg-blue-50', title: 'text-blue-900', pill: 'bg-blue-100 text-blue-800 border-blue-200' }
+                : { box: 'border-emerald-200 bg-emerald-50', title: 'text-emerald-900', pill: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+          extBox.className = `text-[11px] text-slate-700 ${surgeTone.box} px-3 py-2.5 rounded-xl border-2 space-y-1.5 shadow-sm`;
           const ptBase = estimateBaseHotelPrice(q.lat, q.lng);
           const ptEstYen = Math.round(ptBase.priceYen * (1 + dExt.totalSurgePct / 100));
           const ptLive = getLiveRakutenHubSignal(q.lat, q.lng);
@@ -23897,9 +23905,15 @@
             ? ` <span class="text-emerald-700 font-semibold">(楽天実勢¥${ptLive.avgMinCharge.toLocaleString('ja-JP')}${ptLive.deviationPct != null ? ` / 標準比${ptLive.deviationPct >= 0 ? '+' : ''}${ptLive.deviationPct}%` : ''})</span>`
             : '';
           extBox.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-1 font-semibold text-slate-800">
-              <span>想定暴騰率: +${dExt.totalSurgePct}% (×${dExt.multiplier}倍)</span>
-              <span class="text-[10px] font-normal text-slate-500">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.googleHotelsNote ? ` / ${dExt.googleHotelsNote}` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</span>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-xs font-bold ${surgeTone.title}">想定暴騰率:</span>
+                  <span class="text-base sm:text-lg font-extrabold tracking-tight ${surgeTone.title}">+${dExt.totalSurgePct}%</span>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${surgeTone.pill} shrink-0">×${dExt.multiplier}倍</span>
+              </div>
+              <div class="text-[10px] text-slate-600 leading-snug">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.googleHotelsNote ? ` / ${dExt.googleHotelsNote}` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
               <div class="p-1.5 rounded bg-white border border-slate-200">
