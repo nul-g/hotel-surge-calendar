@@ -1987,26 +1987,6 @@
     "statusNote": ""
   },
   {
-    "id": "ev325",
-    "title": "刀剣乱舞 横浜アリーナ公演 (3Days)",
-    "venue": "横浜アリーナ",
-    "lat": 35.5123,
-    "lng": 139.6203,
-    "startDate": "2026-12-16",
-    "endDate": "2026-12-18",
-    "scale": 17000,
-    "awayRate": 0.72,
-    "category": "ライブ",
-    "isWideArea": true,
-    "source": "https://www.yokohama-arena.co.jp/event",
-    "trafficNote": "新横浜・横浜駅・桜木町周辺の宿泊稼働急上昇",
-    "earlyStart": false,
-    "hasTrafficRestriction": false,
-    "time": "",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
     "id": "ev326",
     "title": "UVERworld 横浜アリーナ公演",
     "venue": "横浜アリーナ",
@@ -4983,13 +4963,13 @@
     "sourceUrl": "https://www.jaaf.or.jp/competition/detail/2192/"
   },
   {
-    "id": "jma_extra_122558",
+    "id": "jma_extra_235241",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (東京)",
     "venue": "東京内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.6895,
     "lng": 139.6917,
-    "startDate": "2026-12-18",
-    "endDate": "2026-12-19",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-20",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,

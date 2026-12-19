@@ -1761,26 +1761,6 @@
     "statusNote": ""
   },
   {
-    "id": "all47_cat_66",
-    "title": "春日若宮おん祭",
-    "venue": "春日大社・奈良公園一帯",
-    "lat": 34.6814,
-    "lng": 135.8484,
-    "startDate": "2026-12-15",
-    "endDate": "2026-12-18",
-    "scale": 100000,
-    "awayRate": 0.45,
-    "isWideArea": true,
-    "earlyStart": false,
-    "time": "終日・公式スケジュール参照",
-    "trafficNote": "春日大社・奈良公園一帯周辺で観覧客・参加者による混雑や交通規制・宿泊需要増加が見込まれます。",
-    "category": "祭り",
-    "source": "https://narashikanko.or.jp/feature/onmatsuri",
-    "hasTrafficRestriction": true,
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
     "id": "all47_cat_81",
     "title": "京都マラソン2027",
     "venue": "たけびしスタジアム京都〜平安神宮前",
@@ -3019,13 +2999,13 @@
     "sourceUrl": "https://www.womens-ekiden.jp/"
   },
   {
-    "id": "jma_extra_487478",
+    "id": "jma_extra_444753",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (京都)",
     "venue": "京都内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.0211,
     "lng": 135.7556,
-    "startDate": "2026-12-18",
-    "endDate": "2026-12-19",
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-20",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
