@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:50:00.736930+00:00",
+  "updatedAt": "2026-12-19T02:39:37.214604+00:00",
   "date": "2026-12-19",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -13,11 +13,6 @@
       "title": "1位 寒川で廃線跡や名所巡るフリーウオークイベント 参加特典も（関連画像10枚） - 湘南経済新聞",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE44TjVBNng4VUFkSHdXMHRwWWRmVURKTk1kd2F5YkI1WXBYNDFRSmJVdDM3VXZodGExbXB0bDl1aGdJYUFtMXBabElsV3dOcFBEQUxsRQ?oc=5",
       "publishedAt": "Thu, 17 Dec 2026 01:20:20 GMT"
-    },
-    {
-      "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
-      "publishedAt": "Mon, 14 Dec 2026 04:46:00 GMT"
     },
     {
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
@@ -53,6 +48,11 @@
       "title": "鉄道遺産を巡る、福知山線廃線敷ハイキング - 山と溪谷オンライン",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA0LXhSM3FBMVIxZ0hHVDVMaXc5cXlrclVBSUhKZVhvU28xZjJaQ1NZN25xOVhsYnNRRkJ6MG9Jb1FzczVuYmRQRk9QNHRZQVBodmU2Y1JGaG13TXItdTVwNDRuMm9lbVpQ?oc=5",
       "publishedAt": "Sat, 28 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
+      "publishedAt": "Fri, 11 Dec 2026 10:00:00 GMT"
     }
   ]
 }
