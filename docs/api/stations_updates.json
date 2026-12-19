@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:31:13.425974+00:00",
+  "updatedAt": "2026-12-19T06:43:55.553456+00:00",
   "date": "2026-12-19",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -25,11 +25,6 @@
       "publishedAt": "Wed, 16 Dec 2026 04:01:20 GMT"
     },
     {
-      "title": "東京のすぐ隣で「時間が止まった駅」廃止が決まったJR久留里線の終着・上総亀山駅 - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBZWoteWNOV1N2VlFPTWp2VXdzYmJKeHNmNlA0VS1iaTNTaGpiQlV5ZVhkcVV2OEdlNDItLXlCTGtzMFNCRlVScEhOTVhxVmFsMEdTSEh4ZVVPMm1mYnpN?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 23:00:00 GMT"
-    },
-    {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53d0FfVzh2Q3NNaEN6c3pTOVdXWC1NaDhaNi1EaTJJM3Q0UGtXUWVnamp3MUpHUWRQOUI5Nk1aOXVDQk9NM1MyY0xDVG9QUUU3NWfSAWRBVV95cUxPOWhpblBsWE9xSXA4T2JqRjRzdDYxeWRvLTJ1M0VhdWVwejJBdjYwbnJMWktWZk9abHRFR3NJUXBudHV0bUtiWXd4TXM1UWMwMEVMYnY3amtCSHlTWEVsalZkX01a?oc=5",
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
@@ -38,6 +33,11 @@
       "title": "サイスポ編集部が現地取材！ 台湾の小径車の聖地「パシフィックサイクルズ博物館」と、廃線跡を走る台中「東豊・后豊サイクリングロード」へ - サイクルスポーツ.jp",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrejdqaFRyMlJTQ3B3NnJSNjljem1RWkJTQlREdjVpV0pPX1U5NGpZd2JPeTZZcEpQaUNEcjRadTF3S2hHZ1Vtd19VZm9FRi0tdmdjNGk3bjdMZw?oc=5",
       "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
+    },
+    {
+      "title": "東京のすぐ隣で「時間が止まった駅」廃止が決まったJR久留里線の終着・上総亀山駅 - ライブドアニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBBZWoteWNOV1N2VlFPTWp2VXdzYmJKeHNmNlA0VS1iaTNTaGpiQlV5ZVhkcVV2OEdlNDItLXlCTGtzMFNCRlVScEhOTVhxVmFsMEdTSEh4ZVVPMm1mYnpN?oc=5",
+      "publishedAt": "Fri, 18 Dec 2026 23:00:00 GMT"
     },
     {
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
