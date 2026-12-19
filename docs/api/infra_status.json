@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T02:39:27.051433+00:00",
+  "checkedAt": "2026-12-19T03:36:31.573441+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-19T02:39:36.427176+00:00",
+    "updatedAt": "2026-12-19T03:36:39.188184+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -79,6 +79,22 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【東京都気象警報・注意報】伊豆諸島北部、伊豆諸島南部では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "東京",
+        "lat": 35.6895,
+        "lng": 139.6917
+      },
+      {
+        "title": "【東京都暴風（雪）警報・注意報】注意報を解除します。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "東京",
+        "lat": 35.6895,
+        "lng": 139.6917
+      },
+      {
         "title": "【沖縄本島地方気象警報・注意報】沖縄本島地方では、高波や竜巻などの激しい突風、落雷に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -88,7 +104,7 @@
       },
       {
         "title": "【宮古島地方気象警報・注意報】宮古島地方では、高波や落雷に注意してください。",
-        "level": 2,
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
@@ -98,27 +114,11 @@
       },
       {
         "title": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、強風や高波、落雷に注意してください。",
-        "level": 2,
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "鹿児島",
         "lat": 31.5602,
         "lng": 130.5581
-      },
-      {
-        "title": "【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "熊本",
-        "lat": 32.7898,
-        "lng": 130.7417
-      },
-      {
-        "title": "【長崎県気象警報・注意報】南部、壱岐・対馬では、強風に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "長崎",
-        "lat": 32.7448,
-        "lng": 129.8737
       }
     ],
     "hotelClosures": [
@@ -159,6 +159,18 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "id": "live_東京_7",
+        "area": "東京周辺",
+        "lat": 35.6895,
+        "lng": 139.6917,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【東京都気象警報・注意報】伊豆諸島北部、伊豆諸島南部では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_沖縄_7",
         "area": "沖縄周辺",
         "lat": 26.2124,
@@ -171,27 +183,15 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_熊本_7",
-        "area": "熊本周辺",
-        "lat": 32.7898,
-        "lng": 130.7417,
+        "id": "live_鹿児島_7",
+        "area": "鹿児島周辺",
+        "lat": 31.5602,
+        "lng": 130.5581,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_長崎_7",
-        "area": "長崎周辺",
-        "lat": 32.7448,
-        "lng": 129.8737,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【長崎県気象警報・注意報】南部、壱岐・対馬では、強風に注意してください。",
+        "note": "気象庁警報連動: 【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、強風や高波、落雷に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
