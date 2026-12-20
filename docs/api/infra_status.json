@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T18:43:18.902914+00:00",
+  "checkedAt": "2026-12-20T19:36:46.608962+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-20T18:43:27.419214+00:00",
+    "updatedAt": "2026-12-20T19:36:56.634276+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -79,49 +79,52 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【愛媛県気象警報・注意報】南予では、強風や高波に注意してください。愛媛県では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "愛媛",
-        "lat": 33.8416,
-        "lng": 132.7657
-      },
-      {
-        "title": "【愛媛県暴風（雪）警報・注意報】南予では、強風に注意してください。",
+        "title": "【大分県暴風（雪）警報・注意報】中部、北部、南部では、強風に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "愛媛",
-        "lat": 33.8416,
-        "lng": 132.7657
+        "pref": "大分",
+        "lat": 33.2382,
+        "lng": 131.6126
       },
       {
-        "title": "【愛媛県雷注意報】愛媛県では、急な強い雨や落雷に注意してください。",
+        "title": "【鳥取県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "鳥取",
+        "lat": 35.5039,
+        "lng": 134.2377
+      },
+      {
+        "title": "【島根県気象警報・注意報】島根県では、高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
+      },
+      {
+        "title": "【島根県暴風（雪）警報・注意報】注意報を解除します。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "愛媛",
-        "lat": 33.8416,
-        "lng": 132.7657
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
       },
       {
-        "title": "【群馬県気象警報・注意報】群馬県では、濃霧による視程障害に注意してください。",
-        "level": 7,
+        "title": "【群馬県気象解説情報（大雪）】群馬県では、警報級の大雪となる可能性は低くなりました。",
+        "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "群馬",
         "lat": 36.3912,
         "lng": 139.0609
       },
       {
-        "title": "【群馬県大雪警報・注意報】注意報を解除します。",
-        "level": 4,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "群馬",
-        "lat": 36.3912,
-        "lng": 139.0609
-      },
-      {
-        "title": "【胆振・日高地方気象警報・注意報】注意報を解除します。",
+        "title": "【秋田県気象警報・注意報】秋田県では、濃霧による視程障害に注意してください。",
         "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "秋田",
+        "lat": 39.7186,
+        "lng": 140.1024
       }
     ],
     "hotelClosures": [
@@ -162,27 +165,39 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "id": "live_愛媛_7",
-        "area": "愛媛周辺",
-        "lat": 33.8416,
-        "lng": 132.7657,
+        "id": "live_鳥取_7",
+        "area": "鳥取周辺",
+        "lat": 35.5039,
+        "lng": 134.2377,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【愛媛県気象警報・注意報】南予では、強風や高波に注意してください。愛媛県では、落雷に注意してください。",
+        "note": "気象庁警報連動: 【鳥取県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_群馬_7",
-        "area": "群馬周辺",
-        "lat": 36.3912,
-        "lng": 139.0609,
+        "id": "live_島根_7",
+        "area": "島根周辺",
+        "lat": 35.4723,
+        "lng": 133.0505,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【群馬県気象警報・注意報】群馬県では、濃霧による視程障害に注意してください。",
+        "note": "気象庁警報連動: 【島根県気象警報・注意報】島根県では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_秋田_7",
+        "area": "秋田周辺",
+        "lat": 39.7186,
+        "lng": 140.1024,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【秋田県気象警報・注意報】秋田県では、濃霧による視程障害に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
