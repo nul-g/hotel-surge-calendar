@@ -866,6 +866,7 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
     biz_charges = []
     all_charges = []
     under_10k_biz_count = 0
+    discount_biz_count = 0
     biz_top_hotels = []
     all_top_hotels = []
     for h in hotels:
@@ -878,8 +879,10 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
             all_charges.append(ch_int)
             if not is_non_biz:
                 biz_charges.append(ch_int)
-                if 4500 <= ch_int <= 10000:
+                if 3500 <= ch_int <= 10000:
                     under_10k_biz_count += 1
+                if 3500 <= ch_int <= 6999:
+                    discount_biz_count += 1
         if h_name:
             rec = {
                 "name": h_name,
@@ -899,6 +902,7 @@ def _query_rakuten_vacant(app_id: str, access_key: str, lat: float, lng: float, 
         "sampledCount": len(use_charges),
         "bizCount": len(biz_charges),
         "under10kBizCount": under_10k_biz_count,
+        "discountBizCount": discount_biz_count,
         "minCharge": min(use_charges) if use_charges else None,
         "avgMinCharge": round(sum(use_charges) / len(use_charges)) if use_charges else None,
         "topHotels": top_hotels,
@@ -958,7 +962,7 @@ def _fetch_google_hotels_prices(query_area: str, checkin: str, checkout: str) ->
         except ValueError:
             pass
     if not prices:
-        return {"ok": False, "count": 0, "minYen": None, "medianYen": None, "under10kCount": 0, "url": url}
+        return {"ok": False, "count": 0, "minYen": None, "medianYen": None, "under10kCount": 0, "discountBizCount": 0, "url": url}
     prices.sort()
     mid = len(prices) // 2
     median_yen = prices[mid] if len(prices) % 2 == 1 else round((prices[mid - 1] + prices[mid]) / 2)
@@ -967,7 +971,8 @@ def _fetch_google_hotels_prices(query_area: str, checkin: str, checkout: str) ->
         "count": len(prices),
         "minYen": prices[0],
         "medianYen": median_yen,
-        "under10kCount": sum(1 for p in prices if 4500 <= p <= 10000),
+        "under10kCount": sum(1 for p in prices if 3500 <= p <= 10000),
+        "discountBizCount": sum(1 for p in prices if 3500 <= p <= 6999),
         "url": url,
     }
 
@@ -1144,6 +1149,7 @@ def fetch_google_hotel_snapshots(today_str: str, all_events: list[dict]) -> dict
                 "baselineMedianYen": base_med,
                 "deviationPct": dev_pct,
                 "under10kCount": cur.get("under10kCount", 0),
+                "discountBizCount": cur.get("discountBizCount", 0),
                 "ok": bool(cur.get("ok") and base.get("ok")),
             })
         except Exception as exc:
@@ -1203,6 +1209,7 @@ def fetch_rakuten_hotel_snapshots(today_str: str) -> dict:
                 "deviationPct": dev_pct,
                 "vacantCount": cur.get("vacantCount", 0) if cur else 0,
                 "under10kBizCount": cur.get("under10kBizCount", 0) if cur else 0,
+                "discountBizCount": cur.get("discountBizCount", 0) if cur else 0,
                 "minCharge": cur.get("minCharge") if cur else None,
                 "avgMinCharge": cur_avg,
                 "topHotels": cur.get("topHotels", []) if cur else [],
