@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T01:43:16.387665+00:00",
+  "checkedAt": "2026-12-20T02:36:10.121845+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -11,13 +11,19 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "1件検知",
+    "status": "2件検知",
     "items": [
       {
         "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
         "url": "https://www3.jrhokkaido.co.jp/webunkou/",
         "lat": 43.0686,
         "lng": 141.3507
+      },
+      {
+        "title": "JR四国: 運転見合わせ・区間運休・計画運休の情報あり",
+        "url": "https://www.jr-shikoku.co.jp/info/",
+        "lat": 34.3512,
+        "lng": 134.0465
       }
     ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
@@ -39,7 +45,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-20T01:43:23.816845+00:00",
+    "updatedAt": "2026-12-20T02:36:19.727650+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -79,52 +85,40 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【静岡県気象警報・注意報】中部、伊豆、西部では、強風や高波に注意してください。伊豆、東部では、大雪や電線等への着雪に注意してくだ",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "静岡",
-        "lat": 34.9769,
-        "lng": 138.3831
+        "title": "【石狩・空知・後志地方気象警報・注意報】石狩・空知・後志地方では、高波やなだれに注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【静岡県暴風（雪）警報・注意報】中部、伊豆、西部では、強風に注意してください。",
+        "title": "【石狩・空知・後志地方暴風（雪）警報・注意報】注意報を解除します。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "静岡",
-        "lat": 34.9769,
-        "lng": 138.3831
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【静岡県大雪警報・注意報】伊豆、東部では、大雪に注意してください。",
+        "title": "【石狩・空知・後志地方大雪警報・注意報】注意報を解除します。",
+        "level": 4,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【山梨県気象警報・注意報】山梨県では、大雪や電線等への着雪に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "山梨",
+        "lat": 35.6642,
+        "lng": 138.5684
+      },
+      {
+        "title": "【山梨県大雪警報・注意報】山梨県では、大雪に注意してください。",
         "level": 4,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "静岡",
-        "lat": 34.9769,
-        "lng": 138.3831
+        "pref": "山梨",
+        "lat": 35.6642,
+        "lng": 138.5684
       },
       {
-        "title": "【鹿児島県（奄美地方を除く）気象警報・注意報】薩摩、大隅、種子島・屋久島地方では、強風や高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鹿児島",
-        "lat": 31.5602,
-        "lng": 130.5581
-      },
-      {
-        "title": "【鹿児島県（奄美地方を除く）暴風（雪）警報・注意報】薩摩、大隅、種子島・屋久島地方では、強風に注意してください。",
+        "title": "【大東島地方気象警報・注意報】大東島地方では、強風や高波、竜巻などの激しい突風、落雷に注意してください。",
         "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鹿児島",
-        "lat": 31.5602,
-        "lng": 130.5581
-      },
-      {
-        "title": "【富山県気象警報・注意報】富山県では、強風や高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "富山",
-        "lat": 36.6953,
-        "lng": 137.2113
+        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "hotelClosures": [
@@ -163,30 +157,6 @@
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
-      },
-      {
-        "id": "live_鹿児島_7",
-        "area": "鹿児島周辺",
-        "lat": 31.5602,
-        "lng": 130.5581,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【鹿児島県（奄美地方を除く）気象警報・注意報】薩摩、大隅、種子島・屋久島地方では、強風や高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_富山_7",
-        "area": "富山周辺",
-        "lat": 36.6953,
-        "lng": 137.2113,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【富山県気象警報・注意報】富山県では、強風や高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
     "sourceUrl": "https://www.jma.go.jp/bosai/"
