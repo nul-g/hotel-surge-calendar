@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T03:36:37.571608+00:00",
+  "checkedAt": "2026-12-20T04:36:17.590073+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -45,7 +45,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-20T03:36:47.189965+00:00",
+    "updatedAt": "2026-12-20T04:36:24.366589+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -85,8 +85,40 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【鳥取県気象警報・注意報】鳥取県では、強風や高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "鳥取",
+        "lat": 35.5039,
+        "lng": 134.2377
+      },
+      {
+        "title": "【島根県気象警報・注意報】島根県では、強風や高波に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
+      },
+      {
+        "title": "【埼玉県気象警報・注意報】秩父地方では、大雪や濃霧による視程障害、電線等への着雪に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "埼玉",
+        "lat": 35.8574,
+        "lng": 139.6489
+      },
+      {
+        "title": "【埼玉県大雪警報・注意報】秩父地方では、大雪に注意してください。",
+        "level": 4,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "埼玉",
+        "lat": 35.8574,
+        "lng": 139.6489
+      },
+      {
         "title": "【長野県気象警報・注意報】中部では、大雪に警戒してください。",
-        "level": 2,
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "長野",
         "lat": 36.6513,
@@ -99,26 +131,6 @@
         "pref": "長野",
         "lat": 36.6513,
         "lng": 138.181
-      },
-      {
-        "title": "【釧路・根室地方気象警報・注意報】根室地方では、強風や高波、着氷に注意してください。釧路・根室地方では、低温に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【釧路・根室地方暴風（雪）警報・注意報】根室地方では、強風に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【石狩・空知・後志地方気象警報・注意報】石狩・空知・後志地方では、高波やなだれに注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【石狩・空知・後志地方暴風（雪）警報・注意報】注意報を解除します。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/"
       }
     ],
     "hotelClosures": [
@@ -157,6 +169,54 @@
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "id": "live_鳥取_7",
+        "area": "鳥取周辺",
+        "lat": 35.5039,
+        "lng": 134.2377,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【鳥取県気象警報・注意報】鳥取県では、強風や高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_島根_7",
+        "area": "島根周辺",
+        "lat": 35.4723,
+        "lng": 133.0505,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【島根県気象警報・注意報】島根県では、強風や高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_埼玉_7",
+        "area": "埼玉周辺",
+        "lat": 35.8574,
+        "lng": 139.6489,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【埼玉県気象警報・注意報】秩父地方では、大雪や濃霧による視程障害、電線等への着雪に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】中部では、大雪に警戒してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
     "sourceUrl": "https://www.jma.go.jp/bosai/"
