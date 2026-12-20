@@ -2584,7 +2584,26 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_829883",
+    "id": "jma_extra_572461",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福島)",
+    "venue": "福島内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 37.7503,
+    "lng": 140.4676,
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-21",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_485004",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -2603,7 +2622,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_422014",
+    "id": "rail_disrupt_436505",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2623,7 +2642,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_277259",
+    "id": "ferry_disrupt_229996",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
