@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T05:31:20.266083+00:00",
+  "checkedAt": "2026-12-20T06:44:59.406649+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -11,19 +11,13 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "2件検知",
+    "status": "1件検知",
     "items": [
       {
         "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
         "url": "https://www3.jrhokkaido.co.jp/webunkou/",
         "lat": 43.0686,
         "lng": 141.3507
-      },
-      {
-        "title": "JR四国: 運転見合わせ・区間運休・計画運休の情報あり",
-        "url": "https://www.jr-shikoku.co.jp/info/",
-        "lat": 34.3512,
-        "lng": 134.0465
       }
     ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
@@ -45,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-20T05:31:28.162914+00:00",
+    "updatedAt": "2026-12-20T06:45:09.207375+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -85,52 +79,52 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【群馬県気象警報・注意報】群馬県では、大雪や濃霧による視程障害、電線等への着雪に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "群馬",
-        "lat": 36.3912,
-        "lng": 139.0609
-      },
-      {
-        "title": "【群馬県大雪警報・注意報】群馬県では、大雪に注意してください。",
-        "level": 4,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "群馬",
-        "lat": 36.3912,
-        "lng": 139.0609
-      },
-      {
-        "title": "【長崎県気象警報・注意報】長崎県では、強風に注意してください。北部、壱岐・対馬、五島では、高波に注意してください。壱岐・対馬では",
+        "title": "【島根県気象警報・注意報】島根県では、強風や高波に注意してください。西部では、落雷に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "長崎",
-        "lat": 32.7448,
-        "lng": 129.8737
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
       },
       {
-        "title": "【佐賀県気象警報・注意報】佐賀県では、強風に注意してください。北部では、高波に注意してください。",
+        "title": "【島根県暴風（雪）警報・注意報】島根県では、強風に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
+      },
+      {
+        "title": "【島根県雷注意報】西部では、急な強い雨や落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "島根",
+        "lat": 35.4723,
+        "lng": 133.0505
+      },
+      {
+        "title": "【和歌山県気象警報・注意報】南部では、高波に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "佐賀",
-        "lat": 33.2494,
-        "lng": 130.2988
+        "pref": "和歌山",
+        "lat": 34.226,
+        "lng": 135.1675
       },
       {
-        "title": "【佐賀県暴風（雪）警報・注意報】佐賀県では、強風に注意してください。",
-        "level": 2,
+        "title": "【鳥取県気象警報・注意報】鳥取県では、強風や高波に注意してください。",
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "佐賀",
-        "lat": 33.2494,
-        "lng": 130.2988
+        "pref": "鳥取",
+        "lat": 35.5039,
+        "lng": 134.2377
       },
       {
-        "title": "【長崎県暴風（雪）警報・注意報】長崎県では、強風に注意してください。",
-        "level": 2,
+        "title": "【岩手県気象警報・注意報】沿岸南部では、空気の乾燥した状態が続くため、火の取り扱いに注意してください。内陸、沿岸北部では、低温に",
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "長崎",
-        "lat": 32.7448,
-        "lng": 129.8737
+        "pref": "岩手",
+        "lat": 39.7036,
+        "lng": 141.1527
       }
     ],
     "hotelClosures": [
@@ -171,27 +165,51 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "id": "live_長崎_7",
-        "area": "長崎周辺",
-        "lat": 32.7448,
-        "lng": 129.8737,
+        "id": "live_島根_7",
+        "area": "島根周辺",
+        "lat": 35.4723,
+        "lng": 133.0505,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【長崎県気象警報・注意報】長崎県では、強風に注意してください。北部、壱岐・対馬、五島では、高波に注意してください。壱岐・対馬では",
+        "note": "気象庁警報連動: 【島根県気象警報・注意報】島根県では、強風や高波に注意してください。西部では、落雷に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_佐賀_7",
-        "area": "佐賀周辺",
-        "lat": 33.2494,
-        "lng": 130.2988,
+        "id": "live_和歌山_7",
+        "area": "和歌山周辺",
+        "lat": 34.226,
+        "lng": 135.1675,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【佐賀県気象警報・注意報】佐賀県では、強風に注意してください。北部では、高波に注意してください。",
+        "note": "気象庁警報連動: 【和歌山県気象警報・注意報】南部では、高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_鳥取_7",
+        "area": "鳥取周辺",
+        "lat": 35.5039,
+        "lng": 134.2377,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【鳥取県気象警報・注意報】鳥取県では、強風や高波に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_岩手_7",
+        "area": "岩手周辺",
+        "lat": 39.7036,
+        "lng": 141.1527,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【岩手県気象警報・注意報】沿岸南部では、空気の乾燥した状態が続くため、火の取り扱いに注意してください。内陸、沿岸北部では、低温に",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
