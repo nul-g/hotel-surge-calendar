@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-19T23:24:20.204684+00:00",
+  "checkedAt": "2026-12-20T00:42:31.204325+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-19T23:24:26.616868+00:00",
+    "updatedAt": "2026-12-20T00:42:40.671699+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -79,6 +79,22 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【長野県気象警報・注意報】中部、南部では、大雪や電線等への着雪に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
+        "title": "【長野県大雪警報・注意報】中部、南部では、大雪に注意してください。",
+        "level": 4,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
         "title": "【新潟県気象警報・注意報】下越、上越、佐渡では、高波に注意してください。下越、中越、上越では、濃霧による視程障害に注意してくださ",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -109,22 +125,6 @@
         "pref": "鹿児島",
         "lat": 31.5602,
         "lng": 130.5581
-      },
-      {
-        "title": "【大分県気象警報・注意報】南部では、強風に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
-        "title": "【大分県暴風（雪）警報・注意報】南部では、強風に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
       }
     ],
     "hotelClosures": [
@@ -165,6 +165,18 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】中部、南部では、大雪や電線等への着雪に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_新潟_7",
         "area": "新潟周辺",
         "lat": 37.9026,
@@ -186,18 +198,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、土砂災害や強風、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_大分_7",
-        "area": "大分周辺",
-        "lat": 33.2382,
-        "lng": 131.6126,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【大分県気象警報・注意報】南部では、強風に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
