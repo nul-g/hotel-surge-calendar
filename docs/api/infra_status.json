@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T03:51:24.080509+00:00",
+  "checkedAt": "2026-12-21T04:55:42.655161+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -32,7 +32,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "5+",
-    "updatedAt": "2026-12-21T03:51:31.641625+00:00",
+    "updatedAt": "2026-12-21T04:55:52.072104+00:00",
     "summary": "地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16) / 地震: 国内震源域 M 最大震度3 (2026-12-19 11:16) / 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
     "activeItems": [
       {
@@ -72,8 +72,40 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【熊本県気象警報・注意報】熊本、天草・芦北地方では、強風に注意してください。天草・芦北地方では、高波に注意してください。熊本県で",
+        "title": "【神奈川県気象警報・注意報】注意報を解除します。",
         "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "神奈川",
+        "lat": 35.4478,
+        "lng": 139.6425
+      },
+      {
+        "title": "【神奈川県暴風（雪）警報・注意報】注意報を解除します。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "神奈川",
+        "lat": 35.4478,
+        "lng": 139.6425
+      },
+      {
+        "title": "【長崎県気象警報・注意報】長崎県では、強風や高波、竜巻などの激しい突風、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長崎",
+        "lat": 32.7448,
+        "lng": 129.8737
+      },
+      {
+        "title": "【長崎県暴風（雪）警報・注意報】長崎県では、強風に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長崎",
+        "lat": 32.7448,
+        "lng": 129.8737
+      },
+      {
+        "title": "【熊本県気象警報・注意報】熊本、天草・芦北地方では、強風に注意してください。天草・芦北地方では、高波に注意してください。熊本県で",
+        "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "熊本",
         "lat": 32.7898,
@@ -86,35 +118,6 @@
         "pref": "熊本",
         "lat": 32.7898,
         "lng": 130.7417
-      },
-      {
-        "title": "【胆振・日高地方気象警報・注意報】日高地方では、空気の乾燥した状態が続くため、火の取り扱いに注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【高知県気象警報・注意報】東部では、高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "高知",
-        "lat": 33.5597,
-        "lng": 133.5311
-      },
-      {
-        "title": "【新潟県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "新潟",
-        "lat": 37.9026,
-        "lng": 139.0236
-      },
-      {
-        "title": "【静岡県気象警報・注意報】伊豆では、高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "静岡",
-        "lat": 34.9769,
-        "lng": 138.3831
       }
     ],
     "hotelClosures": [
@@ -155,51 +158,15 @@
         "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "id": "live_熊本_7",
-        "area": "熊本周辺",
-        "lat": 32.7898,
-        "lng": 130.7417,
+        "id": "live_神奈川_7",
+        "area": "神奈川周辺",
+        "lat": 35.4478,
+        "lng": 139.6425,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【熊本県気象警報・注意報】熊本、天草・芦北地方では、強風に注意してください。天草・芦北地方では、高波に注意してください。熊本県で",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_高知_7",
-        "area": "高知周辺",
-        "lat": 33.5597,
-        "lng": 133.5311,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【高知県気象警報・注意報】東部では、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_新潟_7",
-        "area": "新潟周辺",
-        "lat": 37.9026,
-        "lng": 139.0236,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【新潟県気象警報・注意報】注意報を解除します。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_静岡_7",
-        "area": "静岡周辺",
-        "lat": 34.9769,
-        "lng": 138.3831,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【静岡県気象警報・注意報】伊豆では、高波に注意してください。",
+        "note": "気象庁警報連動: 【神奈川県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
