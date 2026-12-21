@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T21:36:32.283260+00:00",
+  "checkedAt": "2026-12-21T22:36:37.559088+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -32,7 +32,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-21T21:36:41.616014+00:00",
+    "updatedAt": "2026-12-21T22:36:45.298373+00:00",
     "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16)",
     "activeItems": [
       {
@@ -60,6 +60,38 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【佐賀県気象警報・注意報】佐賀県では、濃霧による視程障害に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "佐賀",
+        "lat": 33.2494,
+        "lng": 130.2988
+      },
+      {
+        "title": "【長野県気象警報・注意報】北部、中部では、濃霧による視程障害に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
+        "title": "【奈良県気象警報・注意報】奈良県では、濃霧による視程障害に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "奈良",
+        "lat": 34.6853,
+        "lng": 135.8327
+      },
+      {
+        "title": "【滋賀県気象警報・注意報】南部では、濃霧による視程障害に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "滋賀",
+        "lat": 35.0045,
+        "lng": 135.8686
+      },
+      {
         "title": "【山形県気象警報・注意報】庄内では、落雷に注意してください。村山、置賜、最上では、濃霧による視程障害に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
@@ -84,38 +116,6 @@
         "title": "【八重山地方気象警報・注意報】八重山地方では、高波に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【鹿児島県（奄美地方を除く）気象警報・注意報】薩摩地方では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鹿児島",
-        "lat": 31.5602,
-        "lng": 130.5581
-      },
-      {
-        "title": "【熊本県気象警報・注意報】熊本県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "熊本",
-        "lat": 32.7898,
-        "lng": 130.7417
-      },
-      {
-        "title": "【大分県気象警報・注意報】大分県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
-        "title": "【佐賀県気象警報・注意報】北部では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "佐賀",
-        "lat": 33.2494,
-        "lng": 130.2988
       }
     ],
     "hotelClosures": [
@@ -144,42 +144,6 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
-        "id": "live_鹿児島_7",
-        "area": "鹿児島周辺",
-        "lat": 31.5602,
-        "lng": 130.5581,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【鹿児島県（奄美地方を除く）気象警報・注意報】薩摩地方では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_熊本_7",
-        "area": "熊本周辺",
-        "lat": 32.7898,
-        "lng": 130.7417,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【熊本県気象警報・注意報】熊本県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_大分_7",
-        "area": "大分周辺",
-        "lat": 33.2382,
-        "lng": 131.6126,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【大分県気象警報・注意報】大分県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
         "id": "live_佐賀_7",
         "area": "佐賀周辺",
         "lat": 33.2494,
@@ -188,7 +152,43 @@
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【佐賀県気象警報・注意報】北部では、濃霧による視程障害に注意してください。",
+        "note": "気象庁警報連動: 【佐賀県気象警報・注意報】佐賀県では、濃霧による視程障害に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】北部、中部では、濃霧による視程障害に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_奈良_7",
+        "area": "奈良周辺",
+        "lat": 34.6853,
+        "lng": 135.8327,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【奈良県気象警報・注意報】奈良県では、濃霧による視程障害に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_滋賀_7",
+        "area": "滋賀周辺",
+        "lat": 35.0045,
+        "lng": 135.8686,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【滋賀県気象警報・注意報】南部では、濃霧による視程障害に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
