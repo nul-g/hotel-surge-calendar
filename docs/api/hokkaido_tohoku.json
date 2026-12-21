@@ -2705,26 +2705,7 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_quake_20261218215508",
-    "title": "【災害・インフラ警戒】地震情報 (北海道東方沖・最大震度5+)",
-    "venue": "北海道東方沖および周辺新幹線・高速道路沿線",
-    "lat": 43.7,
-    "lng": 147.0,
-    "startDate": "2026-12-21",
-    "endDate": "2026-12-23",
-    "scale": 80000,
-    "awayRate": 0.85,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (インフラ停止・復旧警戒)",
-    "trafficNote": "震度5+観測に伴う新幹線・在来線運転見合わせ、高速道路点検通行止め、帰宅困難・復旧関係者によるホテル需要急増警戒",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_570632",
+    "id": "jma_extra_459801",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福島)",
     "venue": "福島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.7503,
@@ -2743,7 +2724,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_21629",
+    "id": "rail_disrupt_992242",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,

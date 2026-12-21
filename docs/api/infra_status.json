@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T12:52:15.003292+00:00",
+  "checkedAt": "2026-12-21T13:56:55.650103+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -31,8 +31,8 @@
     "rank": 7,
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
-    "maxShindo": "5+",
-    "updatedAt": "2026-12-21T12:52:24.024847+00:00",
+    "maxShindo": "3",
+    "updatedAt": "2026-12-21T13:57:04.657706+00:00",
     "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 地震: 福井県嶺北 M4.0 最大震度3 (2026-12-19 11:16)",
     "activeItems": [
       {
@@ -60,18 +60,22 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
-        "level": 6,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
-        "lat": 43.7,
-        "lng": 147.0
+        "title": "【上川・留萌地方気象警報・注意報】上川地方では、大雪やなだれに注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
-        "level": 6,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
-        "lat": 43.7,
-        "lng": 147.0
+        "title": "【上川・留萌地方大雪警報・注意報】上川地方では、大雪に注意してください。",
+        "level": 4,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【長崎県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長崎",
+        "lat": 32.7448,
+        "lng": 129.8737
       },
       {
         "title": "【千葉県気象警報・注意報】北東部、南部では、高波に注意してください。千葉県では、濃霧による視程障害に注意してください。",
@@ -109,14 +113,6 @@
         "pref": "岐阜",
         "lat": 35.3912,
         "lng": 136.7223
-      },
-      {
-        "title": "【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。熊本県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "熊本",
-        "lat": 32.7898,
-        "lng": 130.7417
       }
     ],
     "hotelClosures": [
@@ -145,16 +141,16 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
-        "id": "live_発災周辺_6",
-        "area": "発災周辺周辺",
-        "lat": 43.7,
-        "lng": 147.0,
+        "id": "live_長崎_7",
+        "area": "長崎周辺",
+        "lat": 32.7448,
+        "lng": 129.8737,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 地震: 北海道東方沖 M7.2 最大震度5+ (2026-12-18 21:55)",
-        "sourceUrl": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+        "note": "気象庁警報連動: 【長崎県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
         "id": "live_千葉_7",
@@ -190,18 +186,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【岐阜県気象警報・注意報】飛騨地方では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_熊本_7",
-        "area": "熊本周辺",
-        "lat": 32.7898,
-        "lng": 130.7417,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。熊本県では、濃霧による視程障害に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
