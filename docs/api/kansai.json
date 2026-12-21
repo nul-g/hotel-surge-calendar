@@ -3079,7 +3079,26 @@
     "sourceUrl": "https://www.womens-ekiden.jp/"
   },
   {
-    "id": "jma_extra_699733",
+    "id": "jma_extra_501378",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (京都)",
+    "venue": "京都内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 35.0211,
+    "lng": 135.7556,
+    "startDate": "2026-12-21",
+    "endDate": "2026-12-22",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_307473",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (奈良)",
     "venue": "奈良内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.6853,
@@ -3098,7 +3117,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_813497",
+    "id": "jma_extra_760367",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (滋賀)",
     "venue": "滋賀内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.0045,
@@ -3117,7 +3136,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_935992",
+    "id": "jma_extra_491148",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (和歌山)",
     "venue": "和歌山内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.226,
@@ -3136,30 +3155,11 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_17342",
+    "id": "jma_extra_578296",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (兵庫)",
     "venue": "兵庫内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.6913,
     "lng": 135.183,
-    "startDate": "2026-12-21",
-    "endDate": "2026-12-22",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_729062",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (京都)",
-    "venue": "京都内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 35.0211,
-    "lng": 135.7556,
     "startDate": "2026-12-21",
     "endDate": "2026-12-22",
     "scale": 75000,
