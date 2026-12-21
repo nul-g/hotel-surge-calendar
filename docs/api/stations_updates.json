@@ -1,58 +1,7 @@
 {
-  "updatedAt": "2026-12-21T18:42:22.721698+00:00",
+  "updatedAt": "2026-12-21T19:41:06.864860+00:00",
   "date": "2026-12-21",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
-  "items": [
-    {
-      "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
-      "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
-    },
-    {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
-      "title": "1位 寒川で廃線跡や名所巡るフリーウオークイベント 参加特典も（関連画像10枚） - 湘南経済新聞",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE44TjVBNng4VUFkSHdXMHRwWWRmVURKTk1kd2F5YkI1WXBYNDFRSmJVdDM3VXZodGExbXB0bDl1aGdJYUFtMXBabElsV3dOcFBEQUxsRQ?oc=5",
-      "publishedAt": "Thu, 17 Dec 2026 01:20:20 GMT"
-    },
-    {
-      "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出 岐阜（メ〜テレ（名古屋テレビ）） - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5hSGdzXzZZYTFYS3hBeWF4YTRLcVJKbWhEaWRCTlU3SzhzM3ZpdlkxS2NBOHRMSUFqVDk0WVpLOUNOdWxhMlBVaEw5Z0h6LU95NDN6V1dPVnhiU0lZUkpyWjZfVWNXeTdSU242NmRYMGNDdnBRckdhajBaQkp1RUk?oc=5",
-      "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "【廃線・廃駅めぐり】南海電車・和歌山港線に眠る「旧駅ホーム」と水軒駅跡の全貌 - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pd2xoNXdHaHprbWJndVBTblY3Ty1KY0pMaUtWdWF1TjI3aHc2Mm56MFhtVlpKQ19vRXY5UlRjSTJ0b0NVOGtFcVFaSW8xRFpVZDBiV3VkcXV6V2YtejJN?oc=5",
-      "publishedAt": "Mon, 21 Dec 2026 11:10:00 GMT"
-    },
-    {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
-      "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
-      "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "サイスポ編集部が現地取材！ 台湾の小径車の聖地「パシフィックサイクルズ博物館」と、廃線跡を走る台中「東豊・后豊サイクリングロード」へ - サイクルスポーツ.jp",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrejdqaFRyMlJTQ3B3NnJSNjljem1RWkJTQlREdjVpV0pPX1U5NGpZd2JPeTZZcEpQaUNEcjRadTF3S2hHZ1Vtd19VZm9FRi0tdmdjNGk3bjdMZw?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
-    },
-    {
-      "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
-      "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
-    },
-    {
-      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
-      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
-    }
-  ]
+  "items": []
 }
