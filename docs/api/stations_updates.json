@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:43:04.217965+00:00",
+  "updatedAt": "2026-12-22T19:46:01.632316+00:00",
   "date": "2026-12-22",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -13,11 +13,6 @@
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
       "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
-      "title": "1位 寒川で廃線跡や名所巡るフリーウオークイベント 参加特典も（関連画像10枚） - 湘南経済新聞",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE44TjVBNng4VUFkSHdXMHRwWWRmVURKTk1kd2F5YkI1WXBYNDFRSmJVdDM3VXZodGExbXB0bDl1aGdJYUFtMXBabElsV3dOcFBEQUxsRQ?oc=5",
-      "publishedAt": "Thu, 17 Dec 2026 01:20:20 GMT"
     },
     {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
@@ -40,6 +35,11 @@
       "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
     },
     {
+      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
+      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
+    },
+    {
       "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
       "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
@@ -50,9 +50,9 @@
       "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
-      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
+      "title": "“多摩都市モノレール延伸部まちづくり体験プログラム”｜気球搭乗や廃線跡めぐりで延伸後の未来を体感 - ライブドアニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE81bGFEdlhudjFSVkdBZXg0Tmh4V3hzX2FuaXROb0hDbzhaLVpremhIMUlZemJJaXE3LXdwRG9FWUw4VERscDRETnRXN2pvWkhRVTdxVnB3aHJ5bnRyMV9V?oc=5",
+      "publishedAt": "Mon, 21 Dec 2026 00:29:23 GMT"
     }
   ]
 }
