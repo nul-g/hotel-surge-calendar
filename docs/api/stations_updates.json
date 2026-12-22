@@ -1,18 +1,23 @@
 {
-  "updatedAt": "2026-12-22T22:37:02.104753+00:00",
+  "updatedAt": "2026-12-22T23:31:59.231356+00:00",
   "date": "2026-12-22",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
+    {
+      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
+      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
+    },
     {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
     },
     {
-      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
+      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - 千葉テレビ放送株式会社",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9tYzRERlZ2RmpqZEdkVkpxcGtKTXhacDl2SVhoc3hzaVlGODhHbEdROWtiMlVBUTR1SE1QMlA0bEF4bFRTR1hzcmdqY01QX3NJM0lxYlZ0ZFZRVzV0UDhF?oc=5",
+      "publishedAt": "Tue, 22 Dec 2026 21:56:24 GMT"
     },
     {
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
@@ -30,6 +35,16 @@
       "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
     },
     {
+      "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
+      "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
+      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
+    },
+    {
       "title": "廃線を無人EVで復活？スズキが組む「Glydcar」に座ってみた - Gizmodo",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NdWhQbHpfZGtnY3NKWEY3QkR2NzA5WVlvb29oSlJwUDRLVU9scXEwUUxPU1lPWFBmeHNyM1llYzNOWXg2REh0NFA1NG1nMExJczlKOEt0RW5Eem1mZFc5SVdlWm5PcXJW?oc=5",
       "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
@@ -38,21 +53,6 @@
       "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
       "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
-    },
-    {
-      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
-      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
-      "title": "旧国鉄倉吉廃線跡で枕木の交換作業 - 日本海新聞",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ycHBBQ015Q01mOXdMdlFlbXU2VlE4aTJMMXRXMC15YUtoaDY5ME0waWJfbG16bEU1dFIweU5rNFU1MC1IU2xfcDczZWU2dDR1?oc=5",
-      "publishedAt": "Sun, 29 Nov 2026 06:59:00 GMT"
     }
   ]
 }
