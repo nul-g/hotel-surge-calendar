@@ -2705,7 +2705,26 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_693569",
+    "id": "jma_extra_980996",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (青森)",
+    "venue": "青森内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 40.8244,
+    "lng": 140.74,
+    "startDate": "2026-12-22",
+    "endDate": "2026-12-23",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_798364",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (秋田)",
     "venue": "秋田内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7186,
@@ -2724,7 +2743,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_957153",
+    "id": "jma_extra_259396",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -2743,7 +2762,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_174918",
+    "id": "jma_extra_653075",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福島)",
     "venue": "福島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.7503,
@@ -2762,7 +2781,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_782749",
+    "id": "jma_extra_229991",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山形)",
     "venue": "山形内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2404,
@@ -2781,26 +2800,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_894544",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
-    "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 38.2688,
-    "lng": 140.8721,
-    "startDate": "2026-12-22",
-    "endDate": "2026-12-23",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "rail_disrupt_141263",
+    "id": "rail_disrupt_892483",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
