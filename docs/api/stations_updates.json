@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T20:39:09.186367+00:00",
+  "updatedAt": "2026-12-22T21:30:29.264702+00:00",
   "date": "2026-12-22",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -40,14 +40,14 @@
       "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
       "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
       "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
+    },
+    {
+      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
+      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
     },
     {
       "title": "旧国鉄倉吉廃線跡で枕木の交換作業 - 日本海新聞",
