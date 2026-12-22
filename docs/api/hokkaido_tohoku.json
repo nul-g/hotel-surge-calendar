@@ -2705,7 +2705,26 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_909268",
+    "id": "jma_extra_240740",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
+    "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 38.2688,
+    "lng": 140.8721,
+    "startDate": "2026-12-22",
+    "endDate": "2026-12-23",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_678541",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山形)",
     "venue": "山形内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2404,
@@ -2724,7 +2743,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_83038",
+    "id": "jma_extra_958120",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -2743,7 +2762,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_803763",
+    "id": "jma_extra_663346",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (秋田)",
     "venue": "秋田内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7186,
@@ -2762,7 +2781,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_894064",
+    "id": "jma_extra_584721",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岩手)",
     "venue": "岩手内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7036,
@@ -2781,7 +2800,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_122748",
+    "id": "rail_disrupt_459268",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
