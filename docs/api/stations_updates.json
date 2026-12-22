@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:46:01.632316+00:00",
+  "updatedAt": "2026-12-22T20:39:09.186367+00:00",
   "date": "2026-12-22",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -30,19 +30,9 @@
       "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
       "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
       "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
-      "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
     },
     {
       "title": "廃線を無人EVで復活？スズキが組む「Glydcar」に座ってみた - Gizmodo",
@@ -50,9 +40,19 @@
       "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "“多摩都市モノレール延伸部まちづくり体験プログラム”｜気球搭乗や廃線跡めぐりで延伸後の未来を体感 - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE81bGFEdlhudjFSVkdBZXg0Tmh4V3hzX2FuaXROb0hDbzhaLVpremhIMUlZemJJaXE3LXdwRG9FWUw4VERscDRETnRXN2pvWkhRVTdxVnB3aHJ5bnRyMV9V?oc=5",
-      "publishedAt": "Mon, 21 Dec 2026 00:29:23 GMT"
+      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
+      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
+    },
+    {
+      "title": "ANA777-300退役と室蘭本線栗丘駅廃止に際しての旅の帰り - FlyTeam",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kMFFpZ3JZdnpnUHA0YUxtNjdPOFBsOW84R1VrclZJdUJUUkZuR0podjhuWnJZZklVQWhBOFllUnZBNWRsbDFGUkRyLTA3SlROMXFTbGY5OGdyR2taOTRKT2J5ZHE?oc=5",
+      "publishedAt": "Sun, 20 Dec 2026 08:03:31 GMT"
+    },
+    {
+      "title": "旧国鉄倉吉廃線跡で枕木の交換作業 - 日本海新聞",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ycHBBQ015Q01mOXdMdlFlbXU2VlE4aTJMMXRXMC15YUtoaDY5ME0waWJfbG16bEU1dFIweU5rNFU1MC1IU2xfcDczZWU2dDR1?oc=5",
+      "publishedAt": "Sun, 29 Nov 2026 06:59:00 GMT"
     }
   ]
 }
