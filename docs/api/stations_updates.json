@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:44:17.317690+00:00",
+  "updatedAt": "2026-12-22T16:44:43.398505+00:00",
   "date": "2026-12-22",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -35,11 +35,6 @@
       "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
     },
     {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 (沖縄タイムス) - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNNGJHRHZLNS1TV1JUa2QxV2NfeXpoT1JGMXZHclpDbTN4RlZfQ3cyWjFHblR2R2ZWc3BiSkJ1QkVEdDlIbTJEbWJzc1RYdnZySG41WUg4OWVNNW5Ta2luYzBlTXBZZGZ4TXlIdWJOeGttNnM5ZGZHXzNtczVnT0M3SWtBTTZsMmFWcWhRYmpB?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 04:01:20 GMT"
-    },
-    {
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 47NEWS",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1rNE12QW9HeGlXakg5WVdzSElJajEtNnlFVnZVLXpOQm5iSDgxdWZrelN1WXFLZ0JpWWpKMm9hSHdsM3dJM3ozVnhlWQ?oc=5",
       "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
@@ -53,6 +48,11 @@
       "title": "廃線を無人EVで復活？スズキが組む「Glydcar」に座ってみた - Gizmodo",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NdWhQbHpfZGtnY3NKWEY3QkR2NzA5WVlvb29oSlJwUDRLVU9scXEwUUxPU1lPWFBmeHNyM1llYzNOWXg2REh0NFA1NG1nMExJczlKOEt0RW5Eem1mZFc5SVdlWm5PcXJW?oc=5",
       "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
+      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
     }
   ]
 }
