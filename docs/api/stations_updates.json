@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:48:15.752726+00:00",
+  "updatedAt": "2026-12-23T10:45:06.380840+00:00",
   "date": "2026-12-23",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -25,11 +25,6 @@
       "publishedAt": "Tue, 22 Dec 2026 21:56:24 GMT"
     },
     {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53d0FfVzh2Q3NNaEN6c3pTOVdXWC1NaDhaNi1EaTJJM3Q0UGtXUWVnamp3MUpHUWRQOUI5Nk1aOXVDQk9NM1MyY0xDVG9QUUU3NWfSAWRBVV95cUxPOWhpblBsWE9xSXA4T2JqRjRzdDYxeWRvLTJ1M0VhdWVwejJBdjYwbnJMWktWZk9abHRFR3NJUXBudHV0bUtiWXd4TXM1UWMwMEVMYnY3amtCSHlTWEVsalZkX01a?oc=5",
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
@@ -38,6 +33,11 @@
       "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
       "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
+      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
     },
     {
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
@@ -50,9 +50,9 @@
       "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
     },
     {
-      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
-      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
+      "title": "廃線を無人EVで復活？スズキが組む「Glydcar」に座ってみた - Gizmodo",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NdWhQbHpfZGtnY3NKWEY3QkR2NzA5WVlvb29oSlJwUDRLVU9scXEwUUxPU1lPWFBmeHNyM1llYzNOWXg2REh0NFA1NG1nMExJczlKOEt0RW5Eem1mZFc5SVdlWm5PcXJW?oc=5",
+      "publishedAt": "Thu, 10 Dec 2026 08:00:00 GMT"
     }
   ]
 }
