@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T21:33:26.717594+00:00",
+  "updatedAt": "2026-12-23T22:36:39.017345+00:00",
   "date": "2026-12-23",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -40,11 +40,6 @@
       "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - 千葉テレビ放送株式会社",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9tYzRERlZ2RmpqZEdkVkpxcGtKTXhacDl2SVhoc3hzaVlGODhHbEdROWtiMlVBUTR1SE1QMlA0bEF4bFRTR1hzcmdqY01QX3NJM0lxYlZ0ZFZRVzV0UDhF?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 21:56:24 GMT"
-    },
-    {
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
       "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
@@ -53,6 +48,11 @@
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
       "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
+    },
+    {
+      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - 千葉テレビ放送株式会社",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9tYzRERlZ2RmpqZEdkVkpxcGtKTXhacDl2SVhoc3hzaVlGODhHbEdROWtiMlVBUTR1SE1QMlA0bEF4bFRTR1hzcmdqY01QX3NJM0lxYlZ0ZFZRVzV0UDhF?oc=5",
+      "publishedAt": "Tue, 22 Dec 2026 21:56:24 GMT"
     }
   ]
 }
