@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T23:31:48.557854+00:00",
+  "checkedAt": "2026-12-23T00:50:48.814939+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -11,13 +11,19 @@
     "url": "https://www.ana.co.jp/fs/dom/jp/"
   },
   "rail": {
-    "status": "1件検知",
+    "status": "2件検知",
     "items": [
       {
         "title": "JR北海道: 運転見合わせ・区間運休・計画運休の情報あり",
         "url": "https://www3.jrhokkaido.co.jp/webunkou/",
         "lat": 43.0686,
         "lng": 141.3507
+      },
+      {
+        "title": "JR四国: 運転見合わせ・区間運休・計画運休の情報あり",
+        "url": "https://www.jr-shikoku.co.jp/info/",
+        "lat": 34.3512,
+        "lng": 134.0465
       }
     ],
     "url": "https://traininfo.jr-central.co.jp/shinkansen/pc/ja/index.html"
@@ -32,8 +38,8 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-22T23:31:58.301459+00:00",
-    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【富山県気象警報・注意報】注意報を解除します。",
+    "updatedAt": "2026-12-23T00:50:56.172598+00:00",
+    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【兵庫県気象警報・注意報】注意報を解除します。",
     "activeItems": [
       {
         "title": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54)",
@@ -46,6 +52,46 @@
         "title": "地震: 国内震源域 M 最大震度3 (2026-12-21 15:54)",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "【兵庫県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "兵庫",
+        "lat": 34.6913,
+        "lng": 135.183
+      },
+      {
+        "title": "【秋田県気象警報・注意報】秋田県では、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "秋田",
+        "lat": 39.7186,
+        "lng": 140.1024
+      },
+      {
+        "title": "【秋田県雷・濃霧注意報】秋田県では、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "秋田",
+        "lat": 39.7186,
+        "lng": 140.1024
+      },
+      {
+        "title": "【鹿児島県（奄美地方を除く）気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "鹿児島",
+        "lat": 31.5602,
+        "lng": 130.5581
+      },
+      {
+        "title": "【岐阜県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "岐阜",
+        "lat": 35.3912,
+        "lng": 136.7223
       },
       {
         "title": "【富山県気象警報・注意報】注意報を解除します。",
@@ -81,45 +127,8 @@
       },
       {
         "title": "【大東島地方気象警報・注意報】大東島地方では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【大東島地方雷注意報】大東島地方では、急な強い雨や落雷に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【長野県気象警報・注意報】長野県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "長野",
-        "lat": 36.6513,
-        "lng": 138.181
-      },
-      {
-        "title": "【三重県気象警報・注意報】三重県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "三重",
-        "lat": 34.7303,
-        "lng": 136.5086
-      },
-      {
-        "title": "【東京都気象解説情報（落雷・突風）】伊豆諸島では、２３日夜のはじめ頃から２４日明け方にかけて、大気の状態が非常に不安定となるでし",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "東京",
-        "lat": 35.6895,
-        "lng": 139.6917
-      },
-      {
-        "title": "【沖縄本島地方気象警報・注意報】本島中南部、本島北部では、高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "沖縄",
-        "lat": 26.2124,
-        "lng": 127.6809
       }
     ],
     "hotelClosures": [
@@ -146,6 +155,42 @@
         "status": "一部休業・縮小営業継続",
         "note": "能登半島地震に伴う旅館等の長期休業・客室縮小により営業中施設へ復興・派遣需要が集中",
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
+      },
+      {
+        "id": "live_兵庫_7",
+        "area": "兵庫周辺",
+        "lat": 34.6913,
+        "lng": 135.183,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【兵庫県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_鹿児島_7",
+        "area": "鹿児島周辺",
+        "lat": 31.5602,
+        "lng": 130.5581,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【鹿児島県（奄美地方を除く）気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_岐阜_7",
+        "area": "岐阜周辺",
+        "lat": 35.3912,
+        "lng": 136.7223,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【岐阜県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
         "id": "live_富山_7",
@@ -181,54 +226,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【東京都気象警報・注意報】注意報を解除します。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_兵庫_7",
-        "area": "兵庫周辺",
-        "lat": 34.6913,
-        "lng": 135.183,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【兵庫県気象警報・注意報】兵庫県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_長野_7",
-        "area": "長野周辺",
-        "lat": 36.6513,
-        "lng": 138.181,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【長野県気象警報・注意報】長野県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_三重_7",
-        "area": "三重周辺",
-        "lat": 34.7303,
-        "lng": 136.5086,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【三重県気象警報・注意報】三重県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_沖縄_7",
-        "area": "沖縄周辺",
-        "lat": 26.2124,
-        "lng": 127.6809,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【沖縄本島地方気象警報・注意報】本島中南部、本島北部では、高波に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
