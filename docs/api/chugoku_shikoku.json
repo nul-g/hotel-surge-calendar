@@ -2349,7 +2349,7 @@
     "sourceUrl": "https://www.hiroshima-ekiden.com/about/"
   },
   {
-    "id": "jma_extra_346054",
+    "id": "jma_extra_322444",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岡山)",
     "venue": "岡山内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.6618,
@@ -2368,7 +2368,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_807981",
+    "id": "jma_extra_259874",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (大分)",
     "venue": "大分内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2382,
@@ -2387,7 +2387,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_268133",
+    "id": "jma_extra_942414",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (広島)",
     "venue": "広島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.3966,
@@ -2402,26 +2402,6 @@
     "time": "終日 (計画運休・避難・欠航警戒)",
     "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
     "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "rail_disrupt_19042",
-    "title": "【鉄道運休警戒】JR四国",
-    "venue": "JR四国 主要ターミナル駅周辺",
-    "lat": 34.3512,
-    "lng": 134.0465,
-    "startDate": "2026-12-23",
-    "endDate": "2026-12-24",
-    "scale": 25000,
-    "awayRate": 0.65,
-    "isWideArea": true,
-    "earlyStart": false,
-    "hasTrafficRestriction": true,
-    "time": "終日 (運休・足止め警戒)",
-    "trafficNote": "JR四国公式情報で運転見合わせ・区間運休を検知。主要駅周辺の当日宿泊需要が急増する可能性があります。",
-    "category": "鉄道運休",
-    "source": "https://www.jr-shikoku.co.jp/info/",
     "status": "scheduled",
     "statusNote": ""
   }
