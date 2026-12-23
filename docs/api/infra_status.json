@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T03:46:30.265104+00:00",
+  "checkedAt": "2026-12-23T04:48:11.558785+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -32,8 +32,8 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-23T03:46:37.135849+00:00",
-    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【福島県気象警報・注意報】会津では、濃霧による視程障害に注意してください。",
+    "updatedAt": "2026-12-23T04:48:20.315277+00:00",
+    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【長野県気象警報・注意報】注意報を解除します。",
     "activeItems": [
       {
         "title": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54)",
@@ -46,6 +46,22 @@
         "title": "地震: 国内震源域 M 最大震度3 (2026-12-21 15:54)",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
+      {
+        "title": "【長野県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
+        "title": "【熊本県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "熊本",
+        "lat": 32.7898,
+        "lng": 130.7417
       },
       {
         "title": "【福島県気象警報・注意報】会津では、濃霧による視程障害に注意してください。",
@@ -81,7 +97,7 @@
       },
       {
         "title": "【宮古島地方気象警報・注意報】宮古島地方では、高波や落雷に注意してください。",
-        "level": 2,
+        "level": 7,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
@@ -99,27 +115,11 @@
       },
       {
         "title": "【新潟県気象警報・注意報】下越、佐渡では、落雷に注意してください。",
-        "level": 7,
+        "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "新潟",
         "lat": 37.9026,
         "lng": 139.0236
-      },
-      {
-        "title": "【山形県気象警報・注意報】庄内では、落雷に注意してください。村山、置賜、最上では、濃霧による視程障害に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "山形",
-        "lat": 38.2404,
-        "lng": 140.3636
-      },
-      {
-        "title": "【秋田県気象警報・注意報】秋田県では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
       }
     ],
     "hotelClosures": [
@@ -148,6 +148,30 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_熊本_7",
+        "area": "熊本周辺",
+        "lat": 32.7898,
+        "lng": 130.7417,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【熊本県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_福島_7",
         "area": "福島周辺",
         "lat": 37.7503,
@@ -169,30 +193,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【沖縄本島地方気象警報・注意報】本島中南部、本島北部では、高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_長野_7",
-        "area": "長野周辺",
-        "lat": 36.6513,
-        "lng": 138.181,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【長野県気象警報・注意報】長野県では、濃霧による視程障害に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_新潟_7",
-        "area": "新潟周辺",
-        "lat": 37.9026,
-        "lng": 139.0236,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【新潟県気象警報・注意報】下越、佐渡では、落雷に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
