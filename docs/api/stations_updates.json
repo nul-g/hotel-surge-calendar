@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:39:22.261859+00:00",
+  "updatedAt": "2026-12-23T12:50:30.783316+00:00",
   "date": "2026-12-23",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -8,6 +8,11 @@
       "title": "JR久留里線・廃線区間の代替交通 沿線住民に説明会開催へ 千葉・君津（チバテレ） - Yahoo!ニュース",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9EdGFpb0hMVkExa0JxMkpQRlZ3V2ZmeUpWTG5hUFRVNWtQZ25Td1ZtUXBBT3d2Z2ZHLUlmdmNRNTVsMmVoeFVOYU1CRmFqeDNvRENHUTZZTEVvenBmZjduOUNCajZnV1FjX2Q0Sk5pcHpCa2VkM2Frc1Q1N2Vrc0E?oc=5",
       "publishedAt": "Wed, 23 Dec 2026 08:02:50 GMT"
+    },
+    {
+      "title": "「さらなる駅廃止」JR示す 黄色線区の花咲線・釧網線 第2回ＷＧ - 北海道新聞デジタル",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KRFZ5WGhEZ0E5ZWxwME5hU1lEakFzSWNoUElnWXlvUmZHaDgyMzZTWjhydVVsVU9lZGhEd210MllMSHhJeUtodlhiVDR5SnNscXJyQTdMbGowQQ?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 12:14:14 GMT"
     },
     {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
@@ -48,11 +53,6 @@
       "title": "サイスポ編集部が現地取材！ 台湾の小径車の聖地「パシフィックサイクルズ博物館」と、廃線跡を走る台中「東豊・后豊サイクリングロード」へ - サイクルスポーツ.jp",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrejdqaFRyMlJTQ3B3NnJSNjljem1RWkJTQlREdjVpV0pPX1U5NGpZd2JPeTZZcEpQaUNEcjRadTF3S2hHZ1Vtd19VZm9FRi0tdmdjNGk3bjdMZw?oc=5",
       "publishedAt": "Fri, 18 Dec 2026 02:09:57 GMT"
-    },
-    {
-      "title": "「廃線ウォーク」に国際賞 群馬県内初、安中市観光機構 | 上毛新聞電子版｜群馬県のニュース・スポーツ情報 - 上毛新聞電子版",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBsd3kyNlZHaWZ3cjE3SFRSM0RBYXRWMzY3UlBxeC1TbnZFVTBlUTQxa1R2OHNnQ2hHVjduR0wyWmxfRW9lQlZuOVpBNUFkeWxpRXZ0OTRMMEtVUQ?oc=5",
-      "publishedAt": "Fri, 11 Dec 2026 08:00:00 GMT"
     }
   ]
 }
