@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T00:50:48.814939+00:00",
+  "checkedAt": "2026-12-23T01:56:06.436538+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -38,8 +38,8 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-23T00:50:56.172598+00:00",
-    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【兵庫県気象警報・注意報】注意報を解除します。",
+    "updatedAt": "2026-12-23T01:56:13.170076+00:00",
+    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【佐賀県気象警報・注意報】注意報を解除します。",
     "activeItems": [
       {
         "title": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54)",
@@ -54,81 +54,78 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【兵庫県気象警報・注意報】注意報を解除します。",
+        "title": "【佐賀県気象警報・注意報】注意報を解除します。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "兵庫",
-        "lat": 34.6913,
-        "lng": 135.183
+        "pref": "佐賀",
+        "lat": 33.2494,
+        "lng": 130.2988
       },
       {
-        "title": "【秋田県気象警報・注意報】秋田県では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【秋田県雷・濃霧注意報】秋田県では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【鹿児島県（奄美地方を除く）気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "鹿児島",
-        "lat": 31.5602,
-        "lng": 130.5581
-      },
-      {
-        "title": "【岐阜県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "岐阜",
-        "lat": 35.3912,
-        "lng": 136.7223
-      },
-      {
-        "title": "【富山県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "富山",
-        "lat": 36.6953,
-        "lng": 137.2113
-      },
-      {
-        "title": "【宮崎県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "宮崎",
-        "lat": 31.9111,
-        "lng": 131.4239
-      },
-      {
-        "title": "【東京都気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "東京",
-        "lat": 35.6895,
-        "lng": 139.6917
-      },
-      {
-        "title": "【兵庫県気象警報・注意報】兵庫県では、濃霧による視程障害に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "兵庫",
-        "lat": 34.6913,
-        "lng": 135.183
-      },
-      {
-        "title": "【大東島地方気象警報・注意報】大東島地方では、落雷に注意してください。",
+        "title": "【八重山地方気象警報・注意報】八重山地方では、高波や落雷に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【岡山県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "岡山",
+        "lat": 34.6618,
+        "lng": 133.9344
+      },
+      {
+        "title": "【石川県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "石川",
+        "lat": 36.5947,
+        "lng": 136.6256
+      },
+      {
+        "title": "【三重県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "三重",
+        "lat": 34.7303,
+        "lng": 136.5086
+      },
+      {
+        "title": "【新潟県気象警報・注意報】下越、佐渡では、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "新潟",
+        "lat": 37.9026,
+        "lng": 139.0236
+      },
+      {
+        "title": "【新潟県雷・濃霧注意報】下越、佐渡では、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "新潟",
+        "lat": 37.9026,
+        "lng": 139.0236
+      },
+      {
+        "title": "【宗谷地方気象警報・注意報】宗谷地方では、電線等への着雪に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【大分県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "大分",
+        "lat": 33.2382,
+        "lng": 131.6126
+      },
+      {
+        "title": "【広島県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "広島",
+        "lat": 34.3966,
+        "lng": 132.4596
       }
     ],
     "hotelClosures": [
@@ -157,75 +154,75 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
-        "id": "live_兵庫_7",
-        "area": "兵庫周辺",
-        "lat": 34.6913,
-        "lng": 135.183,
+        "id": "live_佐賀_7",
+        "area": "佐賀周辺",
+        "lat": 33.2494,
+        "lng": 130.2988,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【兵庫県気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【佐賀県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_鹿児島_7",
-        "area": "鹿児島周辺",
-        "lat": 31.5602,
-        "lng": 130.5581,
+        "id": "live_岡山_7",
+        "area": "岡山周辺",
+        "lat": 34.6618,
+        "lng": 133.9344,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【鹿児島県（奄美地方を除く）気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【岡山県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_岐阜_7",
-        "area": "岐阜周辺",
-        "lat": 35.3912,
-        "lng": 136.7223,
+        "id": "live_石川_7",
+        "area": "石川周辺",
+        "lat": 36.5947,
+        "lng": 136.6256,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【岐阜県気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【石川県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_富山_7",
-        "area": "富山周辺",
-        "lat": 36.6953,
-        "lng": 137.2113,
+        "id": "live_三重_7",
+        "area": "三重周辺",
+        "lat": 34.7303,
+        "lng": 136.5086,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【富山県気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【三重県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_宮崎_7",
-        "area": "宮崎周辺",
-        "lat": 31.9111,
-        "lng": 131.4239,
+        "id": "live_大分_7",
+        "area": "大分周辺",
+        "lat": 33.2382,
+        "lng": 131.6126,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【宮崎県気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【大分県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_東京_7",
-        "area": "東京周辺",
-        "lat": 35.6895,
-        "lng": 139.6917,
+        "id": "live_広島_7",
+        "area": "広島周辺",
+        "lat": 34.3966,
+        "lng": 132.4596,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【東京都気象警報・注意報】注意報を解除します。",
+        "note": "気象庁警報連動: 【広島県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
