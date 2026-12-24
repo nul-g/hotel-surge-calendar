@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T14:46:32.903258+00:00",
+  "updatedAt": "2026-12-24T15:43:53.137788+00:00",
   "date": "2026-12-24",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -12,7 +12,7 @@
     {
       "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:04 GMT"
+      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
@@ -45,14 +45,14 @@
       "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
     },
     {
-      "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
-      "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
-    },
-    {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53d0FfVzh2Q3NNaEN6c3pTOVdXWC1NaDhaNi1EaTJJM3Q0UGtXUWVnamp3MUpHUWRQOUI5Nk1aOXVDQk9NM1MyY0xDVG9QUUU3NWfSAWRBVV95cUxPOWhpblBsWE9xSXA4T2JqRjRzdDYxeWRvLTJ1M0VhdWVwejJBdjYwbnJMWktWZk9abHRFR3NJUXBudHV0bUtiWXd4TXM1UWMwMEVMYnY3amtCSHlTWEVsalZkX01a?oc=5",
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
+      "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
     }
   ]
 }
