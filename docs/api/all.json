@@ -19138,7 +19138,64 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_267022",
+    "id": "jma_extra_126850",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (熊本)",
+    "venue": "熊本内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 32.7898,
+    "lng": 130.7417,
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-25",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_695586",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長崎)",
+    "venue": "長崎内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 32.7448,
+    "lng": 129.8737,
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-25",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_776063",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (佐賀)",
+    "venue": "佐賀内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 33.2494,
+    "lng": 130.2988,
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-25",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_617156",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (大分)",
     "venue": "大分内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2382,
@@ -19157,7 +19214,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_516075",
+    "id": "jma_extra_736529",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岩手)",
     "venue": "岩手内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 39.7036,
@@ -19176,7 +19233,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_953702",
+    "id": "jma_extra_703681",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (静岡)",
     "venue": "静岡内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.9769,
@@ -19195,7 +19252,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_375215",
+    "id": "jma_extra_94281",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (三重)",
     "venue": "三重内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.7303,
@@ -19214,7 +19271,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_124536",
+    "id": "jma_extra_468970",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
     "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6513,
@@ -19233,7 +19290,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_532591",
+    "id": "jma_extra_619373",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鹿児島)",
     "venue": "鹿児島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 31.5602,
@@ -19252,7 +19309,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_549283",
+    "id": "jma_extra_433615",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福岡)",
     "venue": "福岡内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.6064,
@@ -19271,7 +19328,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_874418",
+    "id": "jma_extra_188502",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山口)",
     "venue": "山口内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.1859,
@@ -19290,7 +19347,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_93711",
+    "id": "jma_extra_114190",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
     "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2688,
@@ -19309,7 +19366,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_640453",
+    "id": "rail_disrupt_370589",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -19329,7 +19386,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_178810",
+    "id": "ferry_disrupt_597294",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
