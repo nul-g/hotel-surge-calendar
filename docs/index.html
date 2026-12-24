@@ -364,9 +364,7 @@
 
         <div id="map" class="border border-slate-200"></div>
         <div id="gmap" class="hidden border border-slate-200"></div>
-        <div id="gmaps-remaining-bar" class="hidden text-[10px] sm:text-[11px] text-slate-500 text-right whitespace-nowrap overflow-hidden text-ellipsis">
-          Google Maps利用 残り <span id="gmaps-remaining-count" class="font-semibold text-slate-700">10,000</span>/10,000回
-        </div>
+        <div id="gmaps-remaining-bar" class="hidden text-[11px] px-2.5 py-1.5 rounded-lg border"></div>
         <div id="geo-notice" class="hidden text-xs px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"></div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
@@ -21713,7 +21711,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -21792,24 +21790,27 @@
     function updateGmapsStatusUI() {
       const barEl = document.getElementById('gmaps-remaining-bar');
       if (!barEl) return;
-      const isGoogleActive = state.mapStyle === 'google' && ENABLE_GOOGLE_MAPS_API;
-      if (!isGoogleActive) {
+      if (!ENABLE_GOOGLE_MAPS_API) {
         barEl.classList.add('hidden');
         return;
       }
-      barEl.classList.remove('hidden');
       const cfg = loadGmapsConfig();
       const usage = syncGmapsUsageMonth();
       const limit = cfg.monthlyStopLimit || GMAPS_DEFAULT_STOP_LIMIT;
       const dailyLimit = cfg.dailyStopLimit || GMAPS_DAILY_STOP_LIMIT;
-      const remaining = usage.stopped ? 0 : Math.max(0, limit - usage.count);
-      const dailyRem = usage.dailyStopped ? 0 : Math.max(0, dailyLimit - usage.dayCount);
-      if (remaining === 0) {
-        barEl.innerHTML = `Google Maps利用 残り <span id="gmaps-remaining-count" class="font-semibold text-rose-600">0</span>/${limit.toLocaleString()}回 (翌月復活)`;
-      } else if (dailyRem === 0) {
-        barEl.innerHTML = `Google Maps利用 残り <span id="gmaps-remaining-count" class="font-semibold text-amber-600">${remaining.toLocaleString()}</span>/${limit.toLocaleString()}回 (本日上限・明日復活)`;
+      const monthlyHit = Boolean(usage.stopped || usage.count >= limit);
+      const dailyHit = Boolean(usage.dailyStopped || usage.dayCount >= dailyLimit);
+
+      if (monthlyHit) {
+        const reason = usage.stopReason || '今月の無料枠上限に到達';
+        barEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-800 font-medium';
+        barEl.textContent = `Googleマップ使用不可: ${reason}（翌月1日に自動復活）`;
+      } else if (dailyHit) {
+        barEl.className = 'text-[11px] px-2.5 py-1.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 font-medium';
+        barEl.textContent = `Googleマップ使用不可: 本日の安全上限（${dailyLimit}回）に到達（明日自動復活）`;
       } else {
-        barEl.innerHTML = `Google Maps利用 残り <span id="gmaps-remaining-count" class="font-semibold text-slate-700">${remaining.toLocaleString()}</span>/${limit.toLocaleString()}回 (本日残 ${dailyRem}/${dailyLimit})`;
+        barEl.className = 'hidden text-[11px] px-2.5 py-1.5 rounded-lg border';
+        barEl.textContent = '';
       }
     }
 
