@@ -1,58 +1,7 @@
 {
-  "updatedAt": "2026-12-24T11:42:52.838152+00:00",
+  "updatedAt": "2026-12-24T12:49:53.786538+00:00",
   "date": "2026-12-24",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
-  "items": [
-    {
-      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】（BRAVO MOUNTAIN） - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwNFF1VF96TXpPbTI3dFZCNWRFMzczQ1JNUU16b2VNQlkyRDVqQk5yUU9ULUpzNzZvY216U0EzeG9UYjFKekNZQWhnak4xWFp5SXBKaFBncWxUWVkwRU9hS3llZlFCUktkeDFxbVNwZjFfeVVhWUZZLUZGUEVWLWc?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
-    },
-    {
-      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:04 GMT"
-    },
-    {
-      "title": "「さらなる駅廃止」ＪＲ示す 黄色線区 第2回ＷＧ - 北海道新聞デジタル",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9FTUwtN3VaNTF0N2RIMHV4LXJ1OUs4NEdYd241UURxRGhCZVVkUFlka0xZQVpvajgwR3dCQUoyelVkQXZ1SV85QnlDQlpVdGJieFVFZ2R4Tm1fQQ?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 20:00:00 GMT"
-    },
-    {
-      "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
-      "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
-    },
-    {
-      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた！【群馬県安中市】 - 千葉テレビ放送株式会社",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kRlMxNUhBZG54NUs3ZmNuYnBQZ3JEVktUazBRRzk2WmVTbHN1LU1hcU16NTNqXzVyRXQxSy1JSTVFNGNGdzJRSjl5WjB2Z2tXUHZrMVpmOHJpS2dVdzdV?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 02:12:15 GMT"
-    },
-    {
-      "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
-    },
-    {
-      "title": "【※これ、ハイキングです】真っ暗な廃線トンネルで「ガチホラーゲーム」状態に！旧福知山線の絶景紅葉ルートを歩く - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBXM3RRb0pqb29IaEZvVG12UlF5cEtsZzZPb0lEWWpUdDVyWFprR2JpdE1QbjI1TEZJZjZmQTg1OV9PMURDUEF1ZEtiOXdpcFdDUjhNOUZQRGVEWUc3a3Y4?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 22:00:00 GMT"
-    },
-    {
-      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
-    },
-    {
-      "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53d0FfVzh2Q3NNaEN6c3pTOVdXWC1NaDhaNi1EaTJJM3Q0UGtXUWVnamp3MUpHUWRQOUI5Nk1aOXVDQk9NM1MyY0xDVG9QUUU3NWfSAWRBVV95cUxPOWhpblBsWE9xSXA4T2JqRjRzdDYxeWRvLTJ1M0VhdWVwejJBdjYwbnJMWktWZk9abHRFR3NJUXBudHV0bUtiWXd4TXM1UWMwMEVMYnY3amtCSHlTWEVsalZkX01a?oc=5",
-      "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
-      "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
-    }
-  ]
+  "items": []
 }
