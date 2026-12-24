@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T04:49:39.670732+00:00",
+  "checkedAt": "2026-12-24T05:46:12.285684+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,8 +39,8 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-24T04:49:49.490313+00:00",
-    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【十勝地方気象警報・注意報】十勝地方では、強風に注意してください。",
+    "updatedAt": "2026-12-24T05:46:20.410956+00:00",
+    "summary": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54) / 地震: 国内震源域 M 最大震度3 (2026-12-21 15:54) / 【大雪に関する早期天候情報（中国地方）】",
     "activeItems": [
       {
         "title": "地震: 千葉県東方沖 M4.3 最大震度3 (2026-12-21 15:54)",
@@ -55,38 +55,45 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
-        "title": "【十勝地方気象警報・注意報】十勝地方では、強風に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "title": "【十勝地方暴風（雪）警報・注意報】十勝地方では、強風に注意してください。",
+        "title": "【大雪に関する早期天候情報（中国地方）】",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【青森県気象警報・注意報】注意報を解除します。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "青森",
-        "lat": 40.8244,
-        "lng": 140.74
-      },
-      {
-        "title": "【新潟県気象警報・注意報】新潟県では、強風や高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "新潟",
-        "lat": 37.9026,
-        "lng": 139.0236
-      },
-      {
-        "title": "【上川・留萌地方気象警報・注意報】留萌地方では、風雪に注意してください。",
-        "level": 7,
+        "title": "【大雪に関する早期天候情報（東海地方）】",
+        "level": 2,
         "url": "https://www.jma.go.jp/bosai/"
       },
       {
-        "title": "【長野県気象警報・注意報】北部、中部では、濃霧による視程障害に注意してください。",
+        "title": "【大雪に関する早期天候情報（近畿地方）】",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【大雪に関する早期天候情報（北陸地方）】",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【大雪に関する早期天候情報（北海道地方）】",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "北海道",
+        "lat": 43.0642,
+        "lng": 141.3469
+      },
+      {
+        "title": "【大雪に関する早期天候情報（東北地方）】",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【大雪に関する早期天候情報（関東甲信地方）】",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【長野県気象警報・注意報】注意報を解除します。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "長野",
@@ -94,33 +101,20 @@
         "lng": 138.181
       },
       {
-        "title": "【秋田県気象警報・注意報】秋田県では、強風や高波、落雷に注意してください。",
+        "title": "【栃木県気象警報・注意報】北部では、強風に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
+        "pref": "栃木",
+        "lat": 36.5657,
+        "lng": 139.8836
       },
       {
-        "title": "【秋田県雷・濃霧注意報】秋田県では、落雷に注意してください。",
+        "title": "【栃木県暴風（雪）警報・注意報】北部では、強風に注意してください。",
         "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【秋田県暴風（雪）警報・注意報】秋田県では、強風に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "秋田",
-        "lat": 39.7186,
-        "lng": 140.1024
-      },
-      {
-        "title": "【釧路・根室地方気象警報・注意報】根室地方では、強風に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/"
+        "pref": "栃木",
+        "lat": 36.5657,
+        "lng": 139.8836
       }
     ],
     "hotelClosures": [
@@ -149,30 +143,6 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
-        "id": "live_青森_7",
-        "area": "青森周辺",
-        "lat": 40.8244,
-        "lng": 140.74,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【青森県気象警報・注意報】注意報を解除します。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_新潟_7",
-        "area": "新潟周辺",
-        "lat": 37.9026,
-        "lng": 139.0236,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【新潟県気象警報・注意報】新潟県では、強風や高波に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
         "id": "live_長野_7",
         "area": "長野周辺",
         "lat": 36.6513,
@@ -181,19 +151,19 @@
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【長野県気象警報・注意報】北部、中部では、濃霧による視程障害に注意してください。",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】注意報を解除します。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
-        "id": "live_秋田_7",
-        "area": "秋田周辺",
-        "lat": 39.7186,
-        "lng": 140.1024,
+        "id": "live_栃木_7",
+        "area": "栃木周辺",
+        "lat": 36.5657,
+        "lng": 139.8836,
         "radiusKm": 45,
         "scoreBoost": 4,
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【秋田県気象警報・注意報】秋田県では、強風や高波、落雷に注意してください。",
+        "note": "気象庁警報連動: 【栃木県気象警報・注意報】北部では、強風に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
