@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:02:09.036528+00:00",
+  "updatedAt": "2026-12-24T09:47:48.182262+00:00",
   "date": "2026-12-24",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -8,6 +8,11 @@
       "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】（BRAVO MOUNTAIN） - Yahoo!ニュース",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwNFF1VF96TXpPbTI3dFZCNWRFMzczQ1JNUU16b2VNQlkyRDVqQk5yUU9ULUpzNzZvY216U0EzeG9UYjFKekNZQWhnak4xWFp5SXBKaFBncWxUWVkwRU9hS3llZlFCUktkeDFxbVNwZjFfeVVhWUZZLUZGUEVWLWc?oc=5",
       "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
+    },
+    {
+      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 08:10:04 GMT"
     },
     {
       "title": "「さらなる駅廃止」JR示す 黄色線区の花咲線・釧網線 第2回ＷＧ - 北海道新聞デジタル",
@@ -48,11 +53,6 @@
       "title": "「さらなる駅廃止」ＪＲ示す 黄色線区 第2回ＷＧ - 北海道新聞デジタル",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9FTUwtN3VaNTF0N2RIMHV4LXJ1OUs4NEdYd241UURxRGhCZVVkUFlka0xZQVpvajgwR3dCQUoyelVkQXZ1SV85QnlDQlpVdGJieFVFZ2R4Tm1fQQ?oc=5",
       "publishedAt": "Wed, 23 Dec 2026 20:00:00 GMT"
-    },
-    {
-      "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
-      "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
     }
   ]
 }
