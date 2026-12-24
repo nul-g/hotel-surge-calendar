@@ -2705,13 +2705,13 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_179832",
+    "id": "jma_extra_213298",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福島)",
     "venue": "福島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.7503,
     "lng": 140.4676,
-    "startDate": "2026-12-23",
-    "endDate": "2026-12-24",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-25",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -2724,13 +2724,13 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_387603",
+    "id": "rail_disrupt_597155",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
     "lng": 141.3507,
-    "startDate": "2026-12-23",
-    "endDate": "2026-12-24",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-25",
     "scale": 25000,
     "awayRate": 0.65,
     "isWideArea": true,
