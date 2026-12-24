@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:35:36.689624+00:00",
+  "updatedAt": "2026-12-24T21:32:07.934020+00:00",
   "date": "2026-12-24",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -35,11 +35,6 @@
       "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
     },
     {
-      "title": "【※これ、ハイキングです】真っ暗な廃線トンネルで「ガチホラーゲーム」状態に！旧福知山線の絶景紅葉ルートを歩く - ライブドアニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBXM3RRb0pqb29IaEZvVG12UlF5cEtsZzZPb0lEWWpUdDVyWFprR2JpdE1QbjI1TEZJZjZmQTg1OV9PMURDUEF1ZEtiOXdpcFdDUjhNOUZQRGVEWUc3a3Y4?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 22:00:00 GMT"
-    },
-    {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53d0FfVzh2Q3NNaEN6c3pTOVdXWC1NaDhaNi1EaTJJM3Q0UGtXUWVnamp3MUpHUWRQOUI5Nk1aOXVDQk9NM1MyY0xDVG9QUUU3NWfSAWRBVV95cUxPOWhpblBsWE9xSXA4T2JqRjRzdDYxeWRvLTJ1M0VhdWVwejJBdjYwbnJMWktWZk9abHRFR3NJUXBudHV0bUtiWXd4TXM1UWMwMEVMYnY3amtCSHlTWEVsalZkX01a?oc=5",
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
@@ -53,6 +48,11 @@
       "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
       "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
+    },
+    {
+      "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
     }
   ]
 }
