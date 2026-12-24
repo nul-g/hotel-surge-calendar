@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:47:48.182262+00:00",
+  "updatedAt": "2026-12-24T10:49:44.855742+00:00",
   "date": "2026-12-24",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -20,14 +20,14 @@
       "publishedAt": "Wed, 23 Dec 2026 12:14:14 GMT"
     },
     {
-      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた！【群馬県安中市】 - 千葉テレビ放送株式会社",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kRlMxNUhBZG54NUs3ZmNuYnBQZ3JEVktUazBRRzk2WmVTbHN1LU1hcU16NTNqXzVyRXQxSy1JSTVFNGNGdzJRSjl5WjB2Z2tXUHZrMVpmOHJpS2dVdzdV?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 02:12:15 GMT"
-    },
-    {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
+    },
+    {
+      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた！【群馬県安中市】 - 千葉テレビ放送株式会社",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kRlMxNUhBZG54NUs3ZmNuYnBQZ3JEVktUazBRRzk2WmVTbHN1LU1hcU16NTNqXzVyRXQxSy1JSTVFNGNGdzJRSjl5WjB2Z2tXUHZrMVpmOHJpS2dVdzdV?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 02:12:15 GMT"
     },
     {
       "title": "【※これ、ハイキングです】真っ暗な廃線トンネルで「ガチホラーゲーム」状態に！旧福知山線の絶景紅葉ルートを歩く - ライブドアニュース",
@@ -50,9 +50,9 @@
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "「さらなる駅廃止」ＪＲ示す 黄色線区 第2回ＷＧ - 北海道新聞デジタル",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9FTUwtN3VaNTF0N2RIMHV4LXJ1OUs4NEdYd241UURxRGhCZVVkUFlka0xZQVpvajgwR3dCQUoyelVkQXZ1SV85QnlDQlpVdGJieFVFZ2R4Tm1fQQ?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 20:00:00 GMT"
+      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
+      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
     }
   ]
 }
