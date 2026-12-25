@@ -2705,7 +2705,7 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "rail_disrupt_250711",
+    "id": "rail_disrupt_20287",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2725,7 +2725,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_611021",
+    "id": "ferry_disrupt_487219",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
@@ -2741,26 +2741,6 @@
     "trafficNote": "新日本海フェリー公式運航状況で欠航・海上荒天を検知。フェリーターミナル周辺での宿泊延長・振替需要が発生しやすくなります。",
     "category": "船・フェリー欠航",
     "source": "https://www.snf.jp/category/operation/",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "ferry_disrupt_790242",
-    "title": "【船・フェリー欠航警戒】津軽海峡フェリー",
-    "venue": "津軽海峡フェリー 発着港周辺",
-    "lat": 41.7687,
-    "lng": 140.7288,
-    "startDate": "2026-12-25",
-    "endDate": "2026-12-26",
-    "scale": 6000,
-    "awayRate": 0.7,
-    "isWideArea": true,
-    "earlyStart": false,
-    "hasTrafficRestriction": true,
-    "time": "終日 (海上欠航・港湾足止め)",
-    "trafficNote": "津軽海峡フェリー公式運航状況で欠航・海上荒天を検知。フェリーターミナル周辺での宿泊延長・振替需要が発生しやすくなります。",
-    "category": "船・フェリー欠航",
-    "source": "https://www.tsugarukaikyo.co.jp/category/unkoujoukyou/",
     "status": "scheduled",
     "statusNote": ""
   }
