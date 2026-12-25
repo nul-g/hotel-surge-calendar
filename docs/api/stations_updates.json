@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T10:41:40.568524+00:00",
+  "updatedAt": "2026-12-25T11:36:57.245190+00:00",
   "date": "2026-12-25",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -40,11 +40,6 @@
       "publishedAt": "Tue, 08 Dec 2026 08:00:00 GMT"
     },
     {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
       "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
@@ -53,6 +48,11 @@
       "title": "最後の「加古川線カラー」を未来へ 廃線から36年、鉄道ファンが訪れる町 - 株式会社共同通信社",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0tOThOY0lPb1RLUWdvejd2ZnJqelRWdWRZTzFXS1p4cUtKaFN6aFpJTHBELVdKVUI3MWcxUVFjX19rQnd0a2s5NXdMREtpMGxzSTh3ZGFfTnRFRlZuLUxwZg?oc=5",
       "publishedAt": "Mon, 14 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
     }
   ]
 }
