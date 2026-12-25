@@ -19098,11 +19098,11 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_470938",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鹿児島)",
-    "venue": "鹿児島内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 31.5602,
-    "lng": 130.5581,
+    "id": "jma_extra_426327",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (群馬)",
+    "venue": "群馬内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 36.3912,
+    "lng": 139.0609,
     "startDate": "2026-12-25",
     "endDate": "2026-12-26",
     "scale": 75000,
@@ -19117,7 +19117,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_162022",
+    "id": "jma_extra_599329",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
     "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6513,
@@ -19136,7 +19136,45 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_20287",
+    "id": "jma_extra_2670",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (埼玉)",
+    "venue": "埼玉内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 35.8574,
+    "lng": 139.6489,
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-26",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_511447",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鹿児島)",
+    "venue": "鹿児島内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 31.5602,
+    "lng": 130.5581,
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-26",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "rail_disrupt_695403",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -19156,7 +19194,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_898513",
+    "id": "rail_disrupt_693733",
     "title": "【鉄道運休警戒】JR四国",
     "venue": "JR四国 主要ターミナル駅周辺",
     "lat": 34.3512,
@@ -19176,7 +19214,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_487219",
+    "id": "ferry_disrupt_97361",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
