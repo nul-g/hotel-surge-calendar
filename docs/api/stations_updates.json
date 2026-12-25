@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:36:57.245190+00:00",
+  "updatedAt": "2026-12-25T12:45:04.381510+00:00",
   "date": "2026-12-25",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -25,11 +25,6 @@
       "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
-      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
-    },
-    {
       "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた！【群馬県安中市】 - 千葉テレビ放送株式会社",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kRlMxNUhBZG54NUs3ZmNuYnBQZ3JEVktUazBRRzk2WmVTbHN1LU1hcU16NTNqXzVyRXQxSy1JSTVFNGNGdzJRSjl5WjB2Z2tXUHZrMVpmOHJpS2dVdzdV?oc=5",
       "publishedAt": "Thu, 24 Dec 2026 02:12:15 GMT"
@@ -53,6 +48,11 @@
       "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
       "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
+    },
+    {
+      "title": "【※これ、ハイキングです】真っ暗な廃線トンネルで「ガチホラーゲーム」状態に！旧福知山線の絶景紅葉ルートを歩く - ライブドアニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBXM3RRb0pqb29IaEZvVG12UlF5cEtsZzZPb0lEWWpUdDVyWFprR2JpdE1QbjI1TEZJZjZmQTg1OV9PMURDUEF1ZEtiOXdpcFdDUjhNOUZQRGVEWUc3a3Y4?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 22:00:00 GMT"
     }
   ]
 }
