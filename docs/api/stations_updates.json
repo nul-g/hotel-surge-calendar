@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:50:49.140804+00:00",
+  "updatedAt": "2026-12-25T01:56:10.850379+00:00",
   "date": "2026-12-25",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -10,14 +10,14 @@
       "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
     },
     {
-      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
-    },
-    {
       "title": "「さらなる駅廃止」JR示す 黄色線区の花咲線・釧網線 第2回ＷＧ - 北海道新聞デジタル",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KRFZ5WGhEZ0E5ZWxwME5hU1lEakFzSWNoUElnWXlvUmZHaDgyMzZTWjhydVVsVU9lZGhEd210MllMSHhJeUtodlhiVDR5SnNscXJyQTdMbGowQQ?oc=5",
       "publishedAt": "Wed, 23 Dec 2026 12:14:14 GMT"
+    },
+    {
+      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
@@ -25,14 +25,24 @@
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
     },
     {
+      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
+      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
+    },
+    {
       "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた！【群馬県安中市】 - 千葉テレビ放送株式会社",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kRlMxNUhBZG54NUs3ZmNuYnBQZ3JEVktUazBRRzk2WmVTbHN1LU1hcU16NTNqXzVyRXQxSy1JSTVFNGNGdzJRSjl5WjB2Z2tXUHZrMVpmOHJpS2dVdzdV?oc=5",
       "publishedAt": "Thu, 24 Dec 2026 02:12:15 GMT"
     },
     {
-      "title": "大阪メトロ中央線「森之宮新駅」開業時期は不透明。駅ビルは2031年度完成へ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSWs0Mzk1MGZ4cHoxMFB6ekRJa05LR1BjclpoeWwxQVdtS1F3V3c5YWRtV1RKa2RGVXBoalFyelF3ZWRTc1Y3a1dfNW1pQlFlNmpJXzlnRUpfQjk3bUV1dklnQQ?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 21:29:43 GMT"
+      "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
+    },
+    {
+      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
+      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
     },
     {
       "title": "名鉄広見線の一部廃線を受け、御嵩町議が廃線後の公共交通についての提言書を町に提出　岐阜 - 名古屋テレビ【メ～テレ】",
@@ -43,16 +53,6 @@
       "title": "兵庫県の高砂線・別府鉄道・三木鉄道・鍛冶屋線を巡る廃線跡ツアー - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NaVVTRU5uNWttTlBiWmtJQ0pvNmt2cVZfVkJxNVE0eVZxM1pzRlpsSlJIRFVQOXNsSjVReC15VzJRYXM1Tk1QZ3M4bmpxSlZOeGgtQjNxdUhfNjdk?oc=5",
       "publishedAt": "Thu, 03 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "title": "［沖縄days］廃線跡にディーゼル機関車が… 那覇市壺川 - 沖縄タイムス社",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE53MTJOZHRzR25jWkVEYTdWYUVaS2VmNVNUSDVPblUzdkx1SWZhaDY0SUx0RmwxSWNIdzlRSEQwOE1MNExkMHdEbW1Id1Vlb0dPcGVIQTgzRjBoYmVERFE?oc=5",
-      "publishedAt": "Wed, 16 Dec 2026 02:29:00 GMT"
-    },
-    {
-      "title": "東葉高速鉄道「さくら」に 東海神～飯山満の海老川新駅、開業時の名称決定 - 鉄道プレスネット",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBneE0wX2hwNTNrYnhyZ1A4SnZOTkNmYmJaeEpNM19tdjV1MlVGZXVGQnVGaE04R0tsdkJFa2IyOGtJYjZERlRwY3pBdVlkRE43bFZ1RzJ5WllJbm9K?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 20:54:56 GMT"
     }
   ]
 }
