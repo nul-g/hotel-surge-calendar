@@ -19098,7 +19098,45 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "jma_extra_959744",
+    "id": "jma_extra_970577",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (兵庫)",
+    "venue": "兵庫内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 34.6913,
+    "lng": 135.183,
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-26",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_78010",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (徳島)",
+    "venue": "徳島内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 34.0658,
+    "lng": 134.5593,
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-26",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_639759",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岐阜)",
     "venue": "岐阜内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.3912,
@@ -19117,7 +19155,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_681179",
+    "id": "jma_extra_272933",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (新潟)",
     "venue": "新潟内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 37.9026,
@@ -19136,7 +19174,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_176013",
+    "id": "jma_extra_267661",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (鳥取)",
     "venue": "鳥取内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.5039,
@@ -19155,7 +19193,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_261916",
+    "id": "jma_extra_588149",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (島根)",
     "venue": "島根内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.4723,
@@ -19174,7 +19212,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_792388",
+    "id": "jma_extra_850846",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岡山)",
     "venue": "岡山内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.6618,
@@ -19193,7 +19231,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_533930",
+    "id": "jma_extra_716726",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (広島)",
     "venue": "広島内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.3966,
@@ -19212,7 +19250,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_608149",
+    "id": "jma_extra_467402",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (埼玉)",
     "venue": "埼玉内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.8574,
@@ -19231,7 +19269,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_858820",
+    "id": "jma_extra_351633",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (滋賀)",
     "venue": "滋賀内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.0045,
@@ -19250,7 +19288,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_2040",
+    "id": "jma_extra_842432",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (京都)",
     "venue": "京都内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.0211,
@@ -19269,7 +19307,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_954061",
+    "id": "jma_extra_609721",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福井)",
     "venue": "福井内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.0652,
@@ -19288,7 +19326,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_812169",
+    "id": "jma_extra_954376",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
     "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6513,
@@ -19307,7 +19345,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_576546",
+    "id": "jma_extra_610818",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (石川)",
     "venue": "石川内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.5947,
@@ -19326,7 +19364,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_872770",
+    "id": "jma_extra_950284",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (東京)",
     "venue": "東京内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.6895,
@@ -19345,7 +19383,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_187709",
+    "id": "jma_extra_180159",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (山形)",
     "venue": "山形内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 38.2404,
@@ -19364,7 +19402,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_646268",
+    "id": "jma_extra_997653",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (青森)",
     "venue": "青森内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 40.8244,
@@ -19383,7 +19421,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_542295",
+    "id": "jma_extra_994503",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (千葉)",
     "venue": "千葉内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.6051,
@@ -19402,64 +19440,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_722302",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岩手)",
-    "venue": "岩手内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 39.7036,
-    "lng": 141.1527,
-    "startDate": "2026-12-25",
-    "endDate": "2026-12-26",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_578840",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (宮城)",
-    "venue": "宮城内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 38.2688,
-    "lng": 140.8721,
-    "startDate": "2026-12-25",
-    "endDate": "2026-12-26",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_486982",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (群馬)",
-    "venue": "群馬内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 36.3912,
-    "lng": 139.0609,
-    "startDate": "2026-12-25",
-    "endDate": "2026-12-26",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "rail_disrupt_832317",
+    "id": "rail_disrupt_322378",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -19479,7 +19460,7 @@
     "statusNote": ""
   },
   {
-    "id": "rail_disrupt_655919",
+    "id": "rail_disrupt_106991",
     "title": "【鉄道運休警戒】JR四国",
     "venue": "JR四国 主要ターミナル駅周辺",
     "lat": 34.3512,
@@ -19499,7 +19480,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_159170",
+    "id": "ferry_disrupt_961324",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
@@ -19519,7 +19500,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_695198",
+    "id": "ferry_disrupt_868198",
     "title": "【船・フェリー欠航警戒】津軽海峡フェリー",
     "venue": "津軽海峡フェリー 発着港周辺",
     "lat": 41.7687,
