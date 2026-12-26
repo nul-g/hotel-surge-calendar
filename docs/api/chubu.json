@@ -2978,7 +2978,26 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_305310",
+    "id": "jma_extra_794251",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (石川)",
+    "venue": "石川内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 36.5947,
+    "lng": 136.6256,
+    "startDate": "2026-12-26",
+    "endDate": "2026-12-27",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_73154",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (富山)",
     "venue": "富山内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6953,
@@ -2997,7 +3016,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_361806",
+    "id": "jma_extra_791438",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (静岡)",
     "venue": "静岡内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.9769,
