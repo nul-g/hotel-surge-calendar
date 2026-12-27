@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-27T18:36:14.070956+00:00",
+  "updatedAt": "2026-12-27T19:33:37.502615+00:00",
   "date": "2026-12-27",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
     {
-      "title": "「江津川本線を今年度で廃止します」自治体に届いた一通のメール、廃線となった旧ＪＲ三江線は代替バスも維持できず…「乗って守ろう」の合言葉もかなわず（読売新聞オンライン） - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9RdXJXSzV4Vjdac2FXMG9yS1RJdVM3UUZKNERaOW5Bcm1YUHU3Y1ZPODE5UFB5YkVsbFVicENyOGxPcFBiUHdDZTZRbDdXVEJNWDlncE10TWFZelZOb3M4dU9wWG1YRXZHWVotdWVnVE1FU05BcnA4Y0I2NWtEY2M?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 07:57:11 GMT"
-    },
-    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "「江津川本線を今年度で廃止します」自治体に届いた一通のメール、廃線となった旧ＪＲ三江線は代替バスも維持できず…「乗って守ろう」の合言葉もかなわず（読売新聞オンライン） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9RdXJXSzV4Vjdac2FXMG9yS1RJdVM3UUZKNERaOW5Bcm1YUHU3Y1ZPODE5UFB5YkVsbFVicENyOGxPcFBiUHdDZTZRbDdXVEJNWDlncE10TWFZelZOb3M4dU9wWG1YRXZHWVotdWVnVE1FU05BcnA4Y0I2NWtEY2M?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 07:57:11 GMT"
     },
     {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
@@ -20,14 +20,14 @@
       "publishedAt": "Fri, 25 Dec 2026 22:50:00 GMT"
     },
     {
-      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
-    },
-    {
       "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
       "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
+    },
+    {
+      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
+      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
     },
     {
       "title": "「さらなる駅廃止」JR示す 黄色線区の花咲線・釧網線 第2回ＷＧ - 北海道新聞デジタル",
