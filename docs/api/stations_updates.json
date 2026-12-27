@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-27T06:47:38.890195+00:00",
+  "updatedAt": "2026-12-27T07:49:19.182245+00:00",
   "date": "2026-12-27",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
     {
-      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
-    },
-    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
+      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
     },
     {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
