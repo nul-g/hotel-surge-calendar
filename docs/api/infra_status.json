@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T04:45:31.083533+00:00",
+  "checkedAt": "2026-12-27T05:39:35.625194+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -45,7 +45,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-27T04:45:38.582680+00:00",
+    "updatedAt": "2026-12-27T05:39:45.030894+00:00",
     "summary": "地震: 熊本県球磨地方 M3.9 最大震度3 (2026-12-25 21:49) / 地震: 国内震源域 M 最大震度3 (2026-12-25 21:49) / 地震: 神奈川県東部 M4.3 最大震度3 (2026-12-25 08:00)",
     "activeItems": [
       {
@@ -85,52 +85,52 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【福井県気象警報・注意報】嶺北では、大雪に警戒してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "福井",
+        "lat": 36.0652,
+        "lng": 136.2216
+      },
+      {
+        "title": "【愛知県気象警報・注意報】愛知県では、低温に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "愛知",
+        "lat": 35.1802,
+        "lng": 136.9066
+      },
+      {
+        "title": "【愛知県暴風（雪）警報・注意報】注意報を解除します。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "愛知",
+        "lat": 35.1802,
+        "lng": 136.9066
+      },
+      {
+        "title": "【三重県気象警報・注意報】注意報を解除します。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "三重",
+        "lat": 34.7303,
+        "lng": 136.5086
+      },
+      {
+        "title": "【三重県暴風（雪）警報・注意報】注意報を解除します。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "三重",
+        "lat": 34.7303,
+        "lng": 136.5086
+      },
+      {
         "title": "【青森県気象警報・注意報】下北、三八上北では、大雪に注意してください。津軽では、高波に注意してください。津軽、三八上北では、なだ",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "青森",
         "lat": 40.8244,
         "lng": 140.74
-      },
-      {
-        "title": "【大分県気象警報・注意報】北部では、強風や高波に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
-        "title": "【大分県暴風（雪）警報・注意報】北部では、強風に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
-        "title": "【青森県大雪警報・注意報】下北、三八上北では、大雪に注意してください。",
-        "level": 4,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "青森",
-        "lat": 40.8244,
-        "lng": 140.74
-      },
-      {
-        "title": "【山形県気象警報・注意報】庄内では、大雪や電線等への着雪に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "山形",
-        "lat": 38.2404,
-        "lng": 140.3636
-      },
-      {
-        "title": "【山形県大雪警報・注意報】庄内では、大雪に注意してください。",
-        "level": 4,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "山形",
-        "lat": 38.2404,
-        "lng": 140.3636
       }
     ],
     "hotelClosures": [
@@ -159,6 +159,30 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
+        "id": "live_愛知_7",
+        "area": "愛知周辺",
+        "lat": 35.1802,
+        "lng": 136.9066,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【愛知県気象警報・注意報】愛知県では、低温に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_三重_7",
+        "area": "三重周辺",
+        "lat": 34.7303,
+        "lng": 136.5086,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【三重県気象警報・注意報】注意報を解除します。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_青森_7",
         "area": "青森周辺",
         "lat": 40.8244,
@@ -168,18 +192,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【青森県気象警報・注意報】下北、三八上北では、大雪に注意してください。津軽では、高波に注意してください。津軽、三八上北では、なだ",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_大分_7",
-        "area": "大分周辺",
-        "lat": 33.2382,
-        "lng": 131.6126,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【大分県気象警報・注意報】北部では、強風や高波に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
