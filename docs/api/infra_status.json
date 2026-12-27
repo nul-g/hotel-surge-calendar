@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T12:42:43.893077+00:00",
+  "checkedAt": "2026-12-27T13:43:06.268789+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,9 +39,21 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-27T12:42:53.197953+00:00",
-    "summary": "地震: 熊本県球磨地方 M3.9 最大震度3 (2026-12-25 21:49) / 地震: 国内震源域 M 最大震度3 (2026-12-25 21:49) / 地震: 神奈川県東部 M4.3 最大震度3 (2026-12-25 08:00)",
+    "updatedAt": "2026-12-27T13:43:16.072508+00:00",
+    "summary": "地震: 熊本県天草・芦北地方 M2.8 最大震度3 (2026-12-27 22:15) / 地震: 国内震源域 M 最大震度3 (2026-12-27 22:15) / 地震: 熊本県球磨地方 M3.9 最大震度3 (2026-12-25 21:49)",
     "activeItems": [
+      {
+        "title": "地震: 熊本県天草・芦北地方 M2.8 最大震度3 (2026-12-27 22:15)",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "lat": 32.4,
+        "lng": 130.5
+      },
+      {
+        "title": "地震: 国内震源域 M 最大震度3 (2026-12-27 22:15)",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
+      },
       {
         "title": "地震: 熊本県球磨地方 M3.9 最大震度3 (2026-12-25 21:49)",
         "level": 2,
@@ -67,16 +79,6 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
         "lat": 35.4,
         "lng": 139.5
-      },
-      {
-        "title": "地震: 国内震源域 M 最大震度3 (2026-12-25 08:00)",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
-      },
-      {
-        "title": "地震: 国内震源域 M 最大震度3 (2026-12-25 08:00)",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
         "title": "【東京都気象警報・注意報】伊豆諸島北部、伊豆諸島南部では、強風に注意してください。伊豆諸島北部、伊豆諸島南部、小笠原諸島では、高",
