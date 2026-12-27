@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T22:32:06.213379+00:00",
+  "updatedAt": "2026-12-27T23:29:07.192050+00:00",
   "date": "2026-12-27",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -13,6 +13,11 @@
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - 千葉テレビ放送株式会社",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zcGZIdDJKdGxyVF9nYUJZTmZHOGFxbm5ydTE0eFUzN2FVaTFEeGJCZlZpZU1DUHc1LWUxbWVqemUzZXAtOTBTRk9ESVEyODJlUzNLLTV3eVRRLU1OODdv?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 21:57:13 GMT"
     },
     {
       "title": "「江津川本線を今年度で廃止します」自治体に届いた一通のメール、廃線となった旧ＪＲ三江線は代替バスも維持できず…「乗って守ろう」の合言葉もかなわず（読売新聞オンライン） - Yahoo!ニュース",
@@ -48,11 +53,6 @@
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
-    },
-    {
-      "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
     }
   ]
 }
