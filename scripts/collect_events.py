@@ -1314,6 +1314,175 @@ def rollover_annual_events(events_list: list[dict], today_str: str, limit_str: s
     return out
 
 
+
+EVENT_DISCOVERY_QUERIES = {
+    "exam_academic": "医師国家試験 OR 看護師国家試験 OR 薬剤師国家試験 OR 司法試験 OR 公認会計士 OR 一級建築士 OR 大学卒業式 OR 学会総会",
+    "fan_stage_subculture": "ファンミーティング OR 握手会 OR サイン会 OR 声優イベント OR 宝塚大劇場 OR ミュージカル公演 OR eスポーツ大会 OR コミケ OR アニメフェス",
+    "sports_public_race": "国スポ OR 国民スポーツ大会 OR インターハイ OR 全国植樹祭 OR 国民文化祭 OR ボートレースSG OR 競輪G1 OR オートレースSG OR 甲子園",
+    "festival_tourism_space": "雪まつり OR 紅葉まつり OR イルミネーション点灯 OR 大規模花火大会 OR ロケット打ち上げ OR クルーズ船寄港 OR 航空祭",
+}
+
+
+def fetch_keyword_event_candidates(today_str: str) -> dict:
+    """言葉落ち防止のため多岐にわたるキーワード群を分割RSS照会し、候補をカテゴリ別に上限なしで保存する"""
+    buckets = {}
+    seen_links = set()
+    for group_key, query_str in EVENT_DISCOVERY_QUERIES.items():
+        rss_url = (
+            "https://news.google.com/rss/search?q="
+            + quote_plus(query_str)
+            + "&hl=ja&gl=JP&ceid=JP:ja"
+        )
+        items = []
+        try:
+            xml_text = fetch_text(rss_url, timeout=15)
+            root = ET.fromstring(xml_text)
+            for item in root.findall("./channel/item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                if not title or (link and link in seen_links):
+                    continue
+                if link:
+                    seen_links.add(link)
+                items.append({"title": title, "url": link, "publishedAt": pub})
+        except Exception as exc:
+            print(f"Event discovery RSS ({group_key}) skipped: {exc}")
+        buckets[group_key] = items
+    return {
+        "updatedAt": datetime.now().isoformat(),
+        "date": today_str,
+        "totalCandidates": sum(len(v) for v in buckets.values()),
+        "queries": EVENT_DISCOVERY_QUERIES,
+        "buckets": buckets,
+    }
+
+
+
+IMOZURU_SKIP_HOSTS = (
+    "youtube.com", "youtu.be", "x.com", "twitter.com", "instagram.com",
+    "facebook.com", "tiktok.com", "news.google.com", "google.com",
+)
+IMOZURU_OFFICIAL_HINT_RE = re.compile(
+    r"(\.go\.jp|\.lg\.jp|\.or\.jp|\.ac\.jp|/event|/festival|/live|/tour|/expo|/marathon|/kokuspo|/official|/schedule)",
+    re.I,
+)
+IMOZURU_DATE_RE = re.compile(r"(202[6-9])(?:年|/|-)(1[0-2]|0?[1-9])(?:月|/|-)(3[01]|[12][0-9]|0?[1-9])日?")
+IMOZURU_SCALE_RE = re.compile(r"([1-9][0-9,]{0,5}\s*(?:万)?\s*(?:人|名|席))")
+IMOZURU_PREF_RE = re.compile(r"(北海道|東京都|(?:京都|大阪)府|(?:青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄)県)")
+
+
+def _extract_imozuru_hints(text: str) -> dict:
+    """本文テキストから日程・動員規模・都道府県の手がかりを抽出する"""
+    plain = re.sub(r"<[^>]+>", " ", text or "")
+    plain = re.sub(r"\s+", " ", plain)
+    dates = []
+    for y, m, d in IMOZURU_DATE_RE.findall(plain):
+        ds = f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
+        if ds not in dates:
+            dates.append(ds)
+        if len(dates) >= 5:
+            break
+    scales = []
+    for sc in IMOZURU_SCALE_RE.findall(plain):
+        norm = sc.replace(" ", "")
+        if norm not in scales:
+            scales.append(norm)
+        if len(scales) >= 4:
+            break
+    prefs = []
+    for pf in IMOZURU_PREF_RE.findall(plain):
+        if pf not in prefs:
+            prefs.append(pf)
+        if len(prefs) >= 4:
+            break
+    return {"dates": dates, "scaleHints": scales, "prefectures": prefs}
+
+
+def _extract_imozuru_outlinks(html_text: str, base_url: str, max_links: int = 2) -> list[str]:
+    """記事・一覧HTMLから一次出典らしい公式サイトリンクを最大max_links件抽出する"""
+    found = []
+    seen = {base_url}
+    for href in re.findall(r'href=["\'](https?://[^"\'#\s]+)["\']', html_text or "", flags=re.I):
+        low = href.lower()
+        if any(ext in low for ext in (".pdf", ".jpg", ".jpeg", ".png", ".gif", ".svg", ".css", ".js", ".zip")):
+            continue
+        if any(h in low for h in IMOZURU_SKIP_HOSTS):
+            continue
+        if not IMOZURU_OFFICIAL_HINT_RE.search(href):
+            continue
+        if href in seen:
+            continue
+        seen.add(href)
+        found.append(href)
+        if len(found) >= max_links:
+            break
+    return found
+
+
+def fetch_imozuru_leads(event_candidates: dict, today_str: str, max_seeds: int = 24, budget_sec: float = 40.0) -> dict:
+    """簡易imozuru追跡: RSS候補から公式サイトリンクを1〜2段だけたどり、日程・規模・都道府県の手がかりを保存する"""
+    import time
+    t0 = time.monotonic()
+    buckets = (event_candidates or {}).get("buckets") or {}
+    seeds = []
+    for g_key, items in buckets.items():
+        for it in (items or [])[:6]:
+            if it.get("url"):
+                seeds.append((g_key, it.get("title", ""), it["url"]))
+            if len(seeds) >= max_seeds:
+                break
+        if len(seeds) >= max_seeds:
+            break
+
+    leads = []
+    visited = set()
+    for g_key, seed_title, seed_url in seeds:
+        if time.monotonic() - t0 >= budget_sec:
+            break
+        if seed_url in visited:
+            continue
+        visited.add(seed_url)
+        try:
+            html_1 = fetch_text(seed_url, timeout=6)
+        except Exception:
+            continue
+        if not html_1:
+            continue
+        h1 = _extract_imozuru_hints(html_1)
+        outlinks = _extract_imozuru_outlinks(html_1, seed_url, max_links=2)
+        child_leads = []
+        for child_url in outlinks:
+            if time.monotonic() - t0 >= budget_sec:
+                break
+            if child_url in visited:
+                continue
+            visited.add(child_url)
+            try:
+                html_2 = fetch_text(child_url, timeout=6)
+                if html_2:
+                    child_leads.append({"url": child_url, "hints": _extract_imozuru_hints(html_2)})
+            except Exception:
+                continue
+        if h1["dates"] or child_leads:
+            leads.append({
+                "group": g_key,
+                "seedTitle": seed_title,
+                "seedUrl": seed_url,
+                "hints": h1,
+                "officialLinks": child_leads,
+            })
+
+    return {
+        "updatedAt": datetime.now().isoformat(),
+        "date": today_str,
+        "seedsChecked": len(visited),
+        "elapsedSec": round(time.monotonic() - t0, 2),
+        "leadCount": len(leads),
+        "leads": leads,
+    }
+
+
 def fetch_station_updates(today_str: str) -> dict:
     """廃線・駅廃止・駅閉鎖・新駅開業などの更新情報をRSSから収集する"""
     rss_url = "https://news.google.com/rss/search?q=" + quote_plus("廃線 OR 駅廃止 OR 駅閉鎖 OR 新駅開業") + "&hl=ja&gl=JP&ceid=JP:ja"
@@ -1459,6 +1628,16 @@ def main() -> None:
     with open(os.path.join(OUTPUT_DIR, "stations_updates.json"), "w", encoding="utf-8") as f:
         json.dump(station_updates, f, ensure_ascii=False, indent=2)
     print(f"Station updates saved: {len(station_updates.get('items', []))} items")
+
+    event_candidates = fetch_keyword_event_candidates(today_str)
+    with open(os.path.join(OUTPUT_DIR, "event_candidates.json"), "w", encoding="utf-8") as f:
+        json.dump(event_candidates, f, ensure_ascii=False, indent=2)
+    print(f"Event candidates saved: {event_candidates.get('totalCandidates', 0)} items across {len(EVENT_DISCOVERY_QUERIES)} keyword groups")
+
+    imozuru_leads = fetch_imozuru_leads(event_candidates, today_str)
+    with open(os.path.join(OUTPUT_DIR, "imozuru_leads.json"), "w", encoding="utf-8") as f:
+        json.dump(imozuru_leads, f, ensure_ascii=False, indent=2)
+    print(f"Imozuru leads saved: {imozuru_leads.get('leadCount', 0)} leads ({imozuru_leads.get('seedsChecked', 0)} URLs checked in {imozuru_leads.get('elapsedSec', 0)}s)")
 
     google_hotels_snapshot = fetch_google_hotel_snapshots(today_str, all_events)
     with open(os.path.join(OUTPUT_DIR, "google_hotels.json"), "w", encoding="utf-8") as f:

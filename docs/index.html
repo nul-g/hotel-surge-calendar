@@ -21594,16 +21594,16 @@
       else if (['愛知', '福岡'].includes(prefName)) tier = 'hub_metro';
 
       let mult = 1.0;
-      if (/(学会|入試|試験|会議|国際|全国大会|自衛隊|航空祭)/.test(catText)) {
+      if (/(学会|入試|試験|資格|国家試験|会議|国際|全国大会|国・県行事|国スポ|植樹祭|障スポ|ロケット|宇宙|自衛隊|航空祭|要人警備|卒業式)/.test(catText)) {
         // 全国・広域から泊まりで集まる種別
         mult = tier === 'kanto_mega' ? 0.90 : tier === 'kansai_mega' ? 0.95 : 1.05;
-      } else if (/マラソン/.test(catText)) {
+      } else if (/(マラソン|駅伝|インバウンド連休)/.test(catText)) {
         // 早朝スタートで前泊需要が厚い
         mult = tier === 'kanto_mega' ? 0.85 : tier === 'kansai_mega' ? 0.90 : 1.05;
-      } else if (/(スポーツ|野球|Jリーグ|サッカー|相撲|花火|祭り|祭)/.test(catText)) {
+      } else if (/(スポーツ|野球|高校野球|甲子園|Jリーグ|サッカー|相撲|大相撲|競馬|競輪|ボートレース|競艇|レース|花火|祭り|祭|社寺|遊園地|水族館|動物園)/.test(catText)) {
         // 大都市圏では自宅から日帰り帰宅する参加者が大半
         mult = tier === 'kanto_mega' ? 0.48 : tier === 'kansai_mega' ? 0.60 : tier === 'hub_metro' ? 0.72 : 1.05;
-      } else if (/(ライブ|コンサート|フェス|アニメ|コミケ|展示会|エキスポ|EXPO)/.test(catText)) {
+      } else if (/(ライブ|コンサート|フェス|ファン|握手会|サイン会|声優|宝塚|ミュージカル|舞台|eスポーツ|アニメ|コミケ|展示会|エキスポ|EXPO|クルーズ|学生大会)/.test(catText)) {
         // 首都圏・関西は地元ファン比率が高く、地方都市は遠征宿泊比率が高い
         mult = tier === 'kanto_mega' ? 0.58 : tier === 'kansai_mega' ? 0.70 : tier === 'hub_metro' ? 0.80 : 1.08;
       } else {
@@ -21711,7 +21711,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
