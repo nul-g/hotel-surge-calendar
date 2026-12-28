@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T13:59:27.150122+00:00",
+  "checkedAt": "2026-12-28T14:55:04.992244+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-28T13:59:34.832313+00:00",
+    "updatedAt": "2026-12-28T14:55:12.745618+00:00",
     "summary": "地震: 茨城県沖 M3.8 最大震度3 (2026-12-28 00:03) / 地震: 国内震源域 M 最大震度3 (2026-12-28 00:03) / 地震: 熊本県天草・芦北地方 M2.8 最大震度3 (2026-12-27 22:15)",
     "activeItems": [
       {
@@ -67,6 +67,30 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【富山県気象警報・注意報】西部では、大雪に注意してください。富山県では、竜巻などの激しい突風や落雷に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "富山",
+        "lat": 36.6953,
+        "lng": 137.2113
+      },
+      {
+        "title": "【新潟県気象警報・注意報】新潟県では、高波や竜巻などの激しい突風、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "新潟",
+        "lat": 37.9026,
+        "lng": 139.0236
+      },
+      {
+        "title": "【富山県大雪警報・注意報】西部では、大雪に注意してください。",
+        "level": 4,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "富山",
+        "lat": 36.6953,
+        "lng": 137.2113
+      },
+      {
         "title": "【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -75,20 +99,20 @@
         "lng": 130.7417
       },
       {
-        "title": "【大分県気象警報・注意報】北部、西部では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
         "title": "【長崎県気象警報・注意報】南部、北部、壱岐・対馬では、強風に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "長崎",
         "lat": 32.7448,
         "lng": 129.8737
+      },
+      {
+        "title": "【大分県気象警報・注意報】北部、西部では、落雷に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "大分",
+        "lat": 33.2382,
+        "lng": 131.6126
       },
       {
         "title": "【佐賀県気象警報・注意報】北部では、強風に注意してください。",
@@ -100,35 +124,11 @@
       },
       {
         "title": "【福岡県気象警報・注意報】福岡、北九州地方では、強風に注意してください。福岡県では、落雷に注意してください。",
-        "level": 7,
+        "level": 2,
         "url": "https://www.jma.go.jp/bosai/",
         "pref": "福岡",
         "lat": 33.6064,
         "lng": 130.4183
-      },
-      {
-        "title": "【大阪府気象警報・注意報】大阪府では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大阪",
-        "lat": 34.6863,
-        "lng": 135.52
-      },
-      {
-        "title": "【兵庫県気象警報・注意報】北部では、高波に注意してください。兵庫県では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "兵庫",
-        "lat": 34.6913,
-        "lng": 135.183
-      },
-      {
-        "title": "【広島県気象警報・注意報】広島県では、落雷に注意してください。北部では、なだれに注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "広島",
-        "lat": 34.3966,
-        "lng": 132.4596
       }
     ],
     "hotelClosures": [
@@ -157,6 +157,18 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
+        "id": "live_富山_7",
+        "area": "富山周辺",
+        "lat": 36.6953,
+        "lng": 137.2113,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【富山県気象警報・注意報】西部では、大雪に注意してください。富山県では、竜巻などの激しい突風や落雷に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_熊本_7",
         "area": "熊本周辺",
         "lat": 32.7898,
@@ -166,18 +178,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_大分_7",
-        "area": "大分周辺",
-        "lat": 33.2382,
-        "lng": 131.6126,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【大分県気象警報・注意報】北部、西部では、落雷に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       },
       {
@@ -202,54 +202,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【佐賀県気象警報・注意報】北部では、強風に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_福岡_7",
-        "area": "福岡周辺",
-        "lat": 33.6064,
-        "lng": 130.4183,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【福岡県気象警報・注意報】福岡、北九州地方では、強風に注意してください。福岡県では、落雷に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_大阪_7",
-        "area": "大阪周辺",
-        "lat": 34.6863,
-        "lng": 135.52,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【大阪府気象警報・注意報】大阪府では、落雷に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_兵庫_7",
-        "area": "兵庫周辺",
-        "lat": 34.6913,
-        "lng": 135.183,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【兵庫県気象警報・注意報】北部では、高波に注意してください。兵庫県では、落雷に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_広島_7",
-        "area": "広島周辺",
-        "lat": 34.3966,
-        "lng": 132.4596,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【広島県気象警報・注意報】広島県では、落雷に注意してください。北部では、なだれに注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],
