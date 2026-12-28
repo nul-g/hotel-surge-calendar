@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T02:00:24.855608+00:00",
+  "checkedAt": "2026-12-28T03:53:15.167682+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -39,7 +39,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "3",
-    "updatedAt": "2026-12-28T02:00:31.129599+00:00",
+    "updatedAt": "2026-12-28T03:53:23.893709+00:00",
     "summary": "地震: 茨城県沖 M3.8 最大震度3 (2026-12-28 00:03) / 地震: 国内震源域 M 最大震度3 (2026-12-28 00:03) / 地震: 熊本県天草・芦北地方 M2.8 最大震度3 (2026-12-27 22:15)",
     "activeItems": [
       {
@@ -79,6 +79,38 @@
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
+        "title": "【静岡県気象警報・注意報】中部、伊豆、西部では、強風に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "静岡",
+        "lat": 34.9769,
+        "lng": 138.3831
+      },
+      {
+        "title": "【長野県気象警報・注意報】中部では、強風に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
+        "title": "【長野県暴風（雪）警報・注意報】中部では、強風に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "長野",
+        "lat": 36.6513,
+        "lng": 138.181
+      },
+      {
+        "title": "【静岡県暴風（雪）警報・注意報】中部、伊豆、西部では、強風に注意してください。",
+        "level": 2,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "静岡",
+        "lat": 34.9769,
+        "lng": 138.3831
+      },
+      {
         "title": "【宮崎県気象警報・注意報】宮崎県では、空気の乾燥した状態が続くため、火の取り扱いに注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/",
@@ -93,38 +125,6 @@
         "pref": "熊本",
         "lat": 32.7898,
         "lng": 130.7417
-      },
-      {
-        "title": "【長崎県気象警報・注意報】長崎県では、強風や落雷に注意してください。北部、壱岐・対馬、五島では、高波に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "長崎",
-        "lat": 32.7448,
-        "lng": 129.8737
-      },
-      {
-        "title": "【大分県気象警報・注意報】北部、西部では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "大分",
-        "lat": 33.2382,
-        "lng": 131.6126
-      },
-      {
-        "title": "【佐賀県気象警報・注意報】北部では、強風に注意してください。佐賀県では、落雷に注意してください。",
-        "level": 7,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "佐賀",
-        "lat": 33.2494,
-        "lng": 130.2988
-      },
-      {
-        "title": "【福岡県気象警報・注意報】福岡、北九州地方では、強風に注意してください。福岡県では、落雷に注意してください。",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/",
-        "pref": "福岡",
-        "lat": 33.6064,
-        "lng": 130.4183
       }
     ],
     "hotelClosures": [
@@ -153,6 +153,30 @@
         "sourceUrl": "https://note.com/hirokimiyano/n/n6260c37375ac"
       },
       {
+        "id": "live_静岡_7",
+        "area": "静岡周辺",
+        "lat": 34.9769,
+        "lng": 138.3831,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【静岡県気象警報・注意報】中部、伊豆、西部では、強風に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "id": "live_長野_7",
+        "area": "長野周辺",
+        "lat": 36.6513,
+        "lng": 138.181,
+        "radiusKm": 45,
+        "scoreBoost": 4,
+        "surgePct": 7,
+        "status": "水害・災害警戒（一部休業・避難受入注意）",
+        "note": "気象庁警報連動: 【長野県気象警報・注意報】中部では、強風に注意してください。",
+        "sourceUrl": "https://www.jma.go.jp/bosai/"
+      },
+      {
         "id": "live_宮崎_7",
         "area": "宮崎周辺",
         "lat": 31.9111,
@@ -174,18 +198,6 @@
         "surgePct": 7,
         "status": "水害・災害警戒（一部休業・避難受入注意）",
         "note": "気象庁警報連動: 【熊本県気象警報・注意報】天草・芦北地方では、強風に注意してください。",
-        "sourceUrl": "https://www.jma.go.jp/bosai/"
-      },
-      {
-        "id": "live_佐賀_7",
-        "area": "佐賀周辺",
-        "lat": 33.2494,
-        "lng": 130.2988,
-        "radiusKm": 45,
-        "scoreBoost": 4,
-        "surgePct": 7,
-        "status": "水害・災害警戒（一部休業・避難受入注意）",
-        "note": "気象庁警報連動: 【佐賀県気象警報・注意報】北部では、強風に注意してください。佐賀県では、落雷に注意してください。",
         "sourceUrl": "https://www.jma.go.jp/bosai/"
       }
     ],

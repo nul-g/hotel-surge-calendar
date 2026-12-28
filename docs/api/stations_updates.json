@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-28T02:00:31.747109+00:00",
+  "updatedAt": "2026-12-28T03:53:24.560802+00:00",
   "date": "2026-12-28",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
     {
-      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
-    },
-    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
     },
     {
       "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - 千葉テレビ放送株式会社",
