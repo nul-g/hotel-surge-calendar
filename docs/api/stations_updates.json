@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T20:36:39.505827+00:00",
+  "updatedAt": "2026-12-28T21:35:16.543450+00:00",
   "date": "2026-12-28",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -40,19 +40,19 @@
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
     },
     {
-      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
-    },
-    {
       "title": "「さらなる駅廃止」JR示す 黄色線区の花咲線・釧網線 第2回ＷＧ - 北海道新聞デジタル",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KRFZ5WGhEZ0E5ZWxwME5hU1lEakFzSWNoUElnWXlvUmZHaDgyMzZTWjhydVVsVU9lZGhEd210MllMSHhJeUtodlhiVDR5SnNscXJyQTdMbGowQQ?oc=5",
       "publishedAt": "Wed, 23 Dec 2026 12:14:14 GMT"
     },
     {
-      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - 千葉テレビ放送株式会社",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zcGZIdDJKdGxyVF9nYUJZTmZHOGFxbm5ydTE0eFUzN2FVaTFEeGJCZlZpZU1DUHc1LWUxbWVqemUzZXAtOTBTRk9ESVEyODJlUzNLLTV3eVRRLU1OODdv?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 21:57:13 GMT"
+      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
+    },
+    {
+      "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
+      "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
     }
   ]
 }
