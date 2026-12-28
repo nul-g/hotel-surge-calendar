@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T03:53:24.560802+00:00",
+  "updatedAt": "2026-12-28T05:02:12.087737+00:00",
   "date": "2026-12-28",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -15,14 +15,14 @@
       "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
     },
     {
-      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - 千葉テレビ放送株式会社",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zcGZIdDJKdGxyVF9nYUJZTmZHOGFxbm5ydTE0eFUzN2FVaTFEeGJCZlZpZU1DUHc1LWUxbWVqemUzZXAtOTBTRk9ESVEyODJlUzNLLTV3eVRRLU1OODdv?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 21:57:13 GMT"
-    },
-    {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zVmdjTlpfcWZpRHhTTmdNM1hLT3FUQ2NuSTZWYTFFNnRBeFFwdFE3alYzNTc1c0xYNFRZdWZCNlRJMVVHc2xCQVpsWjdLdW9NbUlwd0NNcXViNVJjX1Zicg?oc=5",
       "publishedAt": "Fri, 25 Dec 2026 22:50:00 GMT"
+    },
+    {
+      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - 千葉テレビ放送株式会社",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zcGZIdDJKdGxyVF9nYUJZTmZHOGFxbm5ydTE0eFUzN2FVaTFEeGJCZlZpZU1DUHc1LWUxbWVqemUzZXAtOTBTRk9ESVEyODJlUzNLLTV3eVRRLU1OODdv?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 21:57:13 GMT"
     },
     {
       "title": "「江津川本線を今年度で廃止します」自治体に届いた一通のメール、廃線となった旧ＪＲ三江線は代替バスも維持できず…「乗って守ろう」の合言葉もかなわず（読売新聞オンライン） - Yahoo!ニュース",
