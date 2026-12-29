@@ -3018,7 +3018,26 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_365028",
+    "id": "jma_extra_874197",
+    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
+    "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
+    "lat": 36.6513,
+    "lng": 138.181,
+    "startDate": "2026-12-29",
+    "endDate": "2026-12-30",
+    "scale": 75000,
+    "awayRate": 0.8,
+    "isWideArea": true,
+    "earlyStart": true,
+    "hasTrafficRestriction": true,
+    "time": "終日 (計画運休・避難・欠航警戒)",
+    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
+    "category": "災害・インフラ",
+    "status": "scheduled",
+    "statusNote": ""
+  },
+  {
+    "id": "jma_extra_488155",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (富山)",
     "venue": "富山内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6953,
@@ -3037,7 +3056,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_484559",
+    "id": "jma_extra_416673",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (石川)",
     "venue": "石川内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.5947,
@@ -3056,7 +3075,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_521353",
+    "id": "jma_extra_610513",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (福井)",
     "venue": "福井内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.0652,
@@ -3075,7 +3094,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_879253",
+    "id": "jma_extra_845730",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (静岡)",
     "venue": "静岡内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 34.9769,
@@ -3094,7 +3113,7 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_867824",
+    "id": "jma_extra_584335",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (愛知)",
     "venue": "愛知内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.1802,
@@ -3113,30 +3132,11 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_482271",
+    "id": "jma_extra_884865",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (岐阜)",
     "venue": "岐阜内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 35.3912,
     "lng": 136.7223,
-    "startDate": "2026-12-29",
-    "endDate": "2026-12-30",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
-    "id": "jma_extra_418860",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
-    "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 36.6513,
-    "lng": 138.181,
     "startDate": "2026-12-29",
     "endDate": "2026-12-30",
     "scale": 75000,
