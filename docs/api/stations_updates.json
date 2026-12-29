@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T01:35:46.830715+00:00",
+  "updatedAt": "2026-12-29T03:57:57.533602+00:00",
   "date": "2026-12-29",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -8,6 +8,11 @@
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
+      "publishedAt": "Mon, 28 Dec 2026 08:38:45 GMT"
     },
     {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
@@ -48,11 +53,6 @@
       "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
       "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
-    },
-    {
-      "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
     }
   ]
 }
