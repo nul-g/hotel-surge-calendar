@@ -1,58 +1,7 @@
 {
-  "updatedAt": "2026-12-29T16:44:35.590950+00:00",
+  "updatedAt": "2026-12-29T17:41:00.593637+00:00",
   "date": "2026-12-29",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
-  "items": [
-    {
-      "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
-    },
-    {
-      "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zVmdjTlpfcWZpRHhTTmdNM1hLT3FUQ2NuSTZWYTFFNnRBeFFwdFE3alYzNTc1c0xYNFRZdWZCNlRJMVVHc2xCQVpsWjdLdW9NbUlwd0NNcXViNVJjX1Zicg?oc=5",
-      "publishedAt": "Fri, 25 Dec 2026 22:50:00 GMT"
-    },
-    {
-      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
-      "publishedAt": "Mon, 28 Dec 2026 08:38:45 GMT"
-    },
-    {
-      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
-    },
-    {
-      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
-    },
-    {
-      "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
-    },
-    {
-      "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
-      "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
-    },
-    {
-      "title": "JR久留里線・廃線区間の代替交通 沿線住民に説明会開催へ 千葉・君津（チバテレ） - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9EdGFpb0hMVkExa0JxMkpQRlZ3V2ZmeUpWTG5hUFRVNWtQZ25Td1ZtUXBBT3d2Z2ZHLUlmdmNRNTVsMmVoeFVOYU1CRmFqeDNvRENHUTZZTEVvenBmZjduOUNCajZnV1FjX2Q0Sk5pcHpCa2VkM2Frc1Q1N2Vrc0E?oc=5",
-      "publishedAt": "Wed, 23 Dec 2026 08:02:50 GMT"
-    },
-    {
-      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
-      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
-    },
-    {
-      "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
-    }
-  ]
+  "items": []
 }
