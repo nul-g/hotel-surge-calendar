@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T14:48:36.657262+00:00",
+  "checkedAt": "2026-12-30T15:44:11.729585+00:00",
   "road": {
     "status": "監視中",
     "items": [],
@@ -32,7 +32,7 @@
     "maxRank": 10,
     "label": "災害救助法・特別警報級",
     "maxShindo": "4",
-    "updatedAt": "2026-12-30T14:48:45.877287+00:00",
+    "updatedAt": "2026-12-30T15:44:19.811593+00:00",
     "summary": "地震: 根室半島南東沖 M4.1 最大震度3 (2026-12-30 15:38) / 地震: 国内震源域 M 最大震度3 (2026-12-30 15:38) / 地震: 青森県津軽北部 M4.9 最大震度4 (2026-12-30 11:14)",
     "activeItems": [
       {
@@ -57,18 +57,6 @@
       {
         "title": "地震: 国内震源域 M 最大震度4 (2026-12-30 11:14)",
         "level": 3,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
-      },
-      {
-        "title": "地震: 茨城県沖 M3.8 最大震度3 (2026-12-28 00:03)",
-        "level": 2,
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
-        "lat": 36.4,
-        "lng": 140.7
-      },
-      {
-        "title": "地震: 国内震源域 M 最大震度3 (2026-12-28 00:03)",
-        "level": 2,
         "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map"
       },
       {
@@ -112,6 +100,22 @@
         "title": "【宮古島地方気象警報・注意報】宮古島地方では、高波に注意してください。",
         "level": 7,
         "url": "https://www.jma.go.jp/bosai/"
+      },
+      {
+        "title": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、土砂災害や強風、高波、竜巻などの激しい突風、落雷に注意してください。",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "鹿児島",
+        "lat": 31.5602,
+        "lng": 130.5581
+      },
+      {
+        "title": "【鹿児島県（奄美地方を除く）気象警報・注意報】薩摩、大隅、種子島・屋久島地方では、強風や落雷に注意してください。種子島・屋久島地",
+        "level": 7,
+        "url": "https://www.jma.go.jp/bosai/",
+        "pref": "鹿児島",
+        "lat": 31.5602,
+        "lng": 130.5581
       }
     ],
     "hotelClosures": [
