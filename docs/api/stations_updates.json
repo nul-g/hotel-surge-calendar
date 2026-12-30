@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-30T20:39:16.174401+00:00",
+  "updatedAt": "2026-12-30T21:36:08.125343+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
     {
-      "title": "かつての本州最北端駅で「200円で昭和の列車に乗り放題」その実態は？ 廃線なのに車内販売まで - 乗りものニュース",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11SFV3NDlZcTFmOGJyMkV5eG1HNW41bmlib0lXODNKbU0tclRBaU55NVEtVll0Q0FBeUpTTUhMMjJraktkVXJHVUt3?oc=5",
-      "publishedAt": "Wed, 30 Dec 2026 05:12:00 GMT"
-    },
-    {
       "title": "姿を消した木造駅舎と廃線の記憶 ことでん琴電屋島駅・屋島ケーブルの2019年の姿 (2026年12月30日掲載) - ライブドアニュース",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8wcUNGNWt6VDQ1NXpOQ0N1YWJWd21UU3VOLWZVaFMxMlFZT3kyb19uRzZvRC1RRU13bzJPeW9MbzN0blNyc3V1cHdLanFxOXRFOW40VVZuYXhDSnlveWc?oc=5",
       "publishedAt": "Wed, 30 Dec 2026 11:00:00 GMT"
+    },
+    {
+      "title": "かつての本州最北端駅で「200円で昭和の列車に乗り放題」その実態は？ 廃線なのに車内販売まで - 乗りものニュース",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11SFV3NDlZcTFmOGJyMkV5eG1HNW41bmlib0lXODNKbU0tclRBaU55NVEtVll0Q0FBeUpTTUhMMjJraktkVXJHVUt3?oc=5",
+      "publishedAt": "Wed, 30 Dec 2026 05:12:00 GMT"
     },
     {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
