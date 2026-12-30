@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T08:05:48.641178+00:00",
+  "updatedAt": "2026-12-30T09:46:37.310260+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -20,6 +20,11 @@
       "publishedAt": "Fri, 25 Dec 2026 22:50:00 GMT"
     },
     {
+      "title": "大人のための講座「廃線跡ウォーキング」 - 埼玉県",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZUlV3ZFluTzhwQ2VTeTZxVzZ2ZUVrYUNxdEJkRjhCcTlsUWI4anBmZFVubGVoN3N2S1FDelp1ZHpVdlQxeG1FaXBUbGpETk5TZV9ucXdmN0syUnJDY2R5d1RKMTNORncyU2VXdGxFSk5YYklnNjJudEd3?oc=5",
+      "publishedAt": "Fri, 25 Dec 2026 05:34:44 GMT"
+    },
+    {
       "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
       "publishedAt": "Mon, 28 Dec 2026 08:38:45 GMT"
@@ -30,14 +35,14 @@
       "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
     },
     {
-      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
-    },
-    {
       "title": "廃線から40年…旧駅舎に眠る＜開かずの金庫＞鉄道マニア垂涎のお宝が！：所さんのそこんトコロの画像 - www.tv-tokyo.co.jp",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBJMkxGT19NVjBaNUdYNUo5OTBJdkhZRFY2UVNRWXlVMGxBZ3RySE5KeU5ORDA5emVna1docEVaM1VqZXpCcHVEV3JqOHdVQzU1TW8wbHRMT1kwazA5b01vaG1aaXZ4ekNady1kR0ZiWUw3clJwSmZXQlcxQQ?oc=5",
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
+    },
+    {
+      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
@@ -48,11 +53,6 @@
       "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
       "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
-    },
-    {
-      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】 (BRAVO MOUNTAIN) - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSFVuNDNuZFRPdkhaMDVPU2Zma2h5Y3JjcUkzd1ItX2lVLUFhU2RJeHVtbkJWQzhvWXN5UElpU1AwWlFWdWcyQlhValU0Xzdhd0h0X3JHUU5VX3hmTVNfWi1ONVBKaXA0WnIxVGc1ZG5jOExOX09iTS03Q1A5YU9NWDBnSzdIVmxTLUZJLWhB?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
     }
   ]
 }
