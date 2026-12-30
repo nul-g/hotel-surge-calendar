@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:43:52.863542+00:00",
+  "updatedAt": "2026-12-30T19:46:14.518894+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -15,14 +15,14 @@
       "publishedAt": "Wed, 30 Dec 2026 11:00:00 GMT"
     },
     {
-      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
-      "publishedAt": "Tue, 29 Dec 2026 20:46:07 GMT"
-    },
-    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
+      "publishedAt": "Tue, 29 Dec 2026 20:46:07 GMT"
     },
     {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
@@ -45,14 +45,14 @@
       "publishedAt": "Sat, 19 Dec 2026 09:18:02 GMT"
     },
     {
-      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
-    },
-    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
+    },
+    {
+      "title": "群馬 「廃線ウォーク」が世界100選に - NHKニュース",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ES25Lb0xZdmxiT1hsM2NVR3p3X2JvV2EyVE9lVEc1MW9tS3I0WUNYLUV1ODZCNTI1VFE0V3VrYXUtNW1CcDRlSHE4aURqeXVtVHgxb2tHNHdkZlJVbWRZ?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     }
   ]
 }
