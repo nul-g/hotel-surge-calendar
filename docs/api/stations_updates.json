@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:46:37.310260+00:00",
+  "updatedAt": "2026-12-30T10:43:06.841135+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -8,6 +8,11 @@
       "title": "かつての本州最北端駅で「200円で昭和の列車に乗り放題」その実態は？ 廃線なのに車内販売まで - 乗りものニュース",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11SFV3NDlZcTFmOGJyMkV5eG1HNW41bmlib0lXODNKbU0tclRBaU55NVEtVll0Q0FBeUpTTUhMMjJraktkVXJHVUt3?oc=5",
       "publishedAt": "Wed, 30 Dec 2026 05:12:00 GMT"
+    },
+    {
+      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
+      "publishedAt": "Tue, 29 Dec 2026 20:46:07 GMT"
     },
     {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
@@ -25,11 +30,6 @@
       "publishedAt": "Fri, 25 Dec 2026 05:34:44 GMT"
     },
     {
-      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
-      "publishedAt": "Mon, 28 Dec 2026 08:38:45 GMT"
-    },
-    {
       "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
@@ -45,14 +45,14 @@
       "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
+      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】（BRAVO MOUNTAIN） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwNFF1VF96TXpPbTI3dFZCNWRFMzczQ1JNUU16b2VNQlkyRDVqQk5yUU9ULUpzNzZvY216U0EzeG9UYjFKekNZQWhnak4xWFp5SXBKaFBncWxUWVkwRU9hS3llZlFCUktkeDFxbVNwZjFfeVVhWUZZLUZGUEVWLWc?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
+    },
+    {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
-    },
-    {
-      "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
-      "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
     }
   ]
 }
