@@ -1,9 +1,14 @@
 {
-  "updatedAt": "2026-12-30T10:43:06.841135+00:00",
+  "updatedAt": "2026-12-30T11:38:37.592358+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
+    {
+      "title": "姿を消した木造駅舎と廃線の記憶 ことでん琴電屋島駅・屋島ケーブルの2019年の姿 (2026年12月30日掲載) - ライブドアニュース",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5aejgtTk96M2E0VUotSTI3YkFCTkZfQ21DTnA1bFpBam9pRjBoenVnb2tPdEdpTEtyNF8tT29RYzQ0ak1aU1hwNkFmTUZEUUppRzVFVjJSZ0gtWmJDMWxYWFhWa2NpWW1MSlprU3JuV3dnZGIzUWFXZE13?oc=5",
+      "publishedAt": "Wed, 30 Dec 2026 11:00:00 GMT"
+    },
     {
       "title": "かつての本州最北端駅で「200円で昭和の列車に乗り放題」その実態は？ 廃線なのに車内販売まで - 乗りものニュース",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE11SFV3NDlZcTFmOGJyMkV5eG1HNW41bmlib0lXODNKbU0tclRBaU55NVEtVll0Q0FBeUpTTUhMMjJraktkVXJHVUt3?oc=5",
@@ -48,11 +53,6 @@
       "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】（BRAVO MOUNTAIN） - Yahoo!ニュース",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwNFF1VF96TXpPbTI3dFZCNWRFMzczQ1JNUU16b2VNQlkyRDVqQk5yUU9ULUpzNzZvY216U0EzeG9UYjFKekNZQWhnak4xWFp5SXBKaFBncWxUWVkwRU9hS3llZlFCUktkeDFxbVNwZjFfeVVhWUZZLUZGUEVWLWc?oc=5",
       "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
-    },
-    {
-      "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
     }
   ]
 }
