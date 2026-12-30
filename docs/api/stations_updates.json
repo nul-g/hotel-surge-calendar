@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:49:29.345657+00:00",
+  "updatedAt": "2026-12-30T06:57:35.798469+00:00",
   "date": "2026-12-30",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -45,14 +45,14 @@
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
     },
     {
-      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】 (BRAVO MOUNTAIN) - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSFVuNDNuZFRPdkhaMDVPU2Zma2h5Y3JjcUkzd1ItX2lVLUFhU2RJeHVtbkJWQzhvWXN5UElpU1AwWlFWdWcyQlhValU0Xzdhd0h0X3JHUU5VX3hmTVNfWi1ONVBKaXA0WnIxVGc1ZG5jOExOX09iTS03Q1A5YU9NWDBnSzdIVmxTLUZJLWhB?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
-    },
-    {
       "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
       "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
+    },
+    {
+      "title": "紅葉の「碓氷峠ラリー」1日限定の特別な「廃線ウォーク」で体験してきた!【群馬県安中市】 (BRAVO MOUNTAIN) - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSFVuNDNuZFRPdkhaMDVPU2Zma2h5Y3JjcUkzd1ItX2lVLUFhU2RJeHVtbkJWQzhvWXN5UElpU1AwWlFWdWcyQlhValU0Xzdhd0h0X3JHUU5VX3hmTVNfWi1ONVBKaXA0WnIxVGc1ZG5jOExOX09iTS03Q1A5YU9NWDBnSzdIVmxTLUZJLWhB?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 02:12:17 GMT"
     }
   ]
 }
