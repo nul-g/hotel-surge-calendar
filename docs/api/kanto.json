@@ -1171,26 +1171,6 @@
     "statusNote": ""
   },
   {
-    "id": "ev230",
-    "title": "ウインターカップ2026 (全国高校バスケットボール選手権)",
-    "venue": "東京体育館 (渋谷区千駄ヶ谷)",
-    "lat": 35.6795,
-    "lng": 139.7124,
-    "startDate": "2026-12-23",
-    "endDate": "2026-12-29",
-    "scale": 22000,
-    "awayRate": 0.75,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": false,
-    "time": "09:00〜19:00",
-    "trafficNote": "JR千駄ヶ谷駅混雑、全国出場校選手・応援団の年末連泊による新宿・渋谷・四ツ谷周辺ホテル稼働上昇",
-    "category": "学生大会",
-    "source": "https://wintercup2026.japanbasketball.jp/",
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
     "id": "ev231",
     "title": "春高バレー 2027 (第79回全日本高校バレーボール選手権)",
     "venue": "東京体育館 (渋谷区千駄ヶ谷)",
@@ -4862,24 +4842,5 @@
     "trafficNote": "",
     "time": "",
     "status": "scheduled"
-  },
-  {
-    "id": "jma_extra_757839",
-    "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (東京)",
-    "venue": "東京内主要ターミナル駅・空港・幹線道路周辺",
-    "lat": 35.6895,
-    "lng": 139.6917,
-    "startDate": "2026-12-29",
-    "endDate": "2026-12-30",
-    "scale": 75000,
-    "awayRate": 0.8,
-    "isWideArea": true,
-    "earlyStart": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (計画運休・避難・欠航警戒)",
-    "trafficNote": "気象警報・災害警戒に伴う鉄道計画運休・航空欠航・高速道路通行止めおよび足止め・避難宿泊需要急増",
-    "category": "災害・インフラ",
-    "status": "scheduled",
-    "statusNote": ""
   }
 ]
