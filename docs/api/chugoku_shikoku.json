@@ -2329,13 +2329,13 @@
     "sourceUrl": "https://www.hiroshima-ekiden.com/about/"
   },
   {
-    "id": "jma_extra_427942",
+    "id": "jma_extra_231984",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (大分)",
     "venue": "大分内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.2382,
     "lng": 131.6126,
-    "startDate": "2026-12-30",
-    "endDate": "2026-12-31",
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-01",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
@@ -2348,13 +2348,13 @@
     "statusNote": ""
   },
   {
-    "id": "jma_extra_346980",
+    "id": "jma_extra_869677",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (高知)",
     "venue": "高知内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 33.5597,
     "lng": 133.5311,
-    "startDate": "2026-12-30",
-    "endDate": "2026-12-31",
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-01",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,

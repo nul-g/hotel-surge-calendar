@@ -317,25 +317,6 @@
     "statusNote": ""
   },
   {
-    "id": "ev108",
-    "title": "年末年始 新幹線「のぞみ」全席指定・帰省ラッシュ",
-    "venue": "東京駅・新大阪駅・博多駅周辺ターミナル",
-    "lat": 35.6812,
-    "lng": 139.7671,
-    "startDate": "2026-12-28",
-    "endDate": "2026-12-30",
-    "scale": 90000,
-    "awayRate": 0.6,
-    "isWideArea": true,
-    "hasTrafficRestriction": true,
-    "time": "終日 (指定席満席・前泊増)",
-    "trafficNote": "東海道・山陽新幹線「のぞみ」全席指定期間に伴い自由席なし・前泊/後泊需要急増",
-    "category": "交通規制",
-    "earlyStart": false,
-    "status": "scheduled",
-    "statusNote": ""
-  },
-  {
     "id": "ev110",
     "title": "成田山新勝寺 初詣 (正月三が日)",
     "venue": "成田山新勝寺・表参道 (成田市)",
@@ -4782,6 +4763,26 @@
     "category": "マラソン",
     "sourceUrl": "https://katsutamarathon.jp/",
     "sourceName": "勝田全国マラソン大会事務局公式"
+  },
+  {
+    "id": "nat_japan_camping_car_show_2027_yr2028",
+    "title": "ジャパンキャンピングカーショー2027",
+    "venue": "幕張メッセ 展示ホール1〜6（千葉市美浜区）",
+    "lat": 35.6484,
+    "lng": 140.0348,
+    "startDate": "2028-02-04",
+    "endDate": "2028-02-07",
+    "scale": 52000,
+    "awayRate": 0.35,
+    "isWideArea": false,
+    "earlyStart": false,
+    "hasTrafficRestriction": false,
+    "trafficNote": "アジア最大級のキャンピングカー展示会（2026年実績52,258人）。幕張周辺駐車場・宿泊混雑",
+    "time": "10:00-17:00",
+    "status": "scheduled",
+    "statusNote": "公式発表済（2027年2月5日〜8日）",
+    "category": "展示会",
+    "sourceUrl": "https://jrva-event.com/event/jccs2027/"
   },
   {
     "id": "nat_hakone_ekiden_2027_yr2028",

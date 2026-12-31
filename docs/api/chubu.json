@@ -3038,13 +3038,13 @@
     "status": "scheduled"
   },
   {
-    "id": "jma_extra_881284",
+    "id": "jma_extra_835657",
     "title": "【災害・インフラ警戒】気象特別警報・警報・注意報 (長野)",
     "venue": "長野内主要ターミナル駅・空港・幹線道路周辺",
     "lat": 36.6513,
     "lng": 138.181,
-    "startDate": "2026-12-30",
-    "endDate": "2026-12-31",
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-01",
     "scale": 75000,
     "awayRate": 0.8,
     "isWideArea": true,
