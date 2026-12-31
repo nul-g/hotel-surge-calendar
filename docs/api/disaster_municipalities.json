@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T14:49:51.717443",
+  "updatedAt": "2026-12-31T15:43:31.971823",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 6.14,
+  "elapsedSec": 8.54,
   "totalRecords": 14,
   "prefectureCount": 3,
   "byPrefecture": {
@@ -54,7 +54,7 @@
     "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【大東島地方気象警報・注意報】大東島地方では、強風や高波に注意してください。",
+        "title": "【石狩・空知・後志地方気象警報・注意報】石狩、後志地方では、風雪に注意してください。石狩・空知・後志地方では、電線等への着雪に注",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [],
@@ -122,15 +122,14 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
+          "municipalities": [],
           "hazards": [
-            "浸水"
+            "地震",
+            "孤立"
           ],
           "dates": []
         },
@@ -154,14 +153,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
           "hazards": [
-            "地震",
-            "孤立"
+            "浸水"
           ],
           "dates": []
         },
