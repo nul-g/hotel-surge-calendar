@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T12:47:53.536204",
+  "updatedAt": "2026-12-31T13:56:07.956054",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.83,
+  "elapsedSec": 5.38,
   "totalRecords": 14,
-  "prefectureCount": 4,
+  "prefectureCount": 3,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,15 +51,13 @@
         ]
       }
     ],
-    "千葉県": [
+    "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【千葉県気象警報・注意報】千葉県では、強風や高波、濃霧による視程障害に注意してください。",
+        "title": "【網走・北見・紋別地方気象警報・注意報】網走地方では、風雪に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [
-            "千葉県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -105,13 +103,27 @@
             }
           }
         ]
-      }
-    ],
-    "全国・未特定": [
+      },
       {
         "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
         "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
@@ -141,15 +153,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "洪水浸水想定区"
+            "長岡市"
           ],
           "hazards": [
-            "浸水"
+            "停電"
           ],
           "dates": []
         },
@@ -163,22 +175,6 @@
           "prefectures": [],
           "municipalities": [
             "キーウ市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "［停電情報］三条市で一時約400軒（12月28日） - 新潟日報",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE96b3g3aGNIVXpSN1ZCVm1RQldUN2FQUlAtaXRkQ2x2TFhoZ3ZBQ0VlazdWVllub3hTQTA0ckJEc2ZWdVE5LXJMX0tCNUJqTUtMX3ZqbzY0VFVWWFRzWHc?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "三条市"
           ],
           "hazards": [
             "停電"
@@ -249,7 +245,7 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
+        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】 - 日テレNEWS NNN",
         "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
         "details": {
           "prefectures": [],
@@ -258,9 +254,7 @@
             "避難所",
             "地震"
           ],
-          "dates": [
-            "2026-12-30"
-          ]
+          "dates": []
         },
         "officialLinks": []
       },
