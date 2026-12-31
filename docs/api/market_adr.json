@@ -1,0 +1,347 @@
+{
+  "updatedAt": "2026-12-31T12:35:00+09:00",
+  "sourceName": "HotelBank（メトロエンジンリサーチ）",
+  "sourceUrl": "https://hotelbank.jp/trends/japan-business-hotel-average-double-room-price-2026-47-prefectures/",
+  "publishedDate": "2026-12-05",
+  "listedMonth": "2026-12",
+  "estAdrMonth": "2026-10",
+  "prefectureCount": 47,
+  "nationwideListedDoubleYen": 15535,
+  "nationwideListedYoyPct": 6.0,
+  "cityRatio": 1.8,
+  "xoteloProbe": {
+    "enabled": false,
+    "note": "APIキー不要のXotelo (data.xotelo.com) 連携準備済み。GitHub Actions実行時に疎通確認します。"
+  },
+  "prefectures": {
+    "奈良": {
+      "listedDoubleYen": 23042,
+      "listedCount": 31,
+      "yoyPct": 62.6,
+      "estAdrYen": 11532,
+      "estAdrCount": 32
+    },
+    "東京": {
+      "listedDoubleYen": 20138,
+      "listedCount": 945,
+      "yoyPct": 7.7,
+      "estAdrYen": 17491,
+      "estAdrCount": 913
+    },
+    "長野": {
+      "listedDoubleYen": 19172,
+      "listedCount": 159,
+      "yoyPct": 14.6,
+      "estAdrYen": 8534,
+      "estAdrCount": 169
+    },
+    "京都": {
+      "listedDoubleYen": 18899,
+      "listedCount": 339,
+      "yoyPct": 5.7,
+      "estAdrYen": 19704,
+      "estAdrCount": 326
+    },
+    "高知": {
+      "listedDoubleYen": 18883,
+      "listedCount": 61,
+      "yoyPct": 2.1,
+      "estAdrYen": 8795,
+      "estAdrCount": 66
+    },
+    "福井": {
+      "listedDoubleYen": 17508,
+      "listedCount": 40,
+      "yoyPct": 18.6,
+      "estAdrYen": 7690,
+      "estAdrCount": 46
+    },
+    "北海道": {
+      "listedDoubleYen": 17368,
+      "listedCount": 389,
+      "yoyPct": -6.4,
+      "estAdrYen": 9385,
+      "estAdrCount": 434
+    },
+    "沖縄": {
+      "listedDoubleYen": 17115,
+      "listedCount": 204,
+      "yoyPct": 9.7,
+      "estAdrYen": 9103,
+      "estAdrCount": 197
+    },
+    "神奈川": {
+      "listedDoubleYen": 17070,
+      "listedCount": 209,
+      "yoyPct": 1.7,
+      "estAdrYen": 9670,
+      "estAdrCount": 210
+    },
+    "千葉": {
+      "listedDoubleYen": 16394,
+      "listedCount": 164,
+      "yoyPct": 7.0,
+      "estAdrYen": 8334,
+      "estAdrCount": 165
+    },
+    "石川": {
+      "listedDoubleYen": 16391,
+      "listedCount": 109,
+      "yoyPct": 20.6,
+      "estAdrYen": 10003,
+      "estAdrCount": 110
+    },
+    "和歌山": {
+      "listedDoubleYen": 15924,
+      "listedCount": 65,
+      "yoyPct": 9.4,
+      "estAdrYen": 6187,
+      "estAdrCount": 69
+    },
+    "香川": {
+      "listedDoubleYen": 15922,
+      "listedCount": 90,
+      "yoyPct": 14.6,
+      "estAdrYen": 7027,
+      "estAdrCount": 91
+    },
+    "岐阜": {
+      "listedDoubleYen": 15810,
+      "listedCount": 117,
+      "yoyPct": 10.3,
+      "estAdrYen": 8138,
+      "estAdrCount": 122
+    },
+    "島根": {
+      "listedDoubleYen": 15522,
+      "listedCount": 55,
+      "yoyPct": 7.9,
+      "estAdrYen": 7666,
+      "estAdrCount": 57
+    },
+    "山形": {
+      "listedDoubleYen": 15469,
+      "listedCount": 65,
+      "yoyPct": 1.3,
+      "estAdrYen": 7408,
+      "estAdrCount": 71
+    },
+    "鳥取": {
+      "listedDoubleYen": 15404,
+      "listedCount": 48,
+      "yoyPct": 11.3,
+      "estAdrYen": 6984,
+      "estAdrCount": 53
+    },
+    "山梨": {
+      "listedDoubleYen": 15356,
+      "listedCount": 73,
+      "yoyPct": -0.8,
+      "estAdrYen": 8280,
+      "estAdrCount": 72
+    },
+    "大分": {
+      "listedDoubleYen": 15310,
+      "listedCount": 87,
+      "yoyPct": 5.4,
+      "estAdrYen": 6368,
+      "estAdrCount": 89
+    },
+    "愛知": {
+      "listedDoubleYen": 15307,
+      "listedCount": 306,
+      "yoyPct": 7.3,
+      "estAdrYen": 10126,
+      "estAdrCount": 322
+    },
+    "兵庫": {
+      "listedDoubleYen": 15131,
+      "listedCount": 163,
+      "yoyPct": 8.2,
+      "estAdrYen": 8040,
+      "estAdrCount": 167
+    },
+    "岩手": {
+      "listedDoubleYen": 15081,
+      "listedCount": 77,
+      "yoyPct": 9.2,
+      "estAdrYen": 6953,
+      "estAdrCount": 84
+    },
+    "岡山": {
+      "listedDoubleYen": 15072,
+      "listedCount": 100,
+      "yoyPct": -3.1,
+      "estAdrYen": 8021,
+      "estAdrCount": 98
+    },
+    "秋田": {
+      "listedDoubleYen": 15034,
+      "listedCount": 54,
+      "yoyPct": 7.3,
+      "estAdrYen": 8045,
+      "estAdrCount": 57
+    },
+    "広島": {
+      "listedDoubleYen": 15022,
+      "listedCount": 170,
+      "yoyPct": 8.6,
+      "estAdrYen": 9220,
+      "estAdrCount": 186
+    },
+    "群馬": {
+      "listedDoubleYen": 14996,
+      "listedCount": 95,
+      "yoyPct": 5.6,
+      "estAdrYen": 6898,
+      "estAdrCount": 101
+    },
+    "福岡": {
+      "listedDoubleYen": 14805,
+      "listedCount": 342,
+      "yoyPct": 10.3,
+      "estAdrYen": 12822,
+      "estAdrCount": 341
+    },
+    "福島": {
+      "listedDoubleYen": 14744,
+      "listedCount": 131,
+      "yoyPct": 5.5,
+      "estAdrYen": 6424,
+      "estAdrCount": 156
+    },
+    "新潟": {
+      "listedDoubleYen": 14713,
+      "listedCount": 122,
+      "yoyPct": 5.8,
+      "estAdrYen": 7267,
+      "estAdrCount": 126
+    },
+    "茨城": {
+      "listedDoubleYen": 14619,
+      "listedCount": 169,
+      "yoyPct": 2.4,
+      "estAdrYen": 7040,
+      "estAdrCount": 187
+    },
+    "静岡": {
+      "listedDoubleYen": 14619,
+      "listedCount": 222,
+      "yoyPct": 7.8,
+      "estAdrYen": 7538,
+      "estAdrCount": 221
+    },
+    "宮城": {
+      "listedDoubleYen": 14460,
+      "listedCount": 140,
+      "yoyPct": 7.0,
+      "estAdrYen": 8478,
+      "estAdrCount": 140
+    },
+    "大阪": {
+      "listedDoubleYen": 14341,
+      "listedCount": 525,
+      "yoyPct": -1.3,
+      "estAdrYen": 10153,
+      "estAdrCount": 507
+    },
+    "青森": {
+      "listedDoubleYen": 14242,
+      "listedCount": 83,
+      "yoyPct": 16.4,
+      "estAdrYen": 10835,
+      "estAdrCount": 88
+    },
+    "埼玉": {
+      "listedDoubleYen": 14121,
+      "listedCount": 140,
+      "yoyPct": -0.6,
+      "estAdrYen": 7832,
+      "estAdrCount": 147
+    },
+    "滋賀": {
+      "listedDoubleYen": 14072,
+      "listedCount": 76,
+      "yoyPct": 3.6,
+      "estAdrYen": 7568,
+      "estAdrCount": 80
+    },
+    "熊本": {
+      "listedDoubleYen": 13907,
+      "listedCount": 117,
+      "yoyPct": 8.6,
+      "estAdrYen": 8248,
+      "estAdrCount": 126
+    },
+    "長崎": {
+      "listedDoubleYen": 13662,
+      "listedCount": 120,
+      "yoyPct": 5.5,
+      "estAdrYen": 7407,
+      "estAdrCount": 129
+    },
+    "佐賀": {
+      "listedDoubleYen": 13391,
+      "listedCount": 48,
+      "yoyPct": 6.8,
+      "estAdrYen": 7179,
+      "estAdrCount": 49
+    },
+    "山口": {
+      "listedDoubleYen": 13235,
+      "listedCount": 94,
+      "yoyPct": 1.0,
+      "estAdrYen": 6780,
+      "estAdrCount": 98
+    },
+    "富山": {
+      "listedDoubleYen": 13199,
+      "listedCount": 61,
+      "yoyPct": 2.9,
+      "estAdrYen": 7387,
+      "estAdrCount": 72
+    },
+    "三重": {
+      "listedDoubleYen": 12957,
+      "listedCount": 89,
+      "yoyPct": 7.8,
+      "estAdrYen": 8104,
+      "estAdrCount": 92
+    },
+    "鹿児島": {
+      "listedDoubleYen": 12811,
+      "listedCount": 147,
+      "yoyPct": 2.6,
+      "estAdrYen": 6488,
+      "estAdrCount": 159
+    },
+    "愛媛": {
+      "listedDoubleYen": 12469,
+      "listedCount": 99,
+      "yoyPct": 2.3,
+      "estAdrYen": 6430,
+      "estAdrCount": 100
+    },
+    "栃木": {
+      "listedDoubleYen": 12441,
+      "listedCount": 126,
+      "yoyPct": -1.5,
+      "estAdrYen": 7235,
+      "estAdrCount": 137
+    },
+    "宮崎": {
+      "listedDoubleYen": 12159,
+      "listedCount": 83,
+      "yoyPct": 4.6,
+      "estAdrYen": 6632,
+      "estAdrCount": 86
+    },
+    "徳島": {
+      "listedDoubleYen": 11693,
+      "listedCount": 68,
+      "yoyPct": 1.3,
+      "estAdrYen": 5793,
+      "estAdrCount": 75
+    }
+  }
+}

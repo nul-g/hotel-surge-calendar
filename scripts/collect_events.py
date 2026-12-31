@@ -1483,6 +1483,274 @@ def fetch_imozuru_leads(event_candidates: dict, today_str: str, max_seeds: int =
     }
 
 
+
+DISASTER_MUNICIPAL_QUERIES = {
+    "evac_infra": "避難指示 OR 災害救助法 OR 断水 OR 停電 OR 孤立 OR 土砂災害 OR 浸水 OR 道路寸断",
+    "recovery_transport": "避難所 OR 火山噴火 OR 降灰 OR 津波警報 OR 地震震度 OR 復旧見込み OR 通行止め解除",
+}
+DISASTER_OFFICIAL_HOST_RE = re.compile(
+    r"(\.lg\.jp|\.go\.jp|fdma\.go\.jp|jma\.go\.jp|mlit\.go\.jp|bousai|bosai|/disaster|/saigai|/hinan|/eq)",
+    re.I,
+)
+DISASTER_MUNI_RE = re.compile(r"([一-龠ぁ-んァ-ヶー]{2,7}(?:市|区|町|村))")
+DISASTER_MUNI_STOPWORDS = ("各市", "全市", "同市", "当市", "本市", "各町", "全町", "同町", "当町", "各村", "全村", "市区", "町村", "地区", "区域", "山区", "校区", "街区", "北区", "南区", "東区", "西区", "中央区")
+DISASTER_HAZARD_RE = re.compile(
+    r"(避難指示|避難所|災害救助法|断水|停電|孤立|土砂災害|浸水|通行止め|運休|欠航|噴火|降灰|津波|地震|震度[3-7][強弱]?)"
+)
+
+
+def _extract_disaster_muni_details(text: str) -> dict:
+    """本文テキストから都道府県・市町村・被害種別・日付を抽出する"""
+    plain = re.sub(r"<[^>]+>", " ", text or "")
+    plain = re.sub(r"\s+", " ", plain)
+    base = _extract_imozuru_hints(plain)
+    munis = []
+    for m in DISASTER_MUNI_RE.findall(plain):
+        if any(sw in m for sw in DISASTER_MUNI_STOPWORDS):
+            continue
+        if m.startswith(("都", "道", "府", "県", "の", "は", "が", "に", "で", "を", "と", "や", "も")):
+            m = m[1:]
+        if len(m) < 2:
+            continue
+        if m not in munis:
+            munis.append(m)
+        if len(munis) >= 10:
+            break
+    hazards = []
+    for h in DISASTER_HAZARD_RE.findall(plain):
+        if h not in hazards:
+            hazards.append(h)
+        if len(hazards) >= 8:
+            break
+    return {
+        "prefectures": base["prefectures"],
+        "municipalities": munis,
+        "hazards": hazards,
+        "dates": base["dates"],
+    }
+
+
+def fetch_imozuru_disaster_municipality_details(infra_status: dict, today_str: str, max_seeds: int = 18, budget_sec: float = 35.0) -> dict:
+    """災害情報をimozuru方式で1〜2段追跡し、全国市町村ごとの詳細データを都道府県別に保存する"""
+    import time
+    t0 = time.monotonic()
+    seeds = []
+
+    # 1) 既存infra_statusのactiveItemsを優先シードとして投入
+    ds_items = ((infra_status or {}).get("disasterStatus") or {}).get("activeItems") or []
+    for it in ds_items[:6]:
+        url = (it or {}).get("url") or ""
+        title = (it or {}).get("title") or ""
+        if url:
+            seeds.append(("jma_active", title, url))
+
+    # 2) 市町村レベルの災害・復旧ニュースRSSを追加照会
+    seen_rss = set()
+    for q_key, q_str in DISASTER_MUNICIPAL_QUERIES.items():
+        rss_url = (
+            "https://news.google.com/rss/search?q="
+            + quote_plus(q_str)
+            + "&hl=ja&gl=JP&ceid=JP:ja"
+        )
+        try:
+            xml_text = fetch_text(rss_url, timeout=12)
+            root = ET.fromstring(xml_text)
+            for item in root.findall("./channel/item")[:8]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                if not title or not link or link in seen_rss:
+                    continue
+                seen_rss.add(link)
+                seeds.append((q_key, title, link))
+        except Exception as exc:
+            print(f"Disaster imozuru RSS ({q_key}) skipped: {exc}")
+
+    records = []
+    by_pref: dict[str, list[dict]] = {}
+    visited = set()
+
+    for src_key, seed_title, seed_url in seeds[:max_seeds]:
+        if time.monotonic() - t0 >= budget_sec:
+            break
+        if seed_url in visited:
+            continue
+        visited.add(seed_url)
+        try:
+            html_1 = fetch_text(seed_url, timeout=6)
+        except Exception:
+            html_1 = ""
+        detail_1 = _extract_disaster_muni_details((seed_title or "") + " " + (html_1 or ""))
+        official_links = []
+        if html_1:
+            for href in re.findall(r'href=["\'](https?://[^"\'#\s]+)["\']', html_1, flags=re.I):
+                low = href.lower()
+                if any(ext in low for ext in (".pdf", ".jpg", ".jpeg", ".png", ".gif", ".svg", ".css", ".js")):
+                    continue
+                if any(h in low for h in IMOZURU_SKIP_HOSTS):
+                    continue
+                if not DISASTER_OFFICIAL_HOST_RE.search(href):
+                    continue
+                if href in visited:
+                    continue
+                visited.add(href)
+                try:
+                    html_2 = fetch_text(href, timeout=6)
+                    if html_2:
+                        official_links.append({
+                            "url": href,
+                            "details": _extract_disaster_muni_details(html_2),
+                        })
+                except Exception:
+                    continue
+                if len(official_links) >= 2 or (time.monotonic() - t0 >= budget_sec):
+                    break
+
+        if detail_1["municipalities"] or detail_1["hazards"] or official_links:
+            rec = {
+                "sourceGroup": src_key,
+                "title": seed_title,
+                "url": seed_url,
+                "details": detail_1,
+                "officialLinks": official_links,
+            }
+            records.append(rec)
+            target_prefs = detail_1["prefectures"] or ["全国・未特定"]
+            for pf in target_prefs:
+                by_pref.setdefault(pf, []).append(rec)
+
+    return {
+        "updatedAt": datetime.now().isoformat(),
+        "date": today_str,
+        "urlsChecked": len(visited),
+        "elapsedSec": round(time.monotonic() - t0, 2),
+        "totalRecords": len(records),
+        "prefectureCount": len(by_pref),
+        "byPrefecture": by_pref,
+    }
+
+
+
+
+def _parse_hotelbank_47_table(html_text: str) -> dict:
+    """HotelBankの47都道府県ビジネスホテル価格表から掲載価格・前年同月比・推定成約ADRを抽出する"""
+    if not html_text:
+        return {}
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html_text, flags=re.S | re.I)
+    parsed = {}
+    for row in rows:
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, flags=re.S | re.I)]
+        if len(cells) < 6:
+            continue
+        pref_raw = next((c for c in cells[:3] if re.match(r"^(北海道|東京都|大阪府|京都府|[一-龠]{2,3}県)$", c)), "")
+        if not pref_raw:
+            continue
+        pref_short = re.sub(r"(都|府|県)$", "", pref_raw)
+        row_joined = " ".join(cells)
+        yen_vals = [int(v.replace(",", "")) for v in re.findall(r"¥([0-9,]{4,6})", row_joined)]
+        yoy_m = re.search(r"([+\-−]\d+(?:\.\d+)?)%", row_joined)
+        if len(yen_vals) >= 2:
+            listed = yen_vals[0]
+            est_adr = yen_vals[-1]
+            yoy = float(yoy_m.group(1).replace("−", "-")) if yoy_m else None
+            if 5000 <= listed <= 60000 and 3000 <= est_adr <= 40000:
+                parsed[pref_short] = {
+                    "listedDoubleYen": listed,
+                    "yoyPct": yoy,
+                    "estAdrYen": est_adr,
+                }
+    return parsed
+
+
+def _probe_xotelo_free_api() -> dict:
+    """APIキー不要のXotelo (data.xotelo.com) への軽量疎通確認"""
+    url = "https://data.xotelo.com/api/list?location_key=g298184&offset=0&limit=3"
+    try:
+        raw = fetch_text(url, timeout=8)
+        data = json.loads(raw)
+        items = ((data.get("result") or {}).get("list") or [])
+        if items:
+            return {
+                "enabled": True,
+                "status": "ok",
+                "sampleCount": len(items),
+                "sampleHotel": items[0].get("name", ""),
+                "note": "Xotelo無料API疎通確認済み（キー不要）",
+            }
+        return {"enabled": False, "status": "empty", "note": "Xotelo応答が空でした"}
+    except Exception as exc:
+        return {"enabled": False, "status": "unreachable", "note": f"Xotelo疎通スキップ: {exc}"}
+
+
+def fetch_market_adr_snapshot(today_str: str, existing_path: str) -> dict:
+    """HotelBank公開記事から47都道府県ビジネスホテル実勢相場を更新し、Xotelo疎通を確認する"""
+    snapshot = {}
+    if os.path.exists(existing_path):
+        try:
+            with open(existing_path, "r", encoding="utf-8") as f:
+                snapshot = json.load(f)
+        except Exception:
+            snapshot = {}
+
+    # 1) HotelBankの最新47都道府県ビジネスホテル相場記事をRSS経由で探索
+    candidate_urls = []
+    rss_url = (
+        "https://news.google.com/rss/search?q="
+        + quote_plus("site:hotelbank.jp 47都道府県 ビジネスホテル ADR")
+        + "&hl=ja&gl=JP&ceid=JP:ja"
+    )
+    try:
+        xml_text = fetch_text(rss_url, timeout=10)
+        root = ET.fromstring(xml_text)
+        for item in root.findall("./channel/item")[:3]:
+            link = (item.findtext("link") or "").strip()
+            if link:
+                candidate_urls.append(link)
+    except Exception as exc:
+        print(f"HotelBank RSS lookup skipped: {exc}")
+
+    # 既知の最新公開記事もフォールバック候補に含める
+    default_url = snapshot.get("sourceUrl") or "https://hotelbank.jp/trends/japan-business-hotel-average-double-room-price-2026-47-prefectures/"
+    if default_url not in candidate_urls:
+        candidate_urls.append(default_url)
+
+    updated_from_live = False
+    for url in candidate_urls[:2]:
+        try:
+            html_text = fetch_text(url, timeout=12)
+            parsed = _parse_hotelbank_47_table(html_text)
+            if len(parsed) >= 40:
+                merged = dict(snapshot.get("prefectures") or {})
+                for pk, vals in parsed.items():
+                    base = dict(merged.get(pk) or {})
+                    base["listedDoubleYen"] = vals["listedDoubleYen"]
+                    if vals["yoyPct"] is not None:
+                        base["yoyPct"] = vals["yoyPct"]
+                    base["estAdrYen"] = vals["estAdrYen"]
+                    merged[pk] = base
+                snapshot["prefectures"] = merged
+                snapshot["prefectureCount"] = len(merged)
+                snapshot["sourceUrl"] = url
+                snapshot["sourceName"] = "HotelBank（メトロエンジンリサーチ）"
+                snapshot["updatedAt"] = datetime.now().isoformat()
+                snapshot["date"] = today_str
+                snapshot["liveFetched"] = True
+                updated_from_live = True
+                break
+        except Exception as exc:
+            print(f"HotelBank fetch skipped ({url}): {exc}")
+
+    if not updated_from_live:
+        snapshot["liveFetched"] = False
+        snapshot.setdefault("date", today_str)
+        snapshot.setdefault("prefectures", {})
+        snapshot["prefectureCount"] = len(snapshot.get("prefectures") or {})
+
+    # 2) Xotelo無料API疎通プローブ（キー不要・失敗時は偽装せずステータスのみ記録）
+    snapshot["xoteloProbe"] = _probe_xotelo_free_api()
+    return snapshot
+
+
 def fetch_station_updates(today_str: str) -> dict:
     """廃線・駅廃止・駅閉鎖・新駅開業などの更新情報をRSSから収集する"""
     rss_url = "https://news.google.com/rss/search?q=" + quote_plus("廃線 OR 駅廃止 OR 駅閉鎖 OR 新駅開業") + "&hl=ja&gl=JP&ceid=JP:ja"
@@ -1638,6 +1906,17 @@ def main() -> None:
     with open(os.path.join(OUTPUT_DIR, "imozuru_leads.json"), "w", encoding="utf-8") as f:
         json.dump(imozuru_leads, f, ensure_ascii=False, indent=2)
     print(f"Imozuru leads saved: {imozuru_leads.get('leadCount', 0)} leads ({imozuru_leads.get('seedsChecked', 0)} URLs checked in {imozuru_leads.get('elapsedSec', 0)}s)")
+
+    disaster_munis = fetch_imozuru_disaster_municipality_details(infra_status, today_str)
+    with open(os.path.join(OUTPUT_DIR, "disaster_municipalities.json"), "w", encoding="utf-8") as f:
+        json.dump(disaster_munis, f, ensure_ascii=False, indent=2)
+    print(f"Disaster municipality details saved: {disaster_munis.get('totalRecords', 0)} records across {disaster_munis.get('prefectureCount', 0)} prefectures")
+
+    market_adr_path = os.path.join(OUTPUT_DIR, "market_adr.json")
+    market_adr = fetch_market_adr_snapshot(today_str, market_adr_path)
+    with open(market_adr_path, "w", encoding="utf-8") as f:
+        json.dump(market_adr, f, ensure_ascii=False, indent=2)
+    print(f"Market ADR saved: {market_adr.get('prefectureCount', 0)} prefectures (live={market_adr.get('liveFetched', False)})")
 
     google_hotels_snapshot = fetch_google_hotel_snapshots(today_str, all_events)
     with open(os.path.join(OUTPUT_DIR, "google_hotels.json"), "w", encoding="utf-8") as f:

@@ -20831,65 +20831,65 @@
 
     // 全国座標からホテル供給キャパシティ定数 C を自動推定
     const MAJOR_METRO_HUBS = [
-      { name: '東京23区', lat: 35.6812, lng: 139.7671, r: 25, c: 2.0, roomsK: 160, basePriceYen: 12500 },
-      { name: '大阪中心部', lat: 34.6937, lng: 135.5023, r: 18, c: 2.5, roomsK: 85, basePriceYen: 10000 },
-      { name: '名古屋中心部', lat: 35.1709, lng: 136.8815, r: 15, c: 3.5, roomsK: 38, basePriceYen: 9000 },
-      { name: '福岡都市圏', lat: 33.5902, lng: 130.4207, r: 18, c: 4.0, roomsK: 36, basePriceYen: 9000 },
-      { name: '札幌中心部', lat: 43.0687, lng: 141.3508, r: 15, c: 4.0, roomsK: 34, basePriceYen: 9500 },
-      { name: '京都中心部', lat: 35.0116, lng: 135.7681, r: 12, c: 4.0, roomsK: 45, basePriceYen: 11000 },
-      { name: '仙台中心部', lat: 38.2601, lng: 140.8824, r: 12, c: 4.5, roomsK: 18, basePriceYen: 8500 },
-      { name: '広島中心部', lat: 34.3977, lng: 132.4754, r: 12, c: 4.5, roomsK: 16, basePriceYen: 8500 }
+      { name: '東京23区', lat: 35.6812, lng: 139.7671, r: 25, c: 2.0, roomsK: 160, basePriceYen: 17491 },
+      { name: '大阪中心部', lat: 34.6937, lng: 135.5023, r: 18, c: 2.5, roomsK: 85, basePriceYen: 10153 },
+      { name: '名古屋中心部', lat: 35.1709, lng: 136.8815, r: 15, c: 3.5, roomsK: 38, basePriceYen: 10126 },
+      { name: '福岡都市圏', lat: 33.5902, lng: 130.4207, r: 18, c: 4.0, roomsK: 36, basePriceYen: 12822 },
+      { name: '札幌中心部', lat: 43.0687, lng: 141.3508, r: 15, c: 4.0, roomsK: 34, basePriceYen: 9385 },
+      { name: '京都中心部', lat: 35.0116, lng: 135.7681, r: 12, c: 4.0, roomsK: 45, basePriceYen: 19704 },
+      { name: '仙台中心部', lat: 38.2601, lng: 140.8824, r: 12, c: 4.5, roomsK: 18, basePriceYen: 8478 },
+      { name: '広島中心部', lat: 34.3977, lng: 132.4754, r: 12, c: 4.5, roomsK: 16, basePriceYen: 9220 }
     ];
 
     // 47都道府県の都市規模・鉄道/高速道路インフラプロファイル
     const PREF_INFRA_47 = [
-      { name: '北海道', lat: 43.0642, lng: 141.3469, c: 4.0, rail: 0.55, car: 0.90, island: false, roomsK: 119.9, basePriceYen: 8500 },
-      { name: '青森', lat: 40.8244, lng: 140.7400, c: 5.8, rail: 0.45, car: 0.85, island: false, roomsK: 19.3, basePriceYen: 7000 },
-      { name: '岩手', lat: 39.7036, lng: 141.1527, c: 5.8, rail: 0.45, car: 0.85, island: false, roomsK: 21.3, basePriceYen: 7000 },
-      { name: '宮城', lat: 38.2688, lng: 140.8721, c: 4.1, rail: 0.72, car: 0.80, island: false, roomsK: 32.8, basePriceYen: 8500 },
-      { name: '秋田', lat: 39.7186, lng: 140.1024, c: 6.2, rail: 0.38, car: 0.88, island: false, roomsK: 15.6, basePriceYen: 6800 },
-      { name: '山形', lat: 38.2404, lng: 140.3636, c: 6.0, rail: 0.42, car: 0.88, island: false, roomsK: 18.7, basePriceYen: 7000 },
-      { name: '福島', lat: 37.7503, lng: 140.4676, c: 5.0, rail: 0.52, car: 0.85, island: false, roomsK: 40.7, basePriceYen: 7200 },
-      { name: '茨城', lat: 36.3418, lng: 140.4468, c: 5.8, rail: 0.60, car: 0.85, island: false, roomsK: 10, basePriceYen: 7500 },
-      { name: '栃木', lat: 36.5657, lng: 139.8836, c: 4.8, rail: 0.62, car: 0.85, island: false, roomsK: 36.8, basePriceYen: 7800 },
-      { name: '群馬', lat: 36.3912, lng: 139.0609, c: 4.9, rail: 0.58, car: 0.88, island: false, roomsK: 30.1, basePriceYen: 7500 },
-      { name: '埼玉', lat: 35.8574, lng: 139.6489, c: 3.4, rail: 0.92, car: 0.65, island: false, roomsK: 14, basePriceYen: 8500 },
-      { name: '千葉', lat: 35.6051, lng: 140.1233, c: 3.4, rail: 0.90, car: 0.68, island: false, roomsK: 26, basePriceYen: 9500 },
-      { name: '東京', lat: 35.6895, lng: 139.6917, c: 1.9, rail: 1.00, car: 0.45, island: false, roomsK: 219.5, basePriceYen: 12500 },
-      { name: '神奈川', lat: 35.4478, lng: 139.6425, c: 2.8, rail: 0.96, car: 0.55, island: false, roomsK: 28, basePriceYen: 10000 },
-      { name: '新潟', lat: 37.9026, lng: 139.0236, c: 4.6, rail: 0.55, car: 0.85, island: false, roomsK: 43.9, basePriceYen: 7500 },
-      { name: '富山', lat: 36.6953, lng: 137.2113, c: 5.6, rail: 0.55, car: 0.85, island: false, roomsK: 15.9, basePriceYen: 7500 },
-      { name: '石川', lat: 36.5947, lng: 136.6256, c: 4.6, rail: 0.60, car: 0.82, island: false, roomsK: 28.9, basePriceYen: 8800 },
-      { name: '福井', lat: 36.0652, lng: 136.2216, c: 5.8, rail: 0.52, car: 0.85, island: false, roomsK: 15.9, basePriceYen: 7500 },
-      { name: '山梨', lat: 35.6642, lng: 138.5684, c: 5.2, rail: 0.48, car: 0.88, island: false, roomsK: 27.2, basePriceYen: 8000 },
-      { name: '長野', lat: 36.6513, lng: 138.1810, c: 4.6, rail: 0.50, car: 0.88, island: false, roomsK: 63.5, basePriceYen: 8200 },
-      { name: '岐阜', lat: 35.3912, lng: 136.7223, c: 5.0, rail: 0.62, car: 0.85, island: false, roomsK: 27.3, basePriceYen: 7600 },
-      { name: '静岡', lat: 34.9769, lng: 138.3831, c: 4.2, rail: 0.70, car: 0.82, island: false, roomsK: 67.9, basePriceYen: 8000 },
-      { name: '愛知', lat: 35.1802, lng: 136.9066, c: 3.5, rail: 0.88, car: 0.72, island: false, roomsK: 38, basePriceYen: 9000 },
-      { name: '三重', lat: 34.7303, lng: 136.5086, c: 5.0, rail: 0.58, car: 0.85, island: false, roomsK: 29.4, basePriceYen: 7500 },
-      { name: '滋賀', lat: 35.0045, lng: 135.8686, c: 5.4, rail: 0.74, car: 0.80, island: false, roomsK: 8, basePriceYen: 8000 },
-      { name: '京都', lat: 35.0211, lng: 135.7556, c: 3.5, rail: 0.88, car: 0.62, island: false, roomsK: 50.2, basePriceYen: 11000 },
-      { name: '大阪', lat: 34.6863, lng: 135.5200, c: 2.1, rail: 0.98, car: 0.50, island: false, roomsK: 128.2, basePriceYen: 10000 },
-      { name: '兵庫', lat: 34.6913, lng: 135.1830, c: 3.6, rail: 0.88, car: 0.65, island: false, roomsK: 24, basePriceYen: 9200 },
-      { name: '奈良', lat: 34.6853, lng: 135.8327, c: 5.5, rail: 0.74, car: 0.75, island: false, roomsK: 6, basePriceYen: 8200 },
-      { name: '和歌山', lat: 34.2260, lng: 135.1675, c: 5.9, rail: 0.42, car: 0.85, island: false, roomsK: 16.6, basePriceYen: 7500 },
-      { name: '鳥取', lat: 35.5039, lng: 134.2377, c: 6.4, rail: 0.30, car: 0.90, island: false, roomsK: 10.1, basePriceYen: 6800 },
-      { name: '島根', lat: 35.4723, lng: 133.0505, c: 6.4, rail: 0.30, car: 0.90, island: false, roomsK: 11.1, basePriceYen: 7000 },
-      { name: '岡山', lat: 34.6618, lng: 133.9344, c: 5.2, rail: 0.68, car: 0.82, island: false, roomsK: 10, basePriceYen: 7800 },
-      { name: '広島', lat: 34.3966, lng: 132.4596, c: 3.9, rail: 0.72, car: 0.78, island: false, roomsK: 33.5, basePriceYen: 8500 },
-      { name: '山口', lat: 34.1859, lng: 131.4714, c: 5.5, rail: 0.52, car: 0.85, island: false, roomsK: 18.0, basePriceYen: 7200 },
-      { name: '徳島', lat: 34.0658, lng: 134.5593, c: 6.2, rail: 0.32, car: 0.90, island: false, roomsK: 9.3, basePriceYen: 7200 },
-      { name: '香川', lat: 34.3401, lng: 134.0434, c: 5.3, rail: 0.55, car: 0.85, island: false, roomsK: 14.5, basePriceYen: 7800 },
-      { name: '愛媛', lat: 33.8416, lng: 132.7657, c: 5.5, rail: 0.45, car: 0.85, island: false, roomsK: 18.0, basePriceYen: 7500 },
-      { name: '高知', lat: 33.5597, lng: 133.5311, c: 6.3, rail: 0.32, car: 0.90, island: false, roomsK: 10.3, basePriceYen: 7200 },
-      { name: '福岡', lat: 33.6064, lng: 130.4183, c: 3.0, rail: 0.86, car: 0.70, island: false, roomsK: 66.5, basePriceYen: 9000 },
-      { name: '佐賀', lat: 33.2494, lng: 130.2988, c: 6.8, rail: 0.48, car: 0.88, island: false, roomsK: 4.5, basePriceYen: 6800 },
-      { name: '長崎', lat: 32.7448, lng: 129.8737, c: 5.2, rail: 0.50, car: 0.82, island: false, roomsK: 23.4, basePriceYen: 7800 },
-      { name: '熊本', lat: 32.7898, lng: 130.7417, c: 4.8, rail: 0.56, car: 0.85, island: false, roomsK: 27.2, basePriceYen: 7800 },
-      { name: '大分', lat: 33.2382, lng: 131.6126, c: 5.2, rail: 0.46, car: 0.85, island: false, roomsK: 24.5, basePriceYen: 7600 },
-      { name: '宮崎', lat: 31.9111, lng: 131.4239, c: 5.9, rail: 0.35, car: 0.90, island: false, roomsK: 15.8, basePriceYen: 7000 },
-      { name: '鹿児島', lat: 31.5602, lng: 130.5581, c: 5.0, rail: 0.48, car: 0.85, island: false, roomsK: 27.7, basePriceYen: 7500 },
-      { name: '沖縄', lat: 26.2124, lng: 127.6809, c: 4.2, rail: 0.30, car: 0.88, island: true, roomsK: 69.2, basePriceYen: 10500 }
+      { name: '北海道', lat: 43.0642, lng: 141.3469, c: 4.0, rail: 0.55, car: 0.90, island: false, roomsK: 119.9, basePriceYen: 9385, listedDoubleYen: 17368, marketYoyPct: -6.4 },
+      { name: '青森', lat: 40.8244, lng: 140.7400, c: 5.8, rail: 0.45, car: 0.85, island: false, roomsK: 19.3, basePriceYen: 10835, listedDoubleYen: 14242, marketYoyPct: 16.4 },
+      { name: '岩手', lat: 39.7036, lng: 141.1527, c: 5.8, rail: 0.45, car: 0.85, island: false, roomsK: 21.3, basePriceYen: 6953, listedDoubleYen: 15081, marketYoyPct: 9.2 },
+      { name: '宮城', lat: 38.2688, lng: 140.8721, c: 4.1, rail: 0.72, car: 0.80, island: false, roomsK: 32.8, basePriceYen: 8478, listedDoubleYen: 14460, marketYoyPct: 7.0 },
+      { name: '秋田', lat: 39.7186, lng: 140.1024, c: 6.2, rail: 0.38, car: 0.88, island: false, roomsK: 15.6, basePriceYen: 8045, listedDoubleYen: 15034, marketYoyPct: 7.3 },
+      { name: '山形', lat: 38.2404, lng: 140.3636, c: 6.0, rail: 0.42, car: 0.88, island: false, roomsK: 18.7, basePriceYen: 7408, listedDoubleYen: 15469, marketYoyPct: 1.3 },
+      { name: '福島', lat: 37.7503, lng: 140.4676, c: 5.0, rail: 0.52, car: 0.85, island: false, roomsK: 40.7, basePriceYen: 6424, listedDoubleYen: 14744, marketYoyPct: 5.5 },
+      { name: '茨城', lat: 36.3418, lng: 140.4468, c: 5.8, rail: 0.60, car: 0.85, island: false, roomsK: 10, basePriceYen: 7040, listedDoubleYen: 14619, marketYoyPct: 2.4 },
+      { name: '栃木', lat: 36.5657, lng: 139.8836, c: 4.8, rail: 0.62, car: 0.85, island: false, roomsK: 36.8, basePriceYen: 7235, listedDoubleYen: 12441, marketYoyPct: -1.5 },
+      { name: '群馬', lat: 36.3912, lng: 139.0609, c: 4.9, rail: 0.58, car: 0.88, island: false, roomsK: 30.1, basePriceYen: 6898, listedDoubleYen: 14996, marketYoyPct: 5.6 },
+      { name: '埼玉', lat: 35.8574, lng: 139.6489, c: 3.4, rail: 0.92, car: 0.65, island: false, roomsK: 14, basePriceYen: 7832, listedDoubleYen: 14121, marketYoyPct: -0.6 },
+      { name: '千葉', lat: 35.6051, lng: 140.1233, c: 3.4, rail: 0.90, car: 0.68, island: false, roomsK: 26, basePriceYen: 8334, listedDoubleYen: 16394, marketYoyPct: 7.0 },
+      { name: '東京', lat: 35.6895, lng: 139.6917, c: 1.9, rail: 1.00, car: 0.45, island: false, roomsK: 219.5, basePriceYen: 17491, listedDoubleYen: 20138, marketYoyPct: 7.7 },
+      { name: '神奈川', lat: 35.4478, lng: 139.6425, c: 2.8, rail: 0.96, car: 0.55, island: false, roomsK: 28, basePriceYen: 9670, listedDoubleYen: 17070, marketYoyPct: 1.7 },
+      { name: '新潟', lat: 37.9026, lng: 139.0236, c: 4.6, rail: 0.55, car: 0.85, island: false, roomsK: 43.9, basePriceYen: 7267, listedDoubleYen: 14713, marketYoyPct: 5.8 },
+      { name: '富山', lat: 36.6953, lng: 137.2113, c: 5.6, rail: 0.55, car: 0.85, island: false, roomsK: 15.9, basePriceYen: 7387, listedDoubleYen: 13199, marketYoyPct: 2.9 },
+      { name: '石川', lat: 36.5947, lng: 136.6256, c: 4.6, rail: 0.60, car: 0.82, island: false, roomsK: 28.9, basePriceYen: 10003, listedDoubleYen: 16391, marketYoyPct: 20.6 },
+      { name: '福井', lat: 36.0652, lng: 136.2216, c: 5.8, rail: 0.52, car: 0.85, island: false, roomsK: 15.9, basePriceYen: 7690, listedDoubleYen: 17508, marketYoyPct: 18.6 },
+      { name: '山梨', lat: 35.6642, lng: 138.5684, c: 5.2, rail: 0.48, car: 0.88, island: false, roomsK: 27.2, basePriceYen: 8280, listedDoubleYen: 15356, marketYoyPct: -0.8 },
+      { name: '長野', lat: 36.6513, lng: 138.1810, c: 4.6, rail: 0.50, car: 0.88, island: false, roomsK: 63.5, basePriceYen: 8534, listedDoubleYen: 19172, marketYoyPct: 14.6 },
+      { name: '岐阜', lat: 35.3912, lng: 136.7223, c: 5.0, rail: 0.62, car: 0.85, island: false, roomsK: 27.3, basePriceYen: 8138, listedDoubleYen: 15810, marketYoyPct: 10.3 },
+      { name: '静岡', lat: 34.9769, lng: 138.3831, c: 4.2, rail: 0.70, car: 0.82, island: false, roomsK: 67.9, basePriceYen: 7538, listedDoubleYen: 14619, marketYoyPct: 7.8 },
+      { name: '愛知', lat: 35.1802, lng: 136.9066, c: 3.5, rail: 0.88, car: 0.72, island: false, roomsK: 38, basePriceYen: 10126, listedDoubleYen: 15307, marketYoyPct: 7.3 },
+      { name: '三重', lat: 34.7303, lng: 136.5086, c: 5.0, rail: 0.58, car: 0.85, island: false, roomsK: 29.4, basePriceYen: 8104, listedDoubleYen: 12957, marketYoyPct: 7.8 },
+      { name: '滋賀', lat: 35.0045, lng: 135.8686, c: 5.4, rail: 0.74, car: 0.80, island: false, roomsK: 8, basePriceYen: 7568, listedDoubleYen: 14072, marketYoyPct: 3.6 },
+      { name: '京都', lat: 35.0211, lng: 135.7556, c: 3.5, rail: 0.88, car: 0.62, island: false, roomsK: 50.2, basePriceYen: 19704, listedDoubleYen: 18899, marketYoyPct: 5.7 },
+      { name: '大阪', lat: 34.6863, lng: 135.5200, c: 2.1, rail: 0.98, car: 0.50, island: false, roomsK: 128.2, basePriceYen: 10153, listedDoubleYen: 14341, marketYoyPct: -1.3 },
+      { name: '兵庫', lat: 34.6913, lng: 135.1830, c: 3.6, rail: 0.88, car: 0.65, island: false, roomsK: 24, basePriceYen: 8040, listedDoubleYen: 15131, marketYoyPct: 8.2 },
+      { name: '奈良', lat: 34.6853, lng: 135.8327, c: 5.5, rail: 0.74, car: 0.75, island: false, roomsK: 6, basePriceYen: 11532, listedDoubleYen: 23042, marketYoyPct: 62.6 },
+      { name: '和歌山', lat: 34.2260, lng: 135.1675, c: 5.9, rail: 0.42, car: 0.85, island: false, roomsK: 16.6, basePriceYen: 6187, listedDoubleYen: 15924, marketYoyPct: 9.4 },
+      { name: '鳥取', lat: 35.5039, lng: 134.2377, c: 6.4, rail: 0.30, car: 0.90, island: false, roomsK: 10.1, basePriceYen: 6984, listedDoubleYen: 15404, marketYoyPct: 11.3 },
+      { name: '島根', lat: 35.4723, lng: 133.0505, c: 6.4, rail: 0.30, car: 0.90, island: false, roomsK: 11.1, basePriceYen: 7666, listedDoubleYen: 15522, marketYoyPct: 7.9 },
+      { name: '岡山', lat: 34.6618, lng: 133.9344, c: 5.2, rail: 0.68, car: 0.82, island: false, roomsK: 10, basePriceYen: 8021, listedDoubleYen: 15072, marketYoyPct: -3.1 },
+      { name: '広島', lat: 34.3966, lng: 132.4596, c: 3.9, rail: 0.72, car: 0.78, island: false, roomsK: 33.5, basePriceYen: 9220, listedDoubleYen: 15022, marketYoyPct: 8.6 },
+      { name: '山口', lat: 34.1859, lng: 131.4714, c: 5.5, rail: 0.52, car: 0.85, island: false, roomsK: 18.0, basePriceYen: 6780, listedDoubleYen: 13235, marketYoyPct: 1.0 },
+      { name: '徳島', lat: 34.0658, lng: 134.5593, c: 6.2, rail: 0.32, car: 0.90, island: false, roomsK: 9.3, basePriceYen: 5793, listedDoubleYen: 11693, marketYoyPct: 1.3 },
+      { name: '香川', lat: 34.3401, lng: 134.0434, c: 5.3, rail: 0.55, car: 0.85, island: false, roomsK: 14.5, basePriceYen: 7027, listedDoubleYen: 15922, marketYoyPct: 14.6 },
+      { name: '愛媛', lat: 33.8416, lng: 132.7657, c: 5.5, rail: 0.45, car: 0.85, island: false, roomsK: 18.0, basePriceYen: 6430, listedDoubleYen: 12469, marketYoyPct: 2.3 },
+      { name: '高知', lat: 33.5597, lng: 133.5311, c: 6.3, rail: 0.32, car: 0.90, island: false, roomsK: 10.3, basePriceYen: 8795, listedDoubleYen: 18883, marketYoyPct: 2.1 },
+      { name: '福岡', lat: 33.6064, lng: 130.4183, c: 3.0, rail: 0.86, car: 0.70, island: false, roomsK: 66.5, basePriceYen: 12822, listedDoubleYen: 14805, marketYoyPct: 10.3 },
+      { name: '佐賀', lat: 33.2494, lng: 130.2988, c: 6.8, rail: 0.48, car: 0.88, island: false, roomsK: 4.5, basePriceYen: 7179, listedDoubleYen: 13391, marketYoyPct: 6.8 },
+      { name: '長崎', lat: 32.7448, lng: 129.8737, c: 5.2, rail: 0.50, car: 0.82, island: false, roomsK: 23.4, basePriceYen: 7407, listedDoubleYen: 13662, marketYoyPct: 5.5 },
+      { name: '熊本', lat: 32.7898, lng: 130.7417, c: 4.8, rail: 0.56, car: 0.85, island: false, roomsK: 27.2, basePriceYen: 8248, listedDoubleYen: 13907, marketYoyPct: 8.6 },
+      { name: '大分', lat: 33.2382, lng: 131.6126, c: 5.2, rail: 0.46, car: 0.85, island: false, roomsK: 24.5, basePriceYen: 6368, listedDoubleYen: 15310, marketYoyPct: 5.4 },
+      { name: '宮崎', lat: 31.9111, lng: 131.4239, c: 5.9, rail: 0.35, car: 0.90, island: false, roomsK: 15.8, basePriceYen: 6632, listedDoubleYen: 12159, marketYoyPct: 4.6 },
+      { name: '鹿児島', lat: 31.5602, lng: 130.5581, c: 5.0, rail: 0.48, car: 0.85, island: false, roomsK: 27.7, basePriceYen: 6488, listedDoubleYen: 12811, marketYoyPct: 2.6 },
+      { name: '沖縄', lat: 26.2124, lng: 127.6809, c: 4.2, rail: 0.30, car: 0.88, island: true, roomsK: 69.2, basePriceYen: 9103, listedDoubleYen: 17115, marketYoyPct: 9.7 }
     ];
 
     const SHINKANSEN_STATIONS = [
@@ -21002,19 +21002,51 @@
       return best;
     }
 
+    function getMarketAdrProfile(lat, lng) {
+      const pref = getNearestPrefInfra(lat, lng);
+      const prefName = (pref && pref.name) || '';
+      const livePref = (marketAdrSnapshot && marketAdrSnapshot.prefectures && marketAdrSnapshot.prefectures[prefName]) || null;
+      if (livePref && Number.isFinite(livePref.estAdrYen)) {
+        return {
+          prefName,
+          estAdrYen: livePref.estAdrYen,
+          listedDoubleYen: livePref.listedDoubleYen || pref.listedDoubleYen || null,
+          yoyPct: Number.isFinite(livePref.yoyPct) ? livePref.yoyPct : (pref.marketYoyPct ?? 0),
+          sourceName: (marketAdrSnapshot && marketAdrSnapshot.sourceName) || 'HotelBank',
+          sourceUrl: (marketAdrSnapshot && marketAdrSnapshot.sourceUrl) || 'https://hotelbank.jp/trends/japan-business-hotel-average-double-room-price-2026-47-prefectures/',
+          publishedDate: (marketAdrSnapshot && (marketAdrSnapshot.publishedDate || marketAdrSnapshot.date)) || '2026-12-05',
+          fromLive: Boolean(marketAdrSnapshot && marketAdrSnapshot.liveFetched)
+        };
+      }
+      if (pref && Number.isFinite(pref.basePriceYen)) {
+        return {
+          prefName,
+          estAdrYen: pref.basePriceYen,
+          listedDoubleYen: pref.listedDoubleYen || null,
+          yoyPct: Number.isFinite(pref.marketYoyPct) ? pref.marketYoyPct : 0,
+          sourceName: 'HotelBank（メトロエンジンリサーチ）',
+          sourceUrl: 'https://hotelbank.jp/trends/japan-business-hotel-average-double-room-price-2026-47-prefectures/',
+          publishedDate: '2026-12-05',
+          fromLive: false
+        };
+      }
+      return null;
+    }
+
     function estimateBaseHotelPrice(lat, lng) {
       const mp = getMonthlyBackupPriceProfile(lat, lng);
+      const ma = getMarketAdrProfile(lat, lng);
       for (const hub of MAJOR_METRO_HUBS) {
         if (haversineKm(lat, lng, hub.lat, hub.lng) <= hub.r) {
           return {
-            priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : (hub.basePriceYen || 9000),
+            priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : ((ma && ma.estAdrYen) ? ma.estAdrYen : (hub.basePriceYen || 9000)),
             label: hub.name
           };
         }
       }
       const pref = getNearestPrefInfra(lat, lng);
       return {
-        priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : (pref.basePriceYen || 7500),
+        priceYen: (mp && mp.deepBaselineYen) ? mp.deepBaselineYen : ((ma && ma.estAdrYen) ? ma.estAdrYen : (pref.basePriceYen || 7500)),
         label: `${pref.name}エリア`
       };
     }
@@ -21539,7 +21571,22 @@
       const effWeatherSurgePct = Math.round((weatherAdj.surgePct || 0) * surgeScale);
       const effDisasterSurgePct = cappedEnvSurgePct - effWeatherSurgePct;
 
-      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + effWeatherSurgePct + effDisasterSurgePct + (hotelClosureAdj.surgePct || 0) + (googleHotelsAdj.surgeAdj || 0) - modelUnder10kSurge);
+      // 47都道府県の実勢ビジネスホテル相場（HotelBank / メトロエンジンリサーチ公開ADR）を反映
+      const marketAdr = getMarketAdrProfile(lat, lng);
+      let marketYoyAdjPct = 0;
+      let marketAdrNote = '';
+      if (marketAdr) {
+        if (eventScore > 0 && Number.isFinite(marketAdr.yoyPct) && Math.abs(marketAdr.yoyPct) >= 1) {
+          marketYoyAdjPct = Math.max(-8, Math.min(12, Math.round(marketAdr.yoyPct * 0.25)));
+        }
+        const yoySign = marketAdr.yoyPct > 0 ? '+' : '';
+        const adrStr = `¥${Math.round(marketAdr.estAdrYen).toLocaleString('ja-JP')}`;
+        marketAdrNote = marketYoyAdjPct !== 0
+          ? `実勢ADR ${adrStr}(前年比${yoySign}${marketAdr.yoyPct.toFixed(1)}%→${marketYoyAdjPct > 0 ? '+' : ''}${marketYoyAdjPct}%反映)`
+          : `実勢ADR ${adrStr}(前年比${yoySign}${marketAdr.yoyPct.toFixed(1)}%)`;
+      }
+
+      const totalSurgePct = Math.max(0, eventSurgePct + clusterPct + tax.pct + rakutenAdj.surgePct + effWeatherSurgePct + effDisasterSurgePct + (hotelClosureAdj.surgePct || 0) + (googleHotelsAdj.surgeAdj || 0) + marketYoyAdjPct - modelUnder10kSurge);
       const multiplier = (1 + totalSurgePct / 100).toFixed(2);
       const clusterBonusScore = Math.round(clusterPct * 0.65);
 
@@ -21554,6 +21601,9 @@
         googleHotelsScoreAdj: (googleHotelsAdj.scoreAdj || 0) + backupScoreAdj,
         googleHotelsSurgeAdj: googleHotelsAdj.surgeAdj || 0,
         googleHotelsNote: [googleHotelsAdj.note, backupNote].filter(Boolean).join(' · '),
+        marketYoyAdjPct,
+        marketAdrNote,
+        marketAdrUrl: marketAdr ? marketAdr.sourceUrl : '',
         under10kBizCount,
         modelUnder10kScore,
         modelUnder10kSurge,
@@ -23763,6 +23813,7 @@
           }
           if (peakExt.googleHotelsNote) parts.unshift(peakExt.googleHotelsNote);
           if (peakExt.under10kNote) parts.unshift(peakExt.under10kNote);
+          if (peakExt.marketAdrNote) parts.unshift(peakExt.marketAdrNote);
           if (peakExt.activeClusters.length > 0) parts.unshift(`供給圧迫: ${peakExt.activeClusters[0].name} (+${peakExt.clusterPct}%)`);
           const scoreParts = [`イベント基礎 ${peakEval.eventOnlyScore || 0}点`];
           if (peakExt.clusterBonusScore) scoreParts.push(`供給圧迫 +${peakExt.clusterBonusScore}点`);
@@ -23949,7 +24000,7 @@
                 </div>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${surgeTone.pill} shrink-0">×${dExt.multiplier}倍</span>
               </div>
-              <div class="text-[10px] text-slate-600 leading-snug">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.googleHotelsNote ? ` / ${dExt.googleHotelsNote}` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</div>
+              <div class="text-[10px] text-slate-600 leading-snug">イベント+${dExt.eventSurgePct}%${dExt.endDaySurgeNote ? ` (${dExt.endDaySurgeNote})` : ''}${dExt.clusterPct > 0 ? ` / 供給圧迫+${dExt.clusterPct}%` : ''}${dExt.googleHotelsNote ? ` / ${dExt.googleHotelsNote}` : ''}${dExt.under10kNote ? ` / ${dExt.under10kNote}` : ''}${dExt.marketAdrNote ? ` / ${dExt.marketAdrNote}` : ''}${dExt.tax.pct > 0 ? ` / 宿泊税+${dExt.tax.pct}%相当` : ''}</div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
               <div class="p-1.5 rounded bg-white border border-slate-200">
@@ -24645,6 +24696,8 @@
     }
 
     let infraStatusSnapshot = null;
+    let disasterMunicipalitiesSnapshot = null;
+    let marketAdrSnapshot = null;
     let googleHotelsSnapshot = null;
     let googleHotelsMonthlyBackup = null;
 
@@ -25115,6 +25168,179 @@
         natBox.textContent = '周辺（県外）・全国情報: 情報の発表はありません。';
       }
       grid.appendChild(natBox);
+
+      // 3. 最下段: 全国市町村別の災害詳細（imozuru要約）
+      const dmBox = buildDisasterMunicipalitiesSummaryBox(nearestPref && nearestPref.name ? nearestPref.name : '');
+      if (dmBox) {
+        grid.appendChild(dmBox);
+      }
+    }
+
+    function escapeDisasterText(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function getHazardPillClass(hazard) {
+      const h = String(hazard || '');
+      if (/(避難指示|災害救助法|孤立|津波|噴火|震度[5-7])/.test(h)) {
+        return 'bg-rose-100 text-rose-800 border-rose-200';
+      }
+      if (/(避難所|断水|停電|土砂災害|浸水|降灰)/.test(h)) {
+        return 'bg-amber-100 text-amber-900 border-amber-200';
+      }
+      return 'bg-sky-100 text-sky-800 border-sky-200';
+    }
+
+    function buildDisasterMunicipalitiesSummaryBox(currentPrefName) {
+      const snap = disasterMunicipalitiesSnapshot;
+      if (!snap || typeof snap !== 'object') return null;
+
+      const byPref = snap.byPrefecture || {};
+      const prefKeys = Object.keys(byPref).filter(k => Array.isArray(byPref[k]) && byPref[k].length > 0);
+      const wrap = document.createElement('div');
+
+      if (prefKeys.length === 0) {
+        wrap.className = 'col-span-full p-2 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-500';
+        const dLabel = snap.date ? `（${escapeDisasterText(formatSlashDate(snap.date))}更新）` : '';
+        wrap.textContent = `市町村別の災害詳細（要約）: 現在、市町村レベルの災害・復旧速報はありません。${dLabel}`;
+        return wrap;
+      }
+
+      const normPref = s => String(s || '').replace(/(都|道|府|県)$/, '').trim();
+      const curNorm = normPref(currentPrefName);
+
+      // 都道府県ごとの要約データを作成（重複する市町村・種別・出典を統合）
+      const prefSummaries = prefKeys.map(pk => {
+        const recs = byPref[pk] || [];
+        const munisSet = new Set();
+        const hazardsSet = new Set();
+        const datesSet = new Set();
+        let bestOfficialUrl = '';
+        let bestFallbackUrl = '';
+        let bestTitle = '';
+
+        recs.forEach(r => {
+          if (!bestTitle && r && r.title) bestTitle = String(r.title).trim();
+          if (!bestFallbackUrl && r && r.url) bestFallbackUrl = String(r.url).trim();
+          const d = (r && r.details) || {};
+          (d.municipalities || []).forEach(m => { if (m) munisSet.add(String(m).trim()); });
+          (d.hazards || []).forEach(h => { if (h) hazardsSet.add(String(h).trim()); });
+          (d.dates || []).forEach(dt => { if (dt) datesSet.add(String(dt).trim()); });
+          (r.officialLinks || []).forEach(ol => {
+            if (!bestOfficialUrl && ol && ol.url) bestOfficialUrl = String(ol.url).trim();
+            const od = (ol && ol.details) || {};
+            (od.municipalities || []).forEach(m => { if (m) munisSet.add(String(m).trim()); });
+            (od.hazards || []).forEach(h => { if (h) hazardsSet.add(String(h).trim()); });
+            (od.dates || []).forEach(dt => { if (dt) datesSet.add(String(dt).trim()); });
+          });
+        });
+
+        const hazards = Array.from(hazardsSet);
+        const severityScore = hazards.reduce((acc, h) => {
+          if (/(避難指示|災害救助法|孤立|津波|噴火|震度[5-7])/.test(h)) return acc + 3;
+          if (/(避難所|断水|停電|土砂災害|浸水|降灰)/.test(h)) return acc + 2;
+          return acc + 1;
+        }, 0);
+
+        const dates = Array.from(datesSet).sort().reverse();
+        const isCurrent = Boolean(curNorm && normPref(pk) === curNorm);
+
+        return {
+          pref: pk,
+          isCurrent,
+          count: recs.length,
+          municipalities: Array.from(munisSet),
+          hazards,
+          latestDate: dates[0] || '',
+          officialUrl: bestOfficialUrl,
+          fallbackUrl: bestFallbackUrl,
+          title: bestTitle,
+          severityScore
+        };
+      });
+
+      prefSummaries.sort((a, b) => {
+        if (a.isCurrent !== b.isCurrent) return a.isCurrent ? -1 : 1;
+        if (b.severityScore !== a.severityScore) return b.severityScore - a.severityScore;
+        return b.count - a.count;
+      });
+
+      const localList = prefSummaries.filter(x => x.isCurrent);
+      const otherList = prefSummaries.filter(x => !x.isCurrent);
+
+      const renderCard = (ps, highlight) => {
+        const muniMax = 6;
+        const muniText = ps.municipalities.length > 0
+          ? ps.municipalities.slice(0, muniMax).map(escapeDisasterText).join('・') + (ps.municipalities.length > muniMax ? ` 他${ps.municipalities.length - muniMax}件` : '')
+          : '市町村名・詳細確認中';
+
+        const hazMax = 5;
+        const hazHtml = ps.hazards.slice(0, hazMax).map(h =>
+          `<span class="inline-block text-[9px] font-bold px-1.5 py-0.5 rounded border ${getHazardPillClass(h)}">${escapeDisasterText(h)}</span>`
+        ).join('') + (ps.hazards.length > hazMax ? `<span class="inline-block text-[9px] font-semibold px-1 py-0.5 text-slate-500">+${ps.hazards.length - hazMax}</span>` : '');
+
+        const linkUrl = ps.officialUrl || ps.fallbackUrl;
+        const linkLabel = ps.officialUrl ? '自治体・防災公式 ↗' : '報道・出典 ↗';
+        const linkHtml = linkUrl
+          ? `<a href="${escapeDisasterText(linkUrl)}" target="_blank" rel="noopener" class="text-blue-600 hover:underline font-medium shrink-0">${linkLabel}</a>`
+          : '';
+        const dateHtml = ps.latestDate
+          ? `<span class="text-slate-500">${escapeDisasterText(formatSlashDate(ps.latestDate))}</span>`
+          : '';
+
+        const cardCls = highlight
+          ? 'p-2 rounded-lg border-2 border-amber-300 bg-amber-50/80 space-y-1'
+          : 'p-2 rounded-lg border border-slate-200 bg-white/90 space-y-1';
+
+        return `
+          <div class="${cardCls}">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-bold text-slate-800 text-[11px]">${highlight ? '選択地域: ' : ''}${escapeDisasterText(ps.pref)}</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-bold shrink-0">${ps.count}件</span>
+            </div>
+            ${hazHtml ? `<div class="flex flex-wrap gap-1">${hazHtml}</div>` : ''}
+            <div class="text-[10px] text-slate-700 leading-snug"><span class="font-semibold text-slate-600">対象: </span>${muniText}</div>
+            ${(dateHtml || linkHtml) ? `<div class="flex items-center justify-between gap-2 text-[9px] pt-0.5 border-t border-slate-100">${dateHtml}${linkHtml}</div>` : ''}
+          </div>
+        `;
+      };
+
+      wrap.className = 'col-span-full p-2.5 rounded-lg border border-slate-200 bg-slate-50/90 space-y-2';
+      const updatedLabel = snap.date ? formatSlashDate(snap.date) : '';
+      const totalRecords = Number.isFinite(snap.totalRecords) ? snap.totalRecords : prefSummaries.reduce((s, p) => s + p.count, 0);
+
+      let inner = `
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-bold text-slate-800 text-[11px]">市町村別の災害詳細（要約）</span>
+          <div class="flex items-center gap-1.5 text-[9px]">
+            ${updatedLabel ? `<span class="text-slate-500">更新: ${escapeDisasterText(updatedLabel)}</span>` : ''}
+            <span class="px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700 font-bold">${prefSummaries.length}地域・${totalRecords}件</span>
+          </div>
+        </div>
+      `;
+
+      if (localList.length > 0) {
+        inner += `<div class="space-y-1.5">${localList.map(ps => renderCard(ps, true)).join('')}</div>`;
+      }
+
+      if (otherList.length > 0) {
+        const shouldOpen = otherList.length <= 4;
+        inner += `
+          <details class="group"${shouldOpen ? ' open' : ''}>
+            <summary class="cursor-pointer select-none text-[10px] font-semibold text-slate-600 hover:text-slate-900 py-0.5">
+              ${localList.length > 0 ? `他の都道府県（${otherList.length}地域）` : `全国の市町村まとめ（${otherList.length}地域）`}
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5">
+              ${otherList.map(ps => renderCard(ps, false)).join('')}
+            </div>
+          </details>
+        `;
+      }
+
+      wrap.innerHTML = inner;
+      return wrap;
     }
 
     async function loadInfraStatusSnapshot() {
@@ -25132,12 +25358,24 @@
         }
       } catch (e) {}
       try {
+        const ma = await fetch('./api/market_adr.json?t=' + Date.now(), { cache: 'no-store' });
+        if (ma.ok) {
+          marketAdrSnapshot = await ma.json();
+        }
+      } catch (e) {}
+      try {
+        const dm = await fetch('./api/disaster_municipalities.json?t=' + Date.now(), { cache: 'no-store' });
+        if (dm.ok) {
+          disasterMunicipalitiesSnapshot = await dm.json();
+        }
+      } catch (e) {}
+      try {
         const g = await fetch('./api/google_hotels.json?t=' + Date.now(), { cache: 'no-store' });
         if (g.ok) {
           googleHotelsSnapshot = await g.json();
         }
       } catch (e) {}
-      if ((googleHotelsSnapshot && googleHotelsSnapshot.enabled) || (googleHotelsMonthlyBackup && googleHotelsMonthlyBackup.monthCount > 0)) {
+      if ((googleHotelsSnapshot && googleHotelsSnapshot.enabled) || (googleHotelsMonthlyBackup && googleHotelsMonthlyBackup.monthCount > 0) || disasterMunicipalitiesSnapshot || marketAdrSnapshot) {
         renderAll();
       }
     }
