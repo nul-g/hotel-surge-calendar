@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T06:59:47.222949",
+  "updatedAt": "2026-12-31T08:11:55.293952",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 8.77,
+  "elapsedSec": 7.1,
   "totalRecords": 14,
-  "prefectureCount": 3,
+  "prefectureCount": 4,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,13 +51,15 @@
         ]
       }
     ],
-    "全国・未特定": [
+    "新潟県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【近畿地方気象解説情報（高波・風雪・大雪）】近畿北部では、１月１日昼過ぎから夜遅くにかけて高波に警戒してください。近畿北部では、",
+        "title": "【新潟県気象解説情報（暴風雪・高波・大雪）】佐渡では１月１日昼過ぎから夜遅くにかけて、下越では１日夕方から夜遅くにかけて雪を伴っ",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "新潟県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -103,7 +105,9 @@
             }
           }
         ]
-      },
+      }
+    ],
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
@@ -138,22 +142,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "れ発生の糸魚川市"
-          ],
-          "hazards": [
-            "避難指示"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
         "details": {
@@ -163,6 +151,22 @@
           ],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "れ発生の糸魚川市"
+          ],
+          "hazards": [
+            "避難指示"
           ],
           "dates": []
         },
@@ -231,13 +235,14 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "約60人が避難所で年越し 仮設住宅への引っ越し準備「正月早々から一人はさみしい」 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0cXJqdzhuV05Ycl9HUk1NZlpKWndQVXVtYlNVREQxS21fVVhiaHdfNHhSOUZhSFpFamJEUGUtUmNyanN1ZzZPVkFGcGViX0NvcUFmVENZVE9Idw?oc=5",
+        "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hU2ZXeGxYWnlLbHRZX2VrR2JIUHpiM2xGRFMyRU9oTk9HMXZlaXZhMW8xeWlLR2syZHhIaU5hVnA2TjJmUDlMQTE2RlBmTFlzS0lUWjZyTE1kc3JYejl0UnhrdlRKMW8?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
-            "避難所"
+            "避難所",
+            "地震"
           ],
           "dates": []
         },
@@ -259,13 +264,14 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "【体育館で寝た元消防士が語る】避難所生活の暑さとプライバシー、自宅避難を勧める理由を元消防士が徹底解説！ - JIJICO",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YNXluenQ1ZGV4Y3ItbTNidExpVzR1ZVRvbnNjNmNXMURZbG1kRGtEUlZ2d28yc2JfdTJ4dFB0WEhuVlktWjRvdFBxUElmcGpNMkFld0dzb0NTTXk5Qmc?oc=5",
+        "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - au Webポータル",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBuc3E0bXZwTmlxTHJ1Ym1ULXM4Q3NyeFJCMklTSXB5RHRyeElXVXg4VG9IdGhkd2gtYktfNXBCMlQ2SEFtV0s3eVl6N1VYTXFqSTFvNGFXaFlsOUlBZVc0N3FzRURacE9DdktvY2pB?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
-            "避難所"
+            "避難所",
+            "地震"
           ],
           "dates": []
         },
