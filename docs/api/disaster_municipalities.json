@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T21:32:48.829152",
+  "updatedAt": "2026-12-31T22:35:13.380215",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.12,
+  "elapsedSec": 5.8,
   "totalRecords": 14,
-  "prefectureCount": 5,
+  "prefectureCount": 4,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,15 +51,13 @@
         ]
       }
     ],
-    "新潟県": [
+    "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象解説情報（暴風雪・高波・大雪）】佐渡の陸上では１日昼過ぎから夜遅くにかけて、下越の陸上では１日夕方から夜遅くにかけて",
+        "title": "【渡島・檜山地方気象解説情報（暴風雪・高波）】渡島西部と檜山地方では、２日夕方にかけて見通しのまったくきかない猛ふぶきや吹きだま",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [
-            "新潟県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -105,29 +103,7 @@
             }
           }
         ]
-      }
-    ],
-    "兵庫県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
-        "details": {
-          "prefectures": [
-            "兵庫県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "地震",
-            "津波",
-            "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "全国・未特定": [
+      },
       {
         "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
@@ -177,6 +153,20 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "土砂災害"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
         "details": {
@@ -186,22 +176,6 @@
           ],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
-          "hazards": [
-            "浸水"
           ],
           "dates": []
         },
@@ -223,15 +197,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "れ発生の糸魚川市"
+            "洪水浸水想定区"
           ],
           "hazards": [
-            "避難指示"
+            "浸水"
           ],
           "dates": []
         },
@@ -277,6 +251,26 @@
           "hazards": [
             "避難所",
             "地震"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "兵庫県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "details": {
+          "prefectures": [
+            "兵庫県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "津波",
+            "浸水"
           ],
           "dates": []
         },
