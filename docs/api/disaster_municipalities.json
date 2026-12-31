@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T13:56:07.956054",
+  "updatedAt": "2026-12-31T14:49:51.717443",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.38,
+  "elapsedSec": 6.14,
   "totalRecords": 14,
   "prefectureCount": 3,
   "byPrefecture": {
@@ -54,7 +54,7 @@
     "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【網走・北見・紋別地方気象警報・注意報】網走地方では、風雪に注意してください。",
+        "title": "【大東島地方気象警報・注意報】大東島地方では、強風や高波に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [],
@@ -138,21 +138,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "地震",
-            "孤立"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
         "details": {
@@ -162,6 +147,21 @@
           ],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "孤立"
           ],
           "dates": []
         },
@@ -260,13 +260,15 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "徳島道下り線 通行止め解除 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBrSFdPWDZ2dWRsaWE0cjZrTkJUTGlUd2lYNFJLZ1BZdE1mbHpobDlKamYyVDFOcHpndjZzRnZFY0ExYnpJdmpEZzJtRmw0bm1nM1dwenZuRHI0RDQ3Umdj?oc=5",
+        "title": "豊橋市、ビジネスホテルを福祉避難所に 東三河初の開設・運営訓練 - ツーリズムメディアサービス",
+        "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9kNDBTNjJxQXRNNHZDYmRzb2p5NXNHU1RrYTh6UFVCdVRiTzUzY054R05UMXdJSzFTUk5JWmJ0M2c0bDQzSFVrbDhR?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "豊橋市"
+          ],
           "hazards": [
-            "通行止め"
+            "避難所"
           ],
           "dates": []
         },

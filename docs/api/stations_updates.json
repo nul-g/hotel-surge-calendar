@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:55:54.521764+00:00",
+  "updatedAt": "2026-12-31T14:49:38.495912+00:00",
   "date": "2026-12-31",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -40,14 +40,14 @@
       "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
     },
     {
-      "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
-    },
-    {
       "title": "日本初の廃線高架上常設店舗「FUTURE TRAIN」の開業に向けた車両の設置について - PR TIMES",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oMEQyaS1QRFFPY3FzNkJ1YTYwOFFvY0JBLVBGM1FhZWUxNEtuT0J5WVAzSkxPaGs1dEdxTFc3LXNPWnNfU2hjNkItaXJNS2Q0TVpfLU9VTmV0ZVZmenFLUjBYcFVaeXlkVTBJ?oc=5",
       "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
+    },
+    {
+      "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 47NEWS",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBCT3Q5azBZMXdfd0NXaURuTmRnQUtKWk1NaWY1OUZYVEU0TXY4RlhWdmV3dWpwcEctZDN5cUhRa3QxTW5vZGx2WHQ5NA?oc=5",
+      "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
     },
     {
       "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
