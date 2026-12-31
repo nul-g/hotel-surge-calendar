@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T11:41:15.388126",
+  "updatedAt": "2026-12-31T12:47:53.536204",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 6.44,
+  "elapsedSec": 5.83,
   "totalRecords": 14,
   "prefectureCount": 4,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "島根県": [
+    "千葉県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【島根県気象警報・注意報】島根県では、強風や高波、落雷に注意してください。",
+        "title": "【千葉県気象警報・注意報】千葉県では、強風や高波、濃霧による視程障害に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "島根県"
+            "千葉県"
           ],
           "municipalities": [],
           "hazards": [
@@ -141,6 +141,22 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
         "details": {
@@ -173,22 +189,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
-          "hazards": [
-            "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
         "details": {
@@ -205,17 +205,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "なないろ日和！「もし停電が続いたら？寒さから命を守る冬の防災対策」(テレ東、2027/1/7 09:26 OA)の番組情報ページ - www.tv-tokyo.co.jp",
-        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbXpFU1oxTE1neXJpNG9SUTJsejlvUFJPU2xGMklNcFA0WTRLN0s3M3NoM09xNkM1alE2Zl85ZGw3VTRzSW93SUt2RUVzQUthQnZ1T1FqUWxXZlBiV2Z2anQwVURSS201NWpmR0VkXzVxWjhRVENpckdUTUJ2ZWp4QVhBcVlhcndGalR6UTliRQ?oc=5",
+        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
             "停電"
           ],
-          "dates": [
-            "2027-01-07"
-          ]
+          "dates": []
         },
         "officialLinks": []
       },
