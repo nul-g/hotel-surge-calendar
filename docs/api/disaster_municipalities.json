@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T18:41:17.676192",
+  "updatedAt": "2026-12-31T19:40:36.715033",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 6.45,
+  "elapsedSec": 6.14,
   "totalRecords": 14,
   "prefectureCount": 4,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "群馬県": [
+    "岩手県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【群馬県気象警報・注意報】南部では、強風に注意してください。北部では、大雪やなだれに注意してください。群馬県では、落雷や濃霧によ",
+        "title": "【岩手県気象警報・注意報】岩手県では、風雪に注意してください。沿岸北部では、空気の乾燥した状態が続くため、火の取り扱いに注意して",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "群馬県"
+            "岩手県"
           ],
           "municipalities": [],
           "hazards": [
@@ -130,22 +130,6 @@
     "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
-          "hazards": [
-            "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
         "details": {
@@ -155,6 +139,22 @@
           ],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
           ],
           "dates": []
         },
@@ -286,12 +286,12 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "豊橋市、ビジネスホテルを福祉避難所に 東三河初の開設・運営訓練 - ツーリズムメディアサービス",
-        "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9kNDBTNjJxQXRNNHZDYmRzb2p5NXNHU1RrYTh6UFVCdVRiTzUzY054R05UMXdJSzFTUk5JWmJ0M2c0bDQzSFVrbDhR?oc=5",
+        "title": "坂出市「トイレカー」導入 避難所支援、洋式５室 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBMbGZia0haWmdoMG15SVdfTVNwVVpZdmtfWUV1VGJpbVlOX2MtVkhzcTY2a1RNUnVhZkVSaGl6cGZQX2VnbmIzd1F0TQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "豊橋市"
+            "坂出市"
           ],
           "hazards": [
             "避難所"
