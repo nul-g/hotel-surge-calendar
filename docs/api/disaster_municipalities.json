@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T10:46:30.497818",
+  "updatedAt": "2026-12-31T11:41:15.388126",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 8.63,
+  "elapsedSec": 6.44,
   "totalRecords": 14,
   "prefectureCount": 4,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "山形県": [
+    "島根県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【山形県気象警報・注意報】庄内では、風雪に注意してください。山形県では、落雷に注意してください。村山、置賜、最上では、濃霧による",
+        "title": "【島根県気象警報・注意報】島根県では、強風や高波、落雷に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "山形県"
+            "島根県"
           ],
           "municipalities": [],
           "hazards": [
@@ -237,7 +237,7 @@
       {
         "sourceGroup": "recovery_transport",
         "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fdUhiWTV1dXU5ZndHQ1duZlEyd3Bzb2pnbVEwWGJwVGw3a2syU0M1NkpMLWxpRkJXQ3d2aDFTTXpjRWV4QkxjSURlYWI0a1IycURRUlJpUmR1UQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hU2ZXeGxYWnlLbHRZX2VrR2JIUHpiM2xGRFMyRU9oTk9HMXZlaXZhMW8xeWlLR2syZHhIaU5hVnA2TjJmUDlMQTE2RlBmTFlzS0lUWjZyTE1kc3JYejl0UnhrdlRKMW8?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -246,6 +246,23 @@
             "地震"
           ],
           "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所",
+            "地震"
+          ],
+          "dates": [
+            "2026-12-30"
+          ]
         },
         "officialLinks": []
       },
@@ -260,23 +277,6 @@
             "通行止め"
           ],
           "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQakFkVlM2QmJlYnhpUXF1cDZ1R2JZR3V1NWlLQUo0RG9nUHhkMWNGUm0xS3piWXdFV1ZYZ1dDS0xPems0Y3NZVkpnU2dURzRlWXdNX3JnSURIQzE2V21DMVZPaVRMUlhKWWpnWHRDWlNuMHJ5TFJfbG94eU1Od0RLQ0d3?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "避難所",
-            "地震"
-          ],
-          "dates": [
-            "2026-12-30"
-          ]
         },
         "officialLinks": []
       }
