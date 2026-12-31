@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T17:41:50.861012",
+  "updatedAt": "2026-12-31T18:41:17.676192",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.86,
+  "elapsedSec": 6.45,
   "totalRecords": 14,
   "prefectureCount": 4,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "岐阜県": [
+    "群馬県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【岐阜県気象警報・注意報】岐阜県では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+        "title": "【群馬県気象警報・注意報】南部では、強風に注意してください。北部では、大雪やなだれに注意してください。群馬県では、落雷や濃霧によ",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "岐阜県"
+            "群馬県"
           ],
           "municipalities": [],
           "hazards": [
@@ -209,6 +209,20 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
         "details": {
@@ -218,20 +232,6 @@
           ],
           "hazards": [
             "避難指示"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
