@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T16:44:15.023182",
+  "updatedAt": "2026-12-31T17:41:50.861012",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.88,
+  "elapsedSec": 5.86,
   "totalRecords": 14,
   "prefectureCount": 4,
   "byPrefecture": {
@@ -269,7 +269,7 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】 - 日テレNEWS NNN",
+        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
         "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
         "details": {
           "prefectures": [],
@@ -278,7 +278,9 @@
             "避難所",
             "地震"
           ],
-          "dates": []
+          "dates": [
+            "2026-12-30"
+          ]
         },
         "officialLinks": []
       },
