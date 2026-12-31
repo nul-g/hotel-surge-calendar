@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T08:11:55.293952",
+  "updatedAt": "2026-12-31T09:47:27.641064",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 7.1,
+  "elapsedSec": 7.92,
   "totalRecords": 14,
-  "prefectureCount": 4,
+  "prefectureCount": 5,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "新潟県": [
+    "和歌山県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象解説情報（暴風雪・高波・大雪）】佐渡では１月１日昼過ぎから夜遅くにかけて、下越では１日夕方から夜遅くにかけて雪を伴っ",
+        "title": "【和歌山県気象警報・注意報】和歌山県では、強風に注意してください。南部では、高波に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "新潟県"
+            "和歌山県"
           ],
           "municipalities": [],
           "hazards": [
@@ -96,11 +96,11 @@
                 "地震"
               ],
               "dates": [
+                "2026-12-30",
                 "2026-12-29",
                 "2026-12-28",
                 "2026-12-27",
-                "2026-12-26",
-                "2026-12-25"
+                "2026-12-26"
               ]
             }
           }
@@ -126,15 +126,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "洪水浸水想定区"
+            "キーウ市"
           ],
           "hazards": [
-            "浸水"
+            "停電"
           ],
           "dates": []
         },
@@ -158,6 +158,22 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
         "details": {
@@ -167,6 +183,21 @@
           ],
           "hazards": [
             "避難指示"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "孤立"
           ],
           "dates": []
         },
@@ -189,37 +220,9 @@
         "officialLinks": []
       },
       {
-        "sourceGroup": "evac_infra",
-        "title": "インスタグラマーの沈黙 フォロワー多数で深まる孤立と「静かな退会」 - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYjU5NndPc19zWmEzUnJUM0lmdDI1WEJyTzI4TVE3OFRNMnI0Q1pjMUluaUsxUFAyUGRPRG9PZ2ZIMkMwOTNiQWxzekVGR256RDJkRk52ajRlMHViV1UwSk92Z0NQbnd1S1pEMA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "孤立"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "露ウクライナ、一時停戦直前まで攻撃の応酬 大規模停電も発生 - 毎日新聞",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Gb1NLbFg1d25yTUtIZzlFaV9IbUdfWVpzS0xKQ2ZaWXZrdDJOSDJHcjJja2kxaWZLRFJocXdrWnV2YmI3SGV3NFdvTDBRdnN3VnlqWnNocDAzbjMxN1JpSmE4dW1XSWtC?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
         "sourceGroup": "recovery_transport",
-        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
+        "title": "新年の準備進むも約480人が避難所生活 熊本地震から5か月（RKK熊本放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1nM2dnVWZMOTJvN3pUbWxuWGlPcGg5Q2gtQ0YtSmUxY3dsVWhFVnFhc2gwbC1TTU1KNmg1Z1QwNUwzOXp0ZlQyNlRhUHlBMkhoNkNPZDN0YzJsdkZjXzdFeVZnX2hvdDB0SnNtMnRZSGotMFUyUy16aHRmM3Z0bk0?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -227,16 +230,14 @@
             "避難所",
             "地震"
           ],
-          "dates": [
-            "2026-12-30"
-          ]
+          "dates": []
         },
         "officialLinks": []
       },
       {
         "sourceGroup": "recovery_transport",
         "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hU2ZXeGxYWnlLbHRZX2VrR2JIUHpiM2xGRFMyRU9oTk9HMXZlaXZhMW8xeWlLR2syZHhIaU5hVnA2TjJmUDlMQTE2RlBmTFlzS0lUWjZyTE1kc3JYejl0UnhrdlRKMW8?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fdUhiWTV1dXU5ZndHQ1duZlEyd3Bzb2pnbVEwWGJwVGw3a2syU0M1NkpMLWxpRkJXQ3d2aDFTTXpjRWV4QkxjSURlYWI0a1IycURRUlJpUmR1UQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -250,28 +251,13 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "約60人が避難所で年越し 仮設住宅への引っ越し準備「正月早々から一人はさみしい」（RKK熊本放送） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaQVJjdzY4cTl3QTRUS2plV1VGd3dvNVpnRGFHcC12TnhLZ0YwbzF3S0UyNjhNNFJobjZjYUFmUXd2RnJTYWZ2MTYtcThHN056amprVndQUmNTUkk4aW9KemNyWlhDSFlsUDBUZ2Y4SEp5R3pTd1YzVGI4VWVMVEU?oc=5",
+        "title": "【体育館で寝た元消防士が語る】避難所生活の暑さとプライバシー、自宅避難を勧める理由を元消防士が徹底解説！ - JIJICO",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YNXluenQ1ZGV4Y3ItbTNidExpVzR1ZVRvbnNjNmNXMURZbG1kRGtEUlZ2d28yc2JfdTJ4dFB0WEhuVlktWjRvdFBxUElmcGpNMkFld0dzb0NTTXk5Qmc?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
             "避難所"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - au Webポータル",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBuc3E0bXZwTmlxTHJ1Ym1ULXM4Q3NyeFJCMklTSXB5RHRyeElXVXg4VG9IdGhkd2gtYktfNXBCMlQ2SEFtV0s3eVl6N1VYTXFqSTFvNGFXaFlsOUlBZVc0N3FzRURacE9DdktvY2pB?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "避難所",
-            "地震"
           ],
           "dates": []
         },
@@ -292,6 +278,26 @@
             "地震",
             "津波",
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "青森県": [
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "青森県津軽北部でM4.9の地震 震度4を観測 津波の心配なし - ウェザーニュース",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LUVkwcno1RlZIdnhoeHhGWFdrWDExTi1UZ213aHJjN3ZmVlBLWjRjRlp5eEJjR2RmTDZBcWhvWWd2VnJEdlRRTHBvTk1TZ3JYYXNocDdiTk90d28?oc=5",
+        "details": {
+          "prefectures": [
+            "青森県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "震度4",
+            "津波"
           ],
           "dates": []
         },
