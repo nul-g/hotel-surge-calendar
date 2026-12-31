@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T22:35:13.380215",
+  "updatedAt": "2026-12-31T23:30:55.539506",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 5.8,
+  "elapsedSec": 8.1,
   "totalRecords": 14,
-  "prefectureCount": 4,
+  "prefectureCount": 5,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,13 +51,15 @@
         ]
       }
     ],
-    "全国・未特定": [
+    "群馬県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【渡島・檜山地方気象解説情報（暴風雪・高波）】渡島西部と檜山地方では、２日夕方にかけて見通しのまったくきかない猛ふぶきや吹きだま",
+        "title": "【群馬県気象警報・注意報】南部では、強風に注意してください。北部では、大雪やなだれに注意してください。群馬県では、落雷に注意して",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "群馬県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -103,7 +105,29 @@
             }
           }
         ]
-      },
+      }
+    ],
+    "兵庫県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "details": {
+          "prefectures": [
+            "兵庫県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "津波",
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
@@ -197,12 +221,12 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "title": "戸塚駅周辺の浸水対策・下水道の人材育成・マンホールトイレを質問｜横浜市会 予算第二特別委員会（下水道河川局）｜みわ智恵美 ｜ 動画 • 議会での発言 - 日本共産党 横浜市会議員団",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hMHEtR1R3c1VVVGI4cDhDNzBxS0s0MHdmM1B6VC00d0o3bnFFeUlYRUVZR09GNDZYT3FpX3JNd2FPYmRBbmVyWkNpcG1YMC1X?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "洪水浸水想定区"
+            "横浜市"
           ],
           "hazards": [
             "浸水"
@@ -251,26 +275,6 @@
           "hazards": [
             "避難所",
             "地震"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "兵庫県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
-        "details": {
-          "prefectures": [
-            "兵庫県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "地震",
-            "津波",
-            "浸水"
           ],
           "dates": []
         },
