@@ -1,0 +1,296 @@
+{
+  "updatedAt": "2026-12-31T06:59:47.222949",
+  "date": "2026-12-31",
+  "urlsChecked": 18,
+  "elapsedSec": 8.77,
+  "totalRecords": 14,
+  "prefectureCount": 3,
+  "byPrefecture": {
+    "北海道": [
+      {
+        "sourceGroup": "jma_active",
+        "title": "地震: 根室半島南東沖 M4.1 最大震度3 (2026-12-30 15:38)",
+        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
+        "details": {
+          "prefectures": [
+            "北海道"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "震度3",
+            "津波"
+          ],
+          "dates": [
+            "2026-12-30"
+          ]
+        },
+        "officialLinks": [
+          {
+            "url": "https://www.wbgt.env.go.jp/alert.php",
+            "details": {
+              "prefectures": [
+                "東京都"
+              ],
+              "municipalities": [
+                "東京都千代田区"
+              ],
+              "hazards": [],
+              "dates": []
+            }
+          },
+          {
+            "url": "https://www.wbgt.env.go.jp/en/",
+            "details": {
+              "prefectures": [],
+              "municipalities": [],
+              "hazards": [],
+              "dates": []
+            }
+          }
+        ]
+      }
+    ],
+    "全国・未特定": [
+      {
+        "sourceGroup": "jma_active",
+        "title": "【近畿地方気象解説情報（高波・風雪・大雪）】近畿北部では、１月１日昼過ぎから夜遅くにかけて高波に警戒してください。近畿北部では、",
+        "url": "https://www.jma.go.jp/bosai/",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "津波",
+            "地震"
+          ],
+          "dates": []
+        },
+        "officialLinks": [
+          {
+            "url": "https://www.data.jma.go.jp/vois/data/report/activity_info/",
+            "details": {
+              "prefectures": [
+                "北海道"
+              ],
+              "municipalities": [],
+              "hazards": [
+                "噴火"
+              ],
+              "dates": [
+                "2026-12-25",
+                "2026-12-30",
+                "2026-12-31",
+                "2026-12-28",
+                "2026-12-08"
+              ]
+            }
+          },
+          {
+            "url": "https://www.data.jma.go.jp/eqev/data/daily_map/index.html",
+            "details": {
+              "prefectures": [],
+              "municipalities": [],
+              "hazards": [
+                "地震"
+              ],
+              "dates": [
+                "2026-12-29",
+                "2026-12-28",
+                "2026-12-27",
+                "2026-12-26",
+                "2026-12-25"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「応急工事が完了」土砂崩れ発生の糸魚川市歌地区 11日ぶり避難指示解除《新潟》 - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQS3gwZnVmZVRobkRmMzhPeGNGY1NOaFFFcXdURENXSUJnRlk0SVR6ak9FZmprZ01aUVVVVUplMDJ0LWdCSGdGazNFRlVJVExfRDUyT1JPWTJhNm52WjNRc2lpR2lsTEJnYUhHRWItaC0xbXdpMXgwTHgtOXc2YXNlSWJobS1ZNWtI?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "れ発生の糸魚川市"
+          ],
+          "hazards": [
+            "避難指示"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "長岡市"
+          ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "なないろ日和！「もし停電が続いたら？寒さから命を守る冬の防災対策」(テレ東、2027/1/7 09:26 OA)の番組情報ページ - www.tv-tokyo.co.jp",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQbXpFU1oxTE1neXJpNG9SUTJsejlvUFJPU2xGMklNcFA0WTRLN0s3M3NoM09xNkM1alE2Zl85ZGw3VTRzSW93SUt2RUVzQUthQnZ1T1FqUWxXZlBiV2Z2anQwVURSS201NWpmR0VkXzVxWjhRVENpckdUTUJ2ZWp4QVhBcVlhcndGalR6UTliRQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": [
+            "2027-01-07"
+          ]
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "インスタグラマーの沈黙 フォロワー多数で深まる孤立と「静かな退会」 - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYjU5NndPc19zWmEzUnJUM0lmdDI1WEJyTzI4TVE3OFRNMnI0Q1pjMUluaUsxUFAyUGRPRG9PZ2ZIMkMwOTNiQWxzekVGR256RDJkRk52ajRlMHViV1UwSk92Z0NQbnd1S1pEMA?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "孤立"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "露ウクライナ、一時停戦直前まで攻撃の応酬 大規模停電も発生 - 毎日新聞",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Gb1NLbFg1d25yTUtIZzlFaV9IbUdfWVpzS0xKQ2ZaWXZrdDJOSDJHcjJja2kxaWZLRFJocXdrWnV2YmI3SGV3NFdvTDBRdnN3VnlqWnNocDAzbjMxN1JpSmE4dW1XSWtC?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所",
+            "地震"
+          ],
+          "dates": [
+            "2026-12-30"
+          ]
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "約60人が避難所で年越し 仮設住宅への引っ越し準備「正月早々から一人はさみしい」 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0cXJqdzhuV05Ycl9HUk1NZlpKWndQVXVtYlNVREQxS21fVVhiaHdfNHhSOUZhSFpFamJEUGUtUmNyanN1ZzZPVkFGcGViX0NvcUFmVENZVE9Idw?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "約60人が避難所で年越し 仮設住宅への引っ越し準備「正月早々から一人はさみしい」（RKK熊本放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaQVJjdzY4cTl3QTRUS2plV1VGd3dvNVpnRGFHcC12TnhLZ0YwbzF3S0UyNjhNNFJobjZjYUFmUXd2RnJTYWZ2MTYtcThHN056amprVndQUmNTUkk4aW9KemNyWlhDSFlsUDBUZ2Y4SEp5R3pTd1YzVGI4VWVMVEU?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "【体育館で寝た元消防士が語る】避難所生活の暑さとプライバシー、自宅避難を勧める理由を元消防士が徹底解説！ - JIJICO",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9YNXluenQ1ZGV4Y3ItbTNidExpVzR1ZVRvbnNjNmNXMURZbG1kRGtEUlZ2d28yc2JfdTJ4dFB0WEhuVlktWjRvdFBxUElmcGpNMkFld0dzb0NTTXk5Qmc?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "兵庫県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "details": {
+          "prefectures": [
+            "兵庫県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "津波",
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ]
+  }
+}

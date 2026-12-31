@@ -10,8 +10,11 @@
   "nationwideListedYoyPct": 6.0,
   "cityRatio": 1.8,
   "xoteloProbe": {
-    "enabled": false,
-    "note": "APIキー不要のXotelo (data.xotelo.com) 連携準備済み。GitHub Actions実行時に疎通確認します。"
+    "enabled": true,
+    "status": "ok",
+    "sampleCount": 3,
+    "sampleHotel": "Hotel Villa Fontaine Grand Haneda Airport",
+    "note": "Xotelo無料API疎通確認済み（キー不要）"
   },
   "prefectures": {
     "奈良": {
@@ -343,5 +346,7 @@
       "estAdrYen": 5793,
       "estAdrCount": 75
     }
-  }
+  },
+  "liveFetched": false,
+  "date": "2026-12-31"
 }
