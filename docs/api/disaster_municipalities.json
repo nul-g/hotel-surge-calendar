@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T20:35:11.160022",
+  "updatedAt": "2026-12-31T21:32:48.829152",
   "date": "2026-12-31",
   "urlsChecked": 18,
-  "elapsedSec": 8.13,
+  "elapsedSec": 5.12,
   "totalRecords": 14,
-  "prefectureCount": 3,
+  "prefectureCount": 5,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,13 +51,15 @@
         ]
       }
     ],
-    "全国・未特定": [
+    "新潟県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【近畿地方気象解説情報（高波・風雪・大雪）】近畿北部では、１日昼過ぎから夜遅くにかけて高波に警戒してください。近畿北部では１日夕",
+        "title": "【新潟県気象解説情報（暴風雪・高波・大雪）】佐渡の陸上では１日昼過ぎから夜遅くにかけて、下越の陸上では１日夕方から夜遅くにかけて",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "新潟県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -103,7 +105,29 @@
             }
           }
         ]
-      },
+      }
+    ],
+    "兵庫県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "details": {
+          "prefectures": [
+            "兵庫県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "津波",
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
         "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
@@ -115,21 +139,6 @@
           ],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "地震",
-            "孤立"
           ],
           "dates": []
         },
@@ -153,15 +162,14 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
+          "municipalities": [],
           "hazards": [
-            "浸水"
+            "地震",
+            "孤立"
           ],
           "dates": []
         },
@@ -178,6 +186,22 @@
           ],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
           ],
           "dates": []
         },
@@ -257,39 +281,22 @@
           "dates": []
         },
         "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "「動物は外へ」避難所入れず…愛猫と壊れた自宅で半年、苦悩を絵本に【能登半島地震から3年】（2026年12月30日掲載） - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Ld2FvTFI0QWZjU0Rtc3FQMnc3S2x3dDFjd0Jfd20tMUVXdThfZHJYaXJmZkhkcHFJR0ROOGJuWTEwbHNoQ3drMnpOaF9fWnNjRWo1WDVpNWZlV1ZmaEYzdERRckppLWV2czA0VnMxZVNvbjY3dE9TWnRWd3U?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "避難所",
-            "地震"
-          ],
-          "dates": [
-            "2026-12-30"
-          ]
-        },
-        "officialLinks": []
       }
     ],
-    "兵庫県": [
+    "熊本県": [
       {
-        "sourceGroup": "evac_infra",
-        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "sourceGroup": "recovery_transport",
+        "title": "避難所で振る舞われた年越しそばを食べる一山さん＝31日午後6時ごろ、熊本県宇城市 - 熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 写真・画像(2/2) - 西日本新聞me",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3WGZrU05ISVhQSEx6N0ZJNzNIc0JObWpIU0JkR1hXSjZpYWtGWk9CS1IxUVpSNjNncFpBWG1FVWl3SlFtMGtBazA4NHFVNlRMZnliT081aw?oc=5",
         "details": {
           "prefectures": [
-            "兵庫県"
+            "熊本県"
           ],
-          "municipalities": [],
+          "municipalities": [
+            "熊本県宇城市"
+          ],
           "hazards": [
-            "地震",
-            "津波",
-            "浸水"
+            "避難所"
           ],
           "dates": []
         },
