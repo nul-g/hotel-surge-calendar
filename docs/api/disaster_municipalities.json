@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T15:44:20.372502",
+  "updatedAt": "2027-01-01T16:42:18.914354",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 7.32,
+  "elapsedSec": 8.03,
   "totalRecords": 14,
-  "prefectureCount": 7,
+  "prefectureCount": 8,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "千葉県": [
+    "長野県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【千葉県気象警報・注意報】千葉県では、強風や高波に注意してください。",
+        "title": "【長野県気象警報・注意報】北部、南部では、大雪に注意してください。北部では、落雷やなだれに注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "千葉県"
+            "長野県"
           ],
           "municipalities": [],
           "hazards": [
@@ -103,22 +103,6 @@
             }
           }
         ]
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内３５６０軒停電 - 千葉日報オンライン",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HWW50YjZ3cE53bVlHaWJvVHJiQldIV1VELVl1OVNvNUdTU2NFdVl5Z3QwYWk2V29teENrWWxsUklLZW1Sa3F2SmhCTGMyRWlLdzBwYm51d2c?oc=5",
-        "details": {
-          "prefectures": [
-            "千葉県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
       }
     ],
     "全国・未特定": [
@@ -245,6 +229,24 @@
           "municipalities": [
             "石川県白山市"
           ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "千葉県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【速報】千葉県内３５６０軒停電 - 千葉日報オンライン",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HWW50YjZ3cE53bVlHaWJvVHJiQldIV1VELVl1OVNvNUdTU2NFdVl5Z3QwYWk2V29teENrWWxsUklLZW1Sa3F2SmhCTGMyRWlLdzBwYm51d2c?oc=5",
+        "details": {
+          "prefectures": [
+            "千葉県"
+          ],
+          "municipalities": [],
           "hazards": [
             "停電"
           ],
