@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T10:44:48.703454",
+  "updatedAt": "2027-01-01T11:39:54.210151",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 4.85,
+  "elapsedSec": 6.82,
   "totalRecords": 14,
   "prefectureCount": 7,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "福島県": [
+    "新潟県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【福島県気象警報・注意報】福島県では、風雪や高波に注意してください。中通り、会津では、大雪や電線等への着雪に注意してください。会",
+        "title": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "福島県"
+            "新潟県"
           ],
           "municipalities": [],
           "hazards": [
@@ -140,6 +140,20 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "栃木・千葉を中心に関東4県 計約9370戸で停電 強風など影響か - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NeGtfNW1WMVU2R1JYazJ4aGFjcjE3dl83T0VBWm14Rk9xOExoVU1aSXJPbmdveE05Q0JONy1udzM0ODQyaUpDd2Q5Mm56QU83MnNLY3JVdzRib0VqSVZB?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
         "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
         "details": {
@@ -161,24 +175,6 @@
         "details": {
           "prefectures": [],
           "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "［停電情報］柏崎市、上越市、燕市、佐渡市で一時停電が発生（1月1日） - 47NEWS",
-        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "柏崎市",
-            "上越市",
-            "佐渡市"
-          ],
           "hazards": [
             "停電"
           ],
