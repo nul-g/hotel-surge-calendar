@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T01:59:44.948345",
+  "updatedAt": "2027-01-01T02:52:54.052746",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 7.66,
+  "elapsedSec": 5.48,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "静岡県": [
+    "新潟県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【静岡県気象警報・注意報】静岡県では、強風に注意してください。中部、伊豆、西部では、高波に注意してください。",
+        "title": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "静岡県"
+            "新潟県"
           ],
           "municipalities": [],
           "hazards": [
@@ -162,13 +162,12 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "能登地震3年、仮設生活なお1.2万人 孤立防止へ交流の場広がる - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE90NUo3ejVKY3ZvQkRURUI0MWJYN3VoR25lUHc5V191bEo5QnZjUWFJVG42X09FQnFhVkI1bTdYajZqM3E2c0pla0U4RUhVRWR0TTljbndPbnpIamJpYmN3c1pHN0kydWsyaXVrVg?oc=5",
+        "title": "インスタグラマーの沈黙 フォロワー多数で深まる孤立と「静かな退会」 - 日本経済新聞",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYjU5NndPc19zWmEzUnJUM0lmdDI1WEJyTzI4TVE3OFRNMnI0Q1pjMUluaUsxUFAyUGRPRG9PZ2ZIMkMwOTNiQWxzekVGR256RDJkRk52ajRlMHViV1UwSk92Z0NQbnd1S1pEMA?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
-            "地震",
             "孤立"
           ],
           "dates": []
@@ -205,6 +204,22 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "洪水浸水想定区"
+          ],
+          "hazards": [
+            "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
         "details": {
@@ -214,22 +229,6 @@
           ],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "戸塚駅周辺の浸水対策・下水道の人材育成・マンホールトイレを質問｜横浜市会 予算第二特別委員会（下水道河川局）｜みわ智恵美 ｜ 動画 • 議会での発言 - 日本共産党 横浜市会議員団",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5hMHEtR1R3c1VVVGI4cDhDNzBxS0s0MHdmM1B6VC00d0o3bnFFeUlYRUVZR09GNDZYT3FpX3JNd2FPYmRBbmVyWkNpcG1YMC1X?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "横浜市"
-          ],
-          "hazards": [
-            "浸水"
           ],
           "dates": []
         },
