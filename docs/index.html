@@ -82,7 +82,8 @@
       background-color: #111827 !important;
     }
     html.dark .bg-slate-50,
-    html.dark .bg-slate-50\/80 {
+    html.dark .bg-slate-50\/80,
+    html.dark .bg-slate-50\/90 {
       background-color: #1a2333 !important;
     }
     html.dark .bg-slate-100,
@@ -92,7 +93,8 @@
     html.dark .bg-slate-100\/60 {
       background-color: rgba(15, 23, 42, 0.55) !important;
     }
-    html.dark .bg-slate-200 {
+    html.dark .bg-slate-200,
+    html.dark .bg-slate-200\/80 {
       background-color: #334155 !important;
     }
     html.dark .hover\:bg-slate-100:hover,
@@ -156,7 +158,8 @@
     html.dark .bg-amber-50\/60,
     html.dark .bg-emerald-50\/70 { background-color: rgba(6, 78, 59, 0.35) !important; }
     html.dark .bg-amber-50\/70 { background-color: rgba(120, 53, 15, 0.30) !important; }
-    html.dark .bg-amber-50\/70 { background-color: #292012 !important; }
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/80 { background-color: #292012 !important; }
     html.dark .bg-amber-100,
     html.dark .bg-amber-100\/70 { background-color: #3b2c14 !important; }
     html.dark .bg-amber-200 { background-color: #4d3816 !important; }
@@ -220,6 +223,10 @@
 
     html.dark .bg-sky-50 { background-color: #122536 !important; }
     html.dark .bg-sky-100 { background-color: #17334a !important; }
+    html.dark .bg-teal-100 { background-color: rgba(17, 94, 89, 0.45) !important; }
+    html.dark .text-teal-800 { color: #5eead4 !important; }
+    html.dark .border-teal-200 { border-color: #115e59 !important; }
+    html.dark .border-sky-300 { border-color: #0369a1 !important; }
     html.dark .hover\:bg-sky-100:hover { background-color: #1e4260 !important; }
     html.dark .border-sky-200 { border-color: #275378 !important; }
     html.dark .text-sky-800, html.dark .text-sky-700 { color: #7dd3fc !important; }
@@ -21761,7 +21768,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
