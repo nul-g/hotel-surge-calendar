@@ -21768,7 +21768,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22959,7 +22959,7 @@
         const isSun = cell.dataset.isSun === '1';
         const isSat = cell.dataset.isSat === '1';
 
-        let cls = 'cal-day relative min-h-[78px] sm:min-h-[82px] rounded-lg text-xs font-medium flex flex-col items-center justify-start gap-0.5 py-1.5 border px-0.5 overflow-hidden ';
+        let cls = 'cal-day relative h-[82px] sm:h-[86px] rounded-lg text-xs font-medium flex flex-col items-center justify-start gap-0.5 py-1.5 border px-0.5 overflow-hidden ';
         if (isFocused) {
           cls += 'bg-blue-600 text-white border-blue-600 font-bold shadow-sm';
         } else if (isInRange) {
@@ -23258,12 +23258,15 @@
         }
         if (tipParts.length > 0) cell.title = tipParts.join('\n');
 
+        const mLabel = document.createElement('span');
+        mLabel.className = 'text-[9px] leading-[11px] h-[11px] opacity-80 shrink-0 select-none pointer-events-none';
         if (isFirstOfMonth) {
-          const mLabel = document.createElement('span');
-          mLabel.className = 'text-[9px] leading-none opacity-80 mb-0.5';
           mLabel.textContent = `${curMonth}月`;
-          cell.appendChild(mLabel);
+        } else {
+          mLabel.textContent = '\u00A0';
+          mLabel.setAttribute('aria-hidden', 'true');
         }
+        cell.appendChild(mLabel);
 
         const numSpan = document.createElement('span');
         if (dateStr === TODAY_STR) {
@@ -23273,7 +23276,7 @@
           innerNum.textContent = String(dayNum);
           numSpan.appendChild(innerNum);
         } else {
-          numSpan.className = 'leading-none';
+          numSpan.className = 'h-[20px] flex items-center justify-center leading-none shrink-0';
           numSpan.textContent = String(dayNum);
         }
         cell.appendChild(numSpan);
