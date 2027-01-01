@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T07:02:01.504435",
+  "updatedAt": "2027-01-01T08:49:14.412167",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 6.27,
+  "elapsedSec": 5.18,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "岐阜県": [
+    "岡山県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【東海地方気象解説情報（大雪）】日本付近は強い冬型の気圧配置となるため、３日午前中にかけて岐阜県を中心に降雪が強まり、大雪となる",
+        "title": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "岐阜県"
+            "岡山県"
           ],
           "municipalities": [],
           "hazards": [
@@ -79,10 +79,8 @@
                 "噴火"
               ],
               "dates": [
-                "2026-12-25",
+                "2027-01-01",
                 "2026-12-30",
-                "2026-12-31",
-                "2026-12-28",
                 "2026-12-08"
               ]
             }
@@ -96,11 +94,11 @@
                 "地震"
               ],
               "dates": [
+                "2026-12-31",
                 "2026-12-30",
                 "2026-12-29",
                 "2026-12-28",
-                "2026-12-27",
-                "2026-12-26"
+                "2026-12-27"
               ]
             }
           }
@@ -138,15 +136,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "1月1日(金) 停電復旧情報 (倉吉市) - 日本海新聞",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zOTI1ZllDXzRvaDduZERWRzJRVmJGcENINUQ5OXVLMVVadmwzV0NxQ01pY3NfSXlFZE5qMFRILU9FMk1POXZuX2NFYzMySGVm?oc=5",
+        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "倉吉市"
+            "洪水浸水想定区"
           ],
           "hazards": [
-            "停電"
+            "浸水"
           ],
           "dates": []
         },
@@ -168,29 +166,17 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］上越、佐渡の２市で約210軒（1月1日） 情報、更新しました - 47NEWS",
+        "title": "［停電情報］柏崎市、上越市、燕市、佐渡市で一時停電が発生（1月1日） - 47NEWS",
         "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "柏崎市",
+            "上越市",
+            "佐渡市"
+          ],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
-          "hazards": [
-            "浸水"
           ],
           "dates": []
         },
@@ -222,6 +208,21 @@
           "hazards": [
             "避難所",
             "地震"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - HOME広島ホームテレビ",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5qbU14WC13cHlPYWNZcW1HVkZUWHhTanh4MEVUNF83SnQtMDNIbUZxNEV1S0Z5a3o5a01CZUZkc3lOMGFvVWpEdm5zVmhqVUx0QXlSRGE5dlRoeEVpVmFtTnRUSC14UDBL?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "地震",
+            "震度7"
           ],
           "dates": []
         },
@@ -281,19 +282,18 @@
     ],
     "石川県": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "能登地震発生3年 故郷･石川県で被災､一戸町の夫妻が刻む教訓 避難所生活で備えの大切さ実感 - 岩手日報",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FNEphMjN5SnRaUDNjVzdqRzFCWG9ZSS1yVzloR3pLbTFueF9BN1JIdmxfMUNrcFF4RVZQdGNmbjhwd1Z5RFV5X2pLYnVXZjFGLTdPNEpwUWJvX2hzZmVz?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
         "details": {
           "prefectures": [
             "石川県"
           ],
           "municipalities": [
-            "一戸町"
+            "石川県白山市"
           ],
           "hazards": [
-            "地震",
-            "避難所"
+            "停電"
           ],
           "dates": []
         },
