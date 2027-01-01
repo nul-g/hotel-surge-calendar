@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T00:52:15.476080",
+  "updatedAt": "2027-01-01T01:59:44.948345",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.21,
+  "elapsedSec": 7.66,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "鳥取県": [
+    "静岡県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【鳥取県気象警報・注意報】鳥取県では、高波に警戒してください。",
+        "title": "【静岡県気象警報・注意報】静岡県では、強風に注意してください。中部、伊豆、西部では、高波に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "鳥取県"
+            "静岡県"
           ],
           "municipalities": [],
           "hazards": [
@@ -177,20 +177,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "土砂災害"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
         "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
         "details": {
@@ -198,6 +184,20 @@
           "municipalities": [],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "土砂災害"
           ],
           "dates": []
         },
