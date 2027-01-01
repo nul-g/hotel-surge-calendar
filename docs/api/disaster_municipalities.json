@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T02:52:54.052746",
+  "updatedAt": "2027-01-01T03:51:50.250536",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.48,
+  "elapsedSec": 5.53,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "新潟県": [
+    "埼玉県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
+        "title": "【埼玉県気象警報・注意報】埼玉県では、強風や落雷に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "新潟県"
+            "埼玉県"
           ],
           "municipalities": [],
           "hazards": [
@@ -190,20 +190,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "土砂災害"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
         "details": {
@@ -220,15 +206,13 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
+        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "キーウ市"
-          ],
+          "municipalities": [],
           "hazards": [
-            "停電"
+            "土砂災害"
           ],
           "dates": []
         },
@@ -236,14 +220,16 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "熊本地震直後「価値ある情報を」 避難所から生活情報投稿・共有サイトを構築した加悦美里さんの決意 - 東京新聞",
-        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oYUhQN1ZZejdER3AxaDRKUm9mZVFjVUJ0R1F0Uzd4NGtvd3JzTG9NcTFSbDUzdEE0aEJnc1FoeHZUMmhzaGtpUXBUVThfUXZNajAw?oc=5",
+        "title": "「とにかく高いところへ！」身ひとつで避難所へ。変わり果てた町を前に「このあとどうなるんだろう」と、不安で泣きくずれたあの日から3年【能登半島地震2027復興】（OTONA SALONE） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nVlNuY0ZkdHRydElFVm4tSG1vQnVpV0tmSWt1cjc1VUhjcjFHVTRfNjRhSkNfVUxIOTRvVWZPME9tdTcwT1pjaE9BSGl0RDVSeUFHUmVpREh2bGZnUDJrQzJrcDBGZThhb0xHRkgtSVV1TE1oU3JwbWZFN3FMaE0?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "変わり果てた町"
+          ],
           "hazards": [
-            "地震",
-            "避難所"
+            "避難所",
+            "地震"
           ],
           "dates": []
         },
@@ -267,34 +253,48 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "新年の準備進むも約480人が避難所生活 熊本地震から5か月（RKK熊本放送） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1nM2dnVWZMOTJvN3pUbWxuWGlPcGg5Q2gtQ0YtSmUxY3dsVWhFVnFhc2gwbC1TTU1KNmg1Z1QwNUwzOXp0ZlQyNlRhUHlBMkhoNkNPZDN0YzJsdkZjXzdFeVZnX2hvdDB0SnNtMnRZSGotMFUyUy16aHRmM3Z0bk0?oc=5",
+        "title": "熊本地震直後「価値ある情報を」 避難所から生活情報投稿・共有サイトを構築した加悦美里さんの決意 - 東京新聞",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oYUhQN1ZZejdER3AxaDRKUm9mZVFjVUJ0R1F0Uzd4NGtvd3JzTG9NcTFSbDUzdEE0aEJnc1FoeHZUMmhzaGtpUXBUVThfUXZNajAw?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
-            "避難所",
-            "地震"
+            "地震",
+            "避難所"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 西日本新聞me",
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91NGxEMUt5STVhVmdIRnhHLXlFWExEV1lUZ2ZyZkRuY3dKZzVMYlNxbFNsd2Y3WGVyMVB6WlkxQ1lPSEphaWt6VmRKVm0wRE1USERfZjZB?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
           ],
           "dates": []
         },
         "officialLinks": []
       }
     ],
-    "熊本県": [
+    "茨城県": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "避難所で振る舞われた年越しそばを食べる一山さん＝31日午後6時ごろ、熊本県宇城市 - 熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 写真・画像(2/2) - 西日本新聞me",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB3WGZrU05ISVhQSEx6N0ZJNzNIc0JObWpIU0JkR1hXSjZpYWtGWk9CS1IxUVpSNjNncFpBWG1FVWl3SlFtMGtBazA4NHFVNlRMZnliT081aw?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "特定都市河川浸水被害対策法 - 茨城県",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1uRlR6SXpTU1FzdjNNODdfYjdHQzBRQ19rcGlKY2gzWkpuTDdKY3dYNk5McUp4X0ZmamFZa0UxdHJ3ZEdyOS1Ud2pLRjRYZXp5NVB4V0lMYk1MSDVXcGpYd0stX3Rha2JaN0tkd3ZVMUllM3JtR0lVVTRR?oc=5",
         "details": {
           "prefectures": [
-            "熊本県"
+            "茨城県"
           ],
           "municipalities": [
-            "熊本県宇城市"
+            "特定都市"
           ],
           "hazards": [
-            "避難所"
+            "浸水"
           ],
           "dates": []
         },
