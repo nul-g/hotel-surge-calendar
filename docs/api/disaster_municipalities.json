@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T20:33:18.688160",
+  "updatedAt": "2027-01-01T21:31:10.455878",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 6.27,
+  "elapsedSec": 9.41,
   "totalRecords": 14,
-  "prefectureCount": 8,
+  "prefectureCount": 7,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "香川県": [
+    "愛媛県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【香川県気象警報・注意報】香川県では、強風や高波に注意してください。",
+        "title": "【愛媛県気象警報・注意報】愛媛県では、強風や高波、落雷に注意してください。中予、南予では、大雪や電線等への着雪に注意してください",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "香川県"
+            "愛媛県"
           ],
           "municipalities": [],
           "hazards": [
@@ -170,6 +170,20 @@
       },
       {
         "sourceGroup": "recovery_transport",
+        "title": "鳥取自動車道 通行止め解除 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwY1ExdVRna2Q0M2FLaHJrbG1qTGNzVS1KemRwYkUxaURKVlF2QUN5cllUYUxOZlkydmdUVG52SXBkcFVTekdsVEduTUstOV9CVFJmQ0FFWFVIaHhEMWNr?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "通行止め"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
         "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - khb東日本放送",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MVDJuZjdpXzBQeDhSdTNad0N4dTk4U01wVGt5S2RHUWNfVkE4cGFTNXUtZ0FiaHFnckxHVjF0ZWJkMzdKUFhFbFZrS0hpQnM?oc=5",
         "details": {
@@ -178,20 +192,6 @@
           "hazards": [
             "地震",
             "震度7"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "鳥取自動車道 通行止め解除 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwY1ExdVRna2Q0M2FLaHJrbG1qTGNzVS1KemRwYkUxaURKVlF2QUN5cllUYUxOZlkydmdUVG52SXBkcFVTekdsVEduTUstOV9CVFJmQ0FFWFVIaHhEMWNr?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "通行止め"
           ],
           "dates": []
         },
@@ -209,6 +209,20 @@
           "hazards": [
             "避難所",
             "地震"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "「避難所の外」なぜ関連死が 能登にやって来た職員が気づいた違和感 - 朝日新聞",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yZXd3TG9XT0tFRFVnN2RVWjF3VlphWFU1RkNnUVFvOGZZWVpSUTc1eTIwangyUVh5TjdRMlJKR0xwQ3ZqVUNrNE9mUlFKbFh0bUEtMnlPVTBUS1ZYYzRuNXFMUWQ2b2Jtb1E?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
           ],
           "dates": []
         },
@@ -285,26 +299,6 @@
           "municipalities": [],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "熊本県": [
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "避難所で年越しそばを受け取る一山さん＝31日午後5時58分、熊本県宇城市 - 熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 写真・画像(1/2) - 西日本新聞me",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9qRGZ2Ui1QT1YwSEZ6YV94VWRSemtvTS03TVFQVUE3eFJVd0FMcElBUUZjd1pfdzZ0MGZObGRBMlhKQjJkMG0ya0loTEtiVUIyZzRsX0s3cw?oc=5",
-        "details": {
-          "prefectures": [
-            "熊本県"
-          ],
-          "municipalities": [
-            "熊本県宇城市"
-          ],
-          "hazards": [
-            "避難所"
           ],
           "dates": []
         },
