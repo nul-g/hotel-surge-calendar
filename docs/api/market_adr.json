@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:35:00+09:00",
+  "updatedAt": "2027-01-01T19:41:56.411995",
   "sourceName": "HotelBank（メトロエンジンリサーチ）",
   "sourceUrl": "https://hotelbank.jp/trends/japan-business-hotel-average-double-room-price-2026-47-prefectures/",
   "publishedDate": "2026-12-05",
@@ -347,6 +347,6 @@
       "estAdrCount": 75
     }
   },
-  "liveFetched": false,
+  "liveFetched": true,
   "date": "2027-01-01"
 }
