@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T16:42:18.914354",
+  "updatedAt": "2027-01-01T17:33:50.962789",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 8.03,
+  "elapsedSec": 8.54,
   "totalRecords": 14,
   "prefectureCount": 8,
   "byPrefecture": {
@@ -51,15 +51,13 @@
         ]
       }
     ],
-    "長野県": [
+    "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【長野県気象警報・注意報】北部、南部では、大雪に注意してください。北部では、落雷やなだれに注意してください。",
+        "title": "【釧路・根室地方気象警報・注意報】釧路・根室地方では、暴風や高波に警戒してください。根室地方では、暴風雪に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [
-            "長野県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -103,24 +101,6 @@
             }
           }
         ]
-      }
-    ],
-    "全国・未特定": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "盛岡市で約700軒停電 - 岩手日報",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5teXBsQ0I0OFZ1M21ROWVCaGtOLVREaGY1S1pBMm1DdXF4Ym9EWTN2VEdKRFAzcF9NUnV5b2tTQWh0d0NwU0NncktuOU9NR3h5aFBiRzRkYVF3WVdTUzBr?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "盛岡市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
       },
       {
         "sourceGroup": "evac_infra",
@@ -172,6 +152,20 @@
       },
       {
         "sourceGroup": "recovery_transport",
+        "title": "鳥取自動車道 通行止め解除 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwY1ExdVRna2Q0M2FLaHJrbG1qTGNzVS1KemRwYkUxaURKVlF2QUN5cllUYUxOZlkydmdUVG52SXBkcFVTekdsVEduTUstOV9CVFJmQ0FFWFVIaHhEMWNr?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "通行止め"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
         "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - khb東日本放送",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MVDJuZjdpXzBQeDhSdTNad0N4dTk4U01wVGt5S2RHUWNfVkE4cGFTNXUtZ0FiaHFnckxHVjF0ZWJkMzdKUFhFbFZrS0hpQnM?oc=5",
         "details": {
@@ -180,20 +174,6 @@
           "hazards": [
             "地震",
             "震度7"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "鳥取自動車道 通行止め解除 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwY1ExdVRna2Q0M2FLaHJrbG1qTGNzVS1KemRwYkUxaURKVlF2QUN5cllUYUxOZlkydmdUVG52SXBkcFVTekdsVEduTUstOV9CVFJmQ0FFWFVIaHhEMWNr?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "通行止め"
           ],
           "dates": []
         },
@@ -287,6 +267,24 @@
             "地震",
             "津波",
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "岩手県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
+        "details": {
+          "prefectures": [
+            "岩手県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
           ],
           "dates": []
         },
