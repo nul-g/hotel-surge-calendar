@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T13:53:38.094116",
+  "updatedAt": "2027-01-01T14:46:19.830169",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 6.31,
+  "elapsedSec": 5.77,
   "totalRecords": 14,
-  "prefectureCount": 7,
+  "prefectureCount": 8,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "岩手県": [
+    "宮城県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【岩手県気象警報・注意報】岩手県の海上では、暴風雪に警戒してください。",
+        "title": "【宮城県気象警報・注意報】宮城県の海上では、暴風雪に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "岩手県"
+            "宮城県"
           ],
           "municipalities": [],
           "hazards": [
@@ -103,52 +103,18 @@
             }
           }
         ]
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
-        "details": {
-          "prefectures": [
-            "岩手県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "石川県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
-        "details": {
-          "prefectures": [
-            "石川県"
-          ],
-          "municipalities": [
-            "石川県白山市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
       }
     ],
     "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
-        "title": "東北新幹線 停電の影響で最大27分の遅れ 1万人以上に影響（tbc東北放送） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5md3RsbkJPQW5KbEhvNTZMYWFsR195Z2NLazVGWS01Tkt5R1lzVzcwYUYyTllwRUdjUDMtQ0FRQllpYmJ0MnRTdjBzYlZvajZSNER1Ti0yd3BucENIWHVCS3RtNVpkbjduQzJuaHVGb3pjZWNrTFFqYnk4bVRnQlE?oc=5",
+        "title": "盛岡市で約700軒停電 - 岩手日報",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5teXBsQ0I0OFZ1M21ROWVCaGtOLVREaGY1S1pBMm1DdXF4Ym9EWTN2VEdKRFAzcF9NUnV5b2tTQWh0d0NwU0NncktuOU9NR3h5aFBiRzRkYVF3WVdTUzBr?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "盛岡市"
+          ],
           "hazards": [
             "停電"
           ],
@@ -158,8 +124,8 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
+        "title": "東北新幹線 停電の影響で最大27分の遅れ 1万人以上に影響（tbc東北放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5md3RsbkJPQW5KbEhvNTZMYWFsR195Z2NLazVGWS01Tkt5R1lzVzcwYUYyTllwRUdjUDMtQ0FRQllpYmJ0MnRTdjBzYlZvajZSNER1Ti0yd3BucENIWHVCS3RtNVpkbjduQzJuaHVGb3pjZWNrTFFqYnk4bVRnQlE?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -190,11 +156,13 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "東北新幹線 停電の影響で最大２７分の遅れ 1万人以上に影響 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpRGlVb1ZqT21sZmVEdTZDZlZWNnFJTFhaOXNzbWhUZTNDRWNYRXV3Q0NUZnFSSGkzYmFMTE9FdmJtV29BS3hwVzd3LVRvc1JBcGZ3d1pwNA?oc=5",
+        "title": "1月1日(土) 停電情報 (倉吉市) - 日本海新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1uR2xwLWVEc0szX1l0NHlhXzNrR01DWktOR21CUEZIUW1SZXJ1OV9YOGVLM2NkWWpqaGV6RXBQRE8xQUpoNXF1ZEJkbDZKMWNF?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "倉吉市"
+          ],
           "hazards": [
             "停電"
           ],
@@ -204,8 +172,8 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - テレ朝NEWS",
-        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBT2NsVnU2elN4SWsyY1NJSk1xaHlLZTlqMV9JRXE1WVNoZ29IblFIYmR0WVdjeTMzWlJETGlvc1hNcElqM1hydFlMUHRwMlRoMktTakJGNW9QRjh3Y3VUTFJXS3p0S1k3ZnBlRDFYbjFfUQ?oc=5",
+        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - khb東日本放送",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MVDJuZjdpXzBQeDhSdTNad0N4dTk4U01wVGt5S2RHUWNfVkE4cGFTNXUtZ0FiaHFnckxHVjF0ZWJkMzdKUFhFbFZrS0hpQnM?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -250,6 +218,26 @@
         "officialLinks": []
       }
     ],
+    "石川県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "details": {
+          "prefectures": [
+            "石川県"
+          ],
+          "municipalities": [
+            "石川県白山市"
+          ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
     "千葉県": [
       {
         "sourceGroup": "evac_infra",
@@ -258,6 +246,24 @@
         "details": {
           "prefectures": [
             "千葉県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "栃木県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 | NHKニュース | 交通・インフラ、気象、栃木県 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
+        "details": {
+          "prefectures": [
+            "栃木県"
           ],
           "municipalities": [],
           "hazards": [
