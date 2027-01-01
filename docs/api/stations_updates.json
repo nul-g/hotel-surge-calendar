@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2027-01-01T14:46:05.429837+00:00",
+  "updatedAt": "2027-01-01T15:44:03.777079+00:00",
   "date": "2027-01-01",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
   "items": [
-    {
-      "title": "2027年の鉄道路線どう変わる？「1年7カ月ぶり新線」ローカル線廃止や新駅開業も - 鉄道プレスネット",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sMDNVRjR6YmRMSkRyZU44SlZxUWpOQVdSWUFZU0loZzZxZGdMeGJma3p2Z2ZVY3V6RXZ1UWRqNkZzWC1SQVZkR0d3dnkzSlF3N2NzSWtJSFNKSW1N?oc=5",
-      "publishedAt": "Fri, 01 Jan 2027 01:50:03 GMT"
-    },
     {
       "title": "長良川鉄道、一部廃線か全線存続か 国の交付金認定目指す動きも、正念場へ議論続く - 中日新聞Web",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1WFIxbTgzeTRrWEcyTHJKSGJlSkI2ZFpqTmZuZzZMV3JJc1dBZVZSTml0Uk10SUV6S0ZmNS16N0RBcUZfeEt6Ml95YkUxajJQX3UwVA?oc=5",
       "publishedAt": "Sat, 26 Dec 2026 03:00:00 GMT"
     },
     {
-      "title": "廃線跡巡り車体見学 玉野市電とバスまつり - 山陽新聞",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBxLVZTaElIYktLWUZxemVxa2k2cWNRWVdfRDBCQnRSazhvbHJKTUxJRVBOeHlET21OdHZlbE5tazZYLTRQWi1SN2FYNWMyckRETnc?oc=5",
-      "publishedAt": "Thu, 31 Dec 2026 16:26:55 GMT"
+      "title": "2027年の鉄道路線どう変わる？「1年7カ月ぶり新線」ローカル線廃止や新駅開業も - 鉄道プレスネット",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sMDNVRjR6YmRMSkRyZU44SlZxUWpOQVdSWUFZU0loZzZxZGdMeGJma3p2Z2ZVY3V6RXZ1UWRqNkZzWC1SQVZkR0d3dnkzSlF3N2NzSWtJSFNKSW1N?oc=5",
+      "publishedAt": "Fri, 01 Jan 2027 01:50:03 GMT"
+    },
+    {
+      "title": "王林、廃線直前の鉄道沿線で町おこし 地元・青森への“恩返し” プロジェクトの思い語る 自身もお金を捻出「人生で1番お金を使った瞬間」：山陽新聞デジタル｜さんデジ - 山陽新聞",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB1RGFCZllDQXVacVZFMmFiZm5KSkZNQ0tqSjF0RWJKR0llVlhjUEJGOVRNNUtoTlJ1cU9OVmRfZ0F5N2UxSWZidkdDaWwxTWJneVhSY19hTDdLZWQzcFlTZEdOdUtXcHc?oc=5",
+      "publishedAt": "Tue, 29 Dec 2026 20:46:07 GMT"
     },
     {
       "title": "かつての本州最北端駅で「200円で昭和の列車に乗り放題」その実態は？ 廃線なのに車内販売まで - 乗りものニュース",
