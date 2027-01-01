@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T11:39:54.210151",
+  "updatedAt": "2027-01-01T12:47:35.326979",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 6.82,
+  "elapsedSec": 8.51,
   "totalRecords": 14,
-  "prefectureCount": 7,
+  "prefectureCount": 8,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "新潟県": [
+    "鹿児島県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象警報・注意報】下越、佐渡では、暴風雪に警戒してください。新潟県では、高波に警戒してください。",
+        "title": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、強風や高波に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "新潟県"
+            "鹿児島県"
           ],
           "municipalities": [],
           "hazards": [
@@ -122,6 +122,20 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "【停電情報】栃木中心に関東で2万3000戸余 強風など影響か - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "［停電情報］柏崎市、上越市、燕市、佐渡市で一時停電が発生（1月1日） - 新潟日報",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HRkNwOHhEZDRWV1h6TTNnNmYxNEZ6VjdLYS1mZi1RckJybUFweGFYdzM3X2tCY2ZpZHpvNFpfRDl3TmRxMHRmdVhzSnFFM1RxUENDZHNKTVlZZ0lDWFE?oc=5",
         "details": {
@@ -140,20 +154,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "栃木・千葉を中心に関東4県 計約9370戸で停電 強風など影響か - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NeGtfNW1WMVU2R1JYazJ4aGFjcjE3dl83T0VBWm14Rk9xOExoVU1aSXJPbmdveE05Q0JONy1udzM0ODQyaUpDd2Q5Mm56QU83MnNLY3JVdzRib0VqSVZB?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
         "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
         "details": {
@@ -163,20 +163,6 @@
           ],
           "hazards": [
             "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "東北新幹線 停電の影響で最大２７分の遅れ 1万人以上に影響 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpRGlVb1ZqT21sZmVEdTZDZlZWNnFJTFhaOXNzbWhUZTNDRWNYRXV3Q0NUZnFSSGkzYmFMTE9FdmJtV29BS3hwVzd3LVRvc1JBcGZ3d1pwNA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
@@ -282,6 +268,24 @@
             "地震",
             "津波",
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "岩手県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
+        "details": {
+          "prefectures": [
+            "岩手県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
           ],
           "dates": []
         },
