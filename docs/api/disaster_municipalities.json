@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T03:51:50.250536",
+  "updatedAt": "2027-01-01T04:55:30.383002",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.53,
+  "elapsedSec": 5.8,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "埼玉県": [
+    "青森県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【埼玉県気象警報・注意報】埼玉県では、強風や落雷に注意してください。",
+        "title": "【青森県気象警報・注意報】津軽では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "埼玉県"
+            "青森県"
           ],
           "municipalities": [],
           "hazards": [
@@ -107,35 +107,29 @@
         ]
       }
     ],
-    "兵庫県": [
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
-        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
+        "title": "［停電情報］柏崎、上越、佐渡の３市で約500軒（1月1日） - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HRkNwOHhEZDRWV1h6TTNnNmYxNEZ6VjdLYS1mZi1RckJybUFweGFYdzM3X2tCY2ZpZHpvNFpfRDl3TmRxMHRmdVhzSnFFM1RxUENDZHNKTVlZZ0lDWFE?oc=5",
         "details": {
-          "prefectures": [
-            "兵庫県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
-            "地震",
-            "津波",
-            "浸水"
+            "停電"
           ],
           "dates": []
         },
         "officialLinks": []
-      }
-    ],
-    "全国・未特定": [
+      },
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
+        "title": "1月1日(金) 停電復旧情報 (倉吉市) - 日本海新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0zOTI1ZllDXzRvaDduZERWRzJRVmJGcENINUQ5OXVLMVVadmwzV0NxQ01pY3NfSXlFZE5qMFRILU9FMk1POXZuX2NFYzMySGVm?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "長岡市"
+            "倉吉市"
           ],
           "hazards": [
             "停電"
@@ -155,6 +149,20 @@
           ],
           "hazards": [
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "［停電情報］柏崎、上越、佐渡の３市で約500軒（1月1日） - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
           ],
           "dates": []
         },
@@ -199,20 +207,6 @@
           ],
           "hazards": [
             "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "4回に3回はレベル3警報を飛び越し…「時間が足りない」現場も戸惑う土砂災害のレベル4危険警報のなぜ【防災気象情報 1年目の課題（1）】 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HY3dvVmdxcTNYZERGWDF2WDUxSDlpS2pVTk9idDdjc3cxT25BMHVDdEZZeFdQYmM1cGtyaU9lbVo5Tm56M21xNjAzdUlsVFpnTGwyUFRjVQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "土砂災害"
           ],
           "dates": []
         },
@@ -265,36 +259,43 @@
           "dates": []
         },
         "officialLinks": []
-      },
+      }
+    ],
+    "兵庫県": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 西日本新聞me",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91NGxEMUt5STVhVmdIRnhHLXlFWExEV1lUZ2ZyZkRuY3dKZzVMYlNxbFNsd2Y3WGVyMVB6WlkxQ1lPSEphaWt6VmRKVm0wRE1USERfZjZB?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "南海トラフ巨大地震津波浸水想定図（令和8年度実施） - 兵庫県",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51Z1IwQWJFemN6M3pVT25VSTF5MnFMRWNFOThGMjR0eUl1emRfbTlCcTFkTzllWXdTdWVGS3RFZ1lIbDFVR04xUl9oY2lJTno2bEhyVlNkejhrSm90enczbGZzejQ5LURqVVJhUll3?oc=5",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "兵庫県"
+          ],
           "municipalities": [],
           "hazards": [
-            "避難所"
+            "地震",
+            "津波",
+            "浸水"
           ],
           "dates": []
         },
         "officialLinks": []
       }
     ],
-    "茨城県": [
+    "石川県": [
       {
-        "sourceGroup": "evac_infra",
-        "title": "特定都市河川浸水被害対策法 - 茨城県",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1uRlR6SXpTU1FzdjNNODdfYjdHQzBRQ19rcGlKY2gzWkpuTDdKY3dYNk5McUp4X0ZmamFZa0UxdHJ3ZEdyOS1Ud2pLRjRYZXp5NVB4V0lMYk1MSDVXcGpYd0stX3Rha2JaN0tkd3ZVMUllM3JtR0lVVTRR?oc=5",
+        "sourceGroup": "recovery_transport",
+        "title": "能登地震発生3年 故郷･石川県で被災､一戸町の夫妻が刻む教訓 避難所生活で備えの大切さ実感 - 岩手日報",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FNEphMjN5SnRaUDNjVzdqRzFCWG9ZSS1yVzloR3pLbTFueF9BN1JIdmxfMUNrcFF4RVZQdGNmbjhwd1Z5RFV5X2pLYnVXZjFGLTdPNEpwUWJvX2hzZmVz?oc=5",
         "details": {
           "prefectures": [
-            "茨城県"
+            "石川県"
           ],
           "municipalities": [
-            "特定都市"
+            "一戸町"
           ],
           "hazards": [
-            "浸水"
+            "地震",
+            "避難所"
           ],
           "dates": []
         },
