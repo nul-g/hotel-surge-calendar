@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-31T23:30:55.539506",
-  "date": "2026-12-31",
+  "updatedAt": "2027-01-01T00:52:15.476080",
+  "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 8.1,
+  "elapsedSec": 5.21,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "群馬県": [
+    "鳥取県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【群馬県気象警報・注意報】南部では、強風に注意してください。北部では、大雪やなだれに注意してください。群馬県では、落雷に注意して",
+        "title": "【鳥取県気象警報・注意報】鳥取県では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "群馬県"
+            "鳥取県"
           ],
           "municipalities": [],
           "hazards": [
@@ -191,13 +191,11 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
+        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "キーウ市"
-          ],
+          "municipalities": [],
           "hazards": [
             "停電"
           ],
@@ -207,11 +205,13 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
+        "title": "キーウ市とキーウ州が緊急停電から計画停電に切り替え　電力復旧作業続く - ウクルインフォルム通信",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTHdxbnFHa1dRRldYYUFvMHNuTDdqcXFzWW1QLWNzZ2VvVXBqLVdibkJNV3puSkhyUUFvMTdVOW9PRFk0NDRKakdKVDU1c1kzb1VkS0pZb2ZuMURrSE5iQXZBcG5rdU5hNDh3anEyY2ZrWkI0a2pvOExXUUhTbFpzdE5CaHdoUUNDUHExbFNSQUJUVFU1VmwzbWMya2NyWVN1VHpXWkdrN2FZb1VPMUtDMFVoV0w3VTg0Yms3QkpIRVBxbVZmZEZPTERZMk9JN1JYYzRyS1gyMFhvMlZjQmt1M2NR0gHnAUFVX3lxTE5HSVFmNjFVYWdpM3QzTVVBQlJrZzVpQndDZzdzLVZMQUdTNmoxRWRaVzBhejVBb3lBWjB3dlFRSXRrZ0s5MEUySkZyTkFHSVlxMUV4QzR5TXUzNTNnUElYcDZCRjNUQ2puTl9pQmlDakl5MXZHcVRzbjhLSlNyLTVtWUNWWE9pV21jVkhjb09ldWFaZWZzY3JrT0FHLTJacURQM1d1Y2pQcGdjSlBMTzVYSkRPWl9NUWVFUHNJLXhWaVZIdVJFSGpvelNQbm8yc1p1VnJRcHI4dkRPSlVDbUdNRnVLOGxYUQ?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "キーウ市"
+          ],
           "hazards": [
             "停電"
           ],
@@ -252,14 +252,15 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "新年の準備進むも約480人が避難所生活 熊本地震から5か月（RKK熊本放送） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1nM2dnVWZMOTJvN3pUbWxuWGlPcGg5Q2gtQ0YtSmUxY3dsVWhFVnFhc2gwbC1TTU1KNmg1Z1QwNUwzOXp0ZlQyNlRhUHlBMkhoNkNPZDN0YzJsdkZjXzdFeVZnX2hvdDB0SnNtMnRZSGotMFUyUy16aHRmM3Z0bk0?oc=5",
+        "title": "坂出市「トイレカー」導入　避難所支援、洋式５室｜四国新聞WEB朝刊 - 四国新聞",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBZTXQ4MUtueFJ1ZXhmcTZYSTNmdU9ZX0xwRW5zN1hSOVo0ZjhZN1MtbVFwdTJ1dnRGM1JELXQ0eUh2MENHY0o4M0ozdlVWYWJaU1FENEx1Skd2dHA1RkE4SzNJMDFmRWhpN2VGLXF1eHJuel94LXh30gF8QVVfeXFMTlJfQ29XRUhqbHhqNkdtUTd3QnJLNDlNdmt4aFh3RFVIOXM0TEFDWEdKOHVlWUgxYjJybWczWjIzazU0dFNpbDY5OUVRbFMyMzVyUmhzajhfNFRCTjRtczB4UXAzaDZNSDNzeFJVTXRIY2NreHFxa05ISks5bg?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "坂出市"
+          ],
           "hazards": [
-            "避難所",
-            "地震"
+            "避難所"
           ],
           "dates": []
         },
@@ -267,8 +268,8 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "新年の準備進むも約480人が避難所生活 熊本地震から５か月 - TBS NEWS DIG",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9hU2ZXeGxYWnlLbHRZX2VrR2JIUHpiM2xGRFMyRU9oTk9HMXZlaXZhMW8xeWlLR2syZHhIaU5hVnA2TjJmUDlMQTE2RlBmTFlzS0lUWjZyTE1kc3JYejl0UnhrdlRKMW8?oc=5",
+        "title": "新年の準備進むも約480人が避難所生活 熊本地震から5か月（RKK熊本放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1nM2dnVWZMOTJvN3pUbWxuWGlPcGg5Q2gtQ0YtSmUxY3dsVWhFVnFhc2gwbC1TTU1KNmg1Z1QwNUwzOXp0ZlQyNlRhUHlBMkhoNkNPZDN0YzJsdkZjXzdFeVZnX2hvdDB0SnNtMnRZSGotMFUyUy16aHRmM3Z0bk0?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
