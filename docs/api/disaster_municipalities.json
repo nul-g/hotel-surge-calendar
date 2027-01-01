@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T08:49:14.412167",
+  "updatedAt": "2027-01-01T09:46:31.960570",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.18,
+  "elapsedSec": 11.06,
   "totalRecords": 14,
-  "prefectureCount": 5,
+  "prefectureCount": 7,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "岡山県": [
+    "三重県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
+        "title": "【三重県気象警報・注意報】三重県では、強風や高波に注意してください。北中部では、大雪に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "岡山県"
+            "三重県"
           ],
           "municipalities": [],
           "hazards": [
@@ -183,20 +183,6 @@
         "officialLinks": []
       },
       {
-        "sourceGroup": "evac_infra",
-        "title": "インスタグラマーの沈黙 フォロワー多数で深まる孤立と「静かな退会」 - 日本経済新聞",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYjU5NndPc19zWmEzUnJUM0lmdDI1WEJyTzI4TVE3OFRNMnI0Q1pjMUluaUsxUFAyUGRPRG9PZ2ZIMkMwOTNiQWxzekVGR256RDJkRk52ajRlMHViV1UwSk92Z0NQbnd1S1pEMA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "孤立"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
         "sourceGroup": "recovery_transport",
         "title": "「とにかく高いところへ！」身ひとつで避難所へ。変わり果てた町を前に「このあとどうなるんだろう」と、不安で泣きくずれたあの日から3年【能登半島地震2027復興】（OTONA SALONE） - Yahoo!ニュース",
         "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nVlNuY0ZkdHRydElFVm4tSG1vQnVpV0tmSWt1cjc1VUhjcjFHVTRfNjRhSkNfVUxIOTRvVWZPME9tdTcwT1pjaE9BSGl0RDVSeUFHUmVpREh2bGZnUDJrQzJrcDBGZThhb0xHRkgtSVV1TE1oU3JwbWZFN3FMaE0?oc=5",
@@ -215,8 +201,8 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - HOME広島ホームテレビ",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5qbU14WC13cHlPYWNZcW1HVkZUWHhTanh4MEVUNF83SnQtMDNIbUZxNEV1S0Z5a3o5a01CZUZkc3lOMGFvVWpEdm5zVmhqVUx0QXlSRGE5dlRoeEVpVmFtTnRUSC14UDBL?oc=5",
+        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - テレ朝NEWS",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBT2NsVnU2elN4SWsyY1NJSk1xaHlLZTlqMV9JRXE1WVNoZ29IblFIYmR0WVdjeTMzWlJETGlvc1hNcElqM1hydFlMUHRwMlRoMktTakJGNW9QRjh3Y3VUTFJXS3p0S1k3ZnBlRDFYbjFfUQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -242,18 +228,22 @@
           "dates": []
         },
         "officialLinks": []
-      },
+      }
+    ],
+    "石川県": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "坂出市「トイレカー」導入　避難所支援、洋式５室｜四国新聞WEB朝刊 - 四国新聞",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBZTXQ4MUtueFJ1ZXhmcTZYSTNmdU9ZX0xwRW5zN1hSOVo0ZjhZN1MtbVFwdTJ1dnRGM1JELXQ0eUh2MENHY0o4M0ozdlVWYWJaU1FENEx1Skd2dHA1RkE4SzNJMDFmRWhpN2VGLXF1eHJuel94LXh30gF8QVVfeXFMTlJfQ29XRUhqbHhqNkdtUTd3QnJLNDlNdmt4aFh3RFVIOXM0TEFDWEdKOHVlWUgxYjJybWczWjIzazU0dFNpbDY5OUVRbFMyMzVyUmhzajhfNFRCTjRtczB4UXAzaDZNSDNzeFJVTXRIY2NreHFxa05ISks5bg?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "石川県"
+          ],
           "municipalities": [
-            "坂出市"
+            "石川県白山市"
           ],
           "hazards": [
-            "避難所"
+            "停電"
           ],
           "dates": []
         },
@@ -280,20 +270,38 @@
         "officialLinks": []
       }
     ],
-    "石川県": [
+    "千葉県": [
       {
         "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "title": "【速報】千葉県内３５６０軒停電 - 千葉日報オンライン",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HWW50YjZ3cE53bVlHaWJvVHJiQldIV1VELVl1OVNvNUdTU2NFdVl5Z3QwYWk2V29teENrWWxsUklLZW1Sa3F2SmhCTGMyRWlLdzBwYm51d2c?oc=5",
         "details": {
           "prefectures": [
-            "石川県"
+            "千葉県"
           ],
-          "municipalities": [
-            "石川県白山市"
-          ],
+          "municipalities": [],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "熊本県": [
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "避難所で年越しそばを受け取る一山さん＝31日午後5時58分、熊本県宇城市 - 熊本の6600人、避難所や仮設住宅で年越し そば振る舞いに「心温まった」 - 写真・画像(1/2) - 西日本新聞me",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9qRGZ2Ui1QT1YwSEZ6YV94VWRSemtvTS03TVFQVUE3eFJVd0FMcElBUUZjd1pfdzZ0MGZObGRBMlhKQjJkMG0ya0loTEtiVUIyZzRsX0s3cw?oc=5",
+        "details": {
+          "prefectures": [
+            "熊本県"
+          ],
+          "municipalities": [
+            "熊本県宇城市"
+          ],
+          "hazards": [
+            "避難所"
           ],
           "dates": []
         },
