@@ -19,10 +19,10 @@
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      min-height: 22px;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
       padding-top: 1px;
       border-radius: 9999px;
       background-color: #10b981;
@@ -21768,7 +21768,7 @@
 
     // 公開サイトで共有する場合は、HTTPリファラー制限と月間クォータ上限を設定したキーをここに記入可能
     const ENABLE_GOOGLE_MAPS_API = true;
-    const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyBni1UgjEeT40Wqm1_vSvSBt_j99eirYa8';
+    const DEFAULT_GOOGLE_MAPS_API_KEY = '';
     const GMAPS_CFG_STORAGE_KEY = 'hotel_surge_gmaps_cfg_v1';
     const GMAPS_USAGE_STORAGE_KEY = 'hotel_surge_gmaps_usage_v1';
     const GMAPS_DEFAULT_STOP_LIMIT = 9000;
@@ -22959,7 +22959,7 @@
         const isSun = cell.dataset.isSun === '1';
         const isSat = cell.dataset.isSat === '1';
 
-        let cls = 'cal-day relative h-16 rounded-lg text-xs font-medium flex flex-col items-center justify-between py-1 border px-0.5 overflow-hidden ';
+        let cls = 'cal-day relative min-h-[78px] sm:min-h-[82px] rounded-lg text-xs font-medium flex flex-col items-center justify-start gap-0.5 py-1.5 border px-0.5 overflow-hidden ';
         if (isFocused) {
           cls += 'bg-blue-600 text-white border-blue-600 font-bold shadow-sm';
         } else if (isInRange) {
@@ -22988,8 +22988,8 @@
         const holLabel = cell.querySelector('[data-holiday-label]');
         if (holLabel) {
           holLabel.className = isSelectedCell
-            ? 'max-w-full truncate text-[8.5px] leading-none font-bold text-white/90 mt-0.5'
-            : 'max-w-full truncate text-[8.5px] leading-none font-bold text-rose-700 mt-0.5';
+            ? 'max-w-full truncate text-[8.5px] leading-[1.15] font-bold text-white/90 shrink-0'
+            : 'max-w-full truncate text-[8.5px] leading-[1.15] font-bold text-rose-700 shrink-0';
         }
 
         const evTag = cell.querySelector('[data-ev-tag]');
@@ -22999,15 +22999,15 @@
           const isHolSurge = evTag.dataset.holSurge === '1';
           const isHolidayTag = evTag.dataset.holidayTag === '1';
           if (isSelectedCell) {
-            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-white/25 text-white';
+            evTag.className = 'max-w-full truncate px-1 py-[1px] rounded text-[9px] leading-[1.15] font-semibold shrink-0 bg-white/25 text-white';
           } else if (isHolSurge || isHolidayTag) {
-            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-rose-200/80 text-rose-900';
+            evTag.className = 'max-w-full truncate px-1 py-[1px] rounded text-[9px] leading-[1.15] font-semibold shrink-0 bg-rose-200/80 text-rose-900';
           } else if (score >= 60) {
-            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-rose-100 text-rose-800';
+            evTag.className = 'max-w-full truncate px-1 py-[1px] rounded text-[9px] leading-[1.15] font-semibold shrink-0 bg-rose-100 text-rose-800';
           } else if (isOnlyPre) {
-            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-amber-100 text-amber-800';
+            evTag.className = 'max-w-full truncate px-1 py-[1px] rounded text-[9px] leading-[1.15] font-semibold shrink-0 bg-amber-100 text-amber-800';
           } else {
-            evTag.className = 'mt-0.5 max-w-full truncate px-1 py-0.2 rounded text-[9px] leading-tight font-semibold bg-blue-100 text-blue-800';
+            evTag.className = 'max-w-full truncate px-1 py-[1px] rounded text-[9px] leading-[1.15] font-semibold shrink-0 bg-blue-100 text-blue-800';
           }
         }
 
@@ -23015,17 +23015,17 @@
         if (scoreEl) {
           const s = parseInt(scoreEl.dataset.dayScore || '0', 10);
           if (isSelectedCell) {
-            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-white/95 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-white/95 shrink-0 mt-auto pt-0.5';
           } else if (s >= 80) {
-            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-rose-700 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-rose-700 shrink-0 mt-auto pt-0.5';
           } else if (s >= 60) {
-            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-amber-700 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none font-bold tabular-nums text-amber-700 shrink-0 mt-auto pt-0.5';
           } else if (s >= 30) {
-            scoreEl.className = 'text-[9.5px] leading-none font-semibold tabular-nums text-blue-700 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none font-semibold tabular-nums text-blue-700 shrink-0 mt-auto pt-0.5';
           } else if (s > 0) {
-            scoreEl.className = 'text-[9.5px] leading-none font-medium tabular-nums text-slate-500 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none font-medium tabular-nums text-slate-500 shrink-0 mt-auto pt-0.5';
           } else {
-            scoreEl.className = 'text-[9.5px] leading-none tabular-nums text-slate-400 mt-auto';
+            scoreEl.className = 'text-[9.5px] leading-none tabular-nums text-slate-400 shrink-0 mt-auto pt-0.5';
           }
         }
       });
