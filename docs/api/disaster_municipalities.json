@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-01T12:47:35.326979",
+  "updatedAt": "2027-01-01T13:53:38.094116",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 8.51,
+  "elapsedSec": 6.31,
   "totalRecords": 14,
-  "prefectureCount": 8,
+  "prefectureCount": 7,
   "byPrefecture": {
     "北海道": [
       {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "鹿児島県": [
+    "岩手県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【奄美地方（鹿児島県）気象警報・注意報】奄美地方では、強風や高波に注意してください。",
+        "title": "【岩手県気象警報・注意報】岩手県の海上では、暴風雪に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "鹿児島県"
+            "岩手県"
           ],
           "municipalities": [],
           "hazards": [
@@ -103,6 +103,42 @@
             }
           }
         ]
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
+        "details": {
+          "prefectures": [
+            "岩手県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "石川県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "details": {
+          "prefectures": [
+            "石川県"
+          ],
+          "municipalities": [
+            "石川県白山市"
+          ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
       }
     ],
     "全国・未特定": [
@@ -122,7 +158,7 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "【停電情報】栃木中心に関東で2万3000戸余 強風など影響か - NHKニュース",
+        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 - NHKニュース",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
         "details": {
           "prefectures": [],
@@ -154,15 +190,13 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
+        "title": "東北新幹線 停電の影響で最大２７分の遅れ 1万人以上に影響 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpRGlVb1ZqT21sZmVEdTZDZlZWNnFJTFhaOXNzbWhUZTNDRWNYRXV3Q0NUZnFSSGkzYmFMTE9FdmJtV29BS3hwVzd3LVRvc1JBcGZ3d1pwNA?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
+          "municipalities": [],
           "hazards": [
-            "浸水"
+            "停電"
           ],
           "dates": []
         },
@@ -234,26 +268,6 @@
         "officialLinks": []
       }
     ],
-    "石川県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
-        "details": {
-          "prefectures": [
-            "石川県"
-          ],
-          "municipalities": [
-            "石川県白山市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
     "兵庫県": [
       {
         "sourceGroup": "evac_infra",
@@ -268,24 +282,6 @@
             "地震",
             "津波",
             "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "岩手県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
-        "details": {
-          "prefectures": [
-            "岩手県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
