@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T04:55:30.383002",
+  "updatedAt": "2027-01-01T05:53:47.281466",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.8,
+  "elapsedSec": 5.09,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "青森県": [
+    "大分県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【青森県気象警報・注意報】津軽では、高波に警戒してください。",
+        "title": "【大分県気象警報・注意報】中部、北部、南部では、強風に注意してください。大分県では、高波に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "青森県"
+            "大分県"
           ],
           "municipalities": [],
           "hazards": [
@@ -140,6 +140,48 @@
       },
       {
         "sourceGroup": "evac_infra",
+        "title": "［停電情報］上越、佐渡の２市で約210軒（1月1日） 情報、更新しました - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "東北新幹線 停電の影響で最大27分の遅れ 1万人以上に影響（tbc東北放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5md3RsbkJPQW5KbEhvNTZMYWFsR195Z2NLazVGWS01Tkt5R1lzVzcwYUYyTllwRUdjUDMtQ0FRQllpYmJ0MnRTdjBzYlZvajZSNER1Ti0yd3BucENIWHVCS3RtNVpkbjduQzJuaHVGb3pjZWNrTFFqYnk4bVRnQlE?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "東北新幹線 停電の影響で最大２７分の遅れ 1万人以上に影響 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpRGlVb1ZqT21sZmVEdTZDZlZWNnFJTFhaOXNzbWhUZTNDRWNYRXV3Q0NUZnFSSGkzYmFMTE9FdmJtV29BS3hwVzd3LVRvc1JBcGZ3d1pwNA?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
         "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
         "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
         "details": {
@@ -156,20 +198,6 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］柏崎、上越、佐渡の３市で約500軒（1月1日） - 47NEWS",
-        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "インスタグラマーの沈黙 フォロワー多数で深まる孤立と「静かな退会」 - 日本経済新聞",
         "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9QYjU5NndPc19zWmEzUnJUM0lmdDI1WEJyTzI4TVE3OFRNMnI0Q1pjMUluaUsxUFAyUGRPRG9PZ2ZIMkMwOTNiQWxzekVGR256RDJkRk52ajRlMHViV1UwSk92Z0NQbnd1S1pEMA?oc=5",
         "details": {
@@ -177,36 +205,6 @@
           "municipalities": [],
           "hazards": [
             "孤立"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "東北の山沿いで湿った大雪 倒木や停電などに注意 - ウェザーニュース",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5HYWQ4Nmx2WHJvTkIxbFVpbDNubGswUGFQZkFDaWpYU3hqVHhUa1lza3NDcjZObWtuT2JPWjRIU1Z1LURrY0FYc2xxR3ZNMEV1Z2J2bQ?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0wX183UlpVV0dvejg5TWUtNm1MRzF5RkViQlBTRkE5UzVaellfMmptdHpOejl5T3poUWRJVy1YRDVGXzJON0J3R1ZFTTJybWNy?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "洪水浸水想定区"
-          ],
-          "hazards": [
-            "浸水"
           ],
           "dates": []
         },
@@ -231,14 +229,13 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "坂出市「トイレカー」導入　避難所支援、洋式５室｜四国新聞WEB朝刊 - 四国新聞",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBZTXQ4MUtueFJ1ZXhmcTZYSTNmdU9ZX0xwRW5zN1hSOVo0ZjhZN1MtbVFwdTJ1dnRGM1JELXQ0eUh2MENHY0o4M0ozdlVWYWJaU1FENEx1Skd2dHA1RkE4SzNJMDFmRWhpN2VGLXF1eHJuel94LXh30gF8QVVfeXFMTlJfQ29XRUhqbHhqNkdtUTd3QnJLNDlNdmt4aFh3RFVIOXM0TEFDWEdKOHVlWUgxYjJybWczWjIzazU0dFNpbDY5OUVRbFMyMzVyUmhzajhfNFRCTjRtczB4UXAzaDZNSDNzeFJVTXRIY2NreHFxa05ISks5bg?oc=5",
+        "title": "熊本地震直後「価値ある情報を」 避難所から生活情報投稿・共有サイトを構築した加悦美里さんの決意 - 東京新聞",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oYUhQN1ZZejdER3AxaDRKUm9mZVFjVUJ0R1F0Uzd4NGtvd3JzTG9NcTFSbDUzdEE0aEJnc1FoeHZUMmhzaGtpUXBUVThfUXZNajAw?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "坂出市"
-          ],
+          "municipalities": [],
           "hazards": [
+            "地震",
             "避難所"
           ],
           "dates": []
@@ -247,13 +244,14 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "熊本地震直後「価値ある情報を」 避難所から生活情報投稿・共有サイトを構築した加悦美里さんの決意 - 東京新聞",
-        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oYUhQN1ZZejdER3AxaDRKUm9mZVFjVUJ0R1F0Uzd4NGtvd3JzTG9NcTFSbDUzdEE0aEJnc1FoeHZUMmhzaGtpUXBUVThfUXZNajAw?oc=5",
+        "title": "坂出市「トイレカー」導入　避難所支援、洋式５室｜四国新聞WEB朝刊 - 四国新聞",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBZTXQ4MUtueFJ1ZXhmcTZYSTNmdU9ZX0xwRW5zN1hSOVo0ZjhZN1MtbVFwdTJ1dnRGM1JELXQ0eUh2MENHY0o4M0ozdlVWYWJaU1FENEx1Skd2dHA1RkE4SzNJMDFmRWhpN2VGLXF1eHJuel94LXh30gF8QVVfeXFMTlJfQ29XRUhqbHhqNkdtUTd3QnJLNDlNdmt4aFh3RFVIOXM0TEFDWEdKOHVlWUgxYjJybWczWjIzazU0dFNpbDY5OUVRbFMyMzVyUmhzajhfNFRCTjRtczB4UXAzaDZNSDNzeFJVTXRIY2NreHFxa05ISks5bg?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [],
+          "municipalities": [
+            "坂出市"
+          ],
           "hazards": [
-            "地震",
             "避難所"
           ],
           "dates": []
