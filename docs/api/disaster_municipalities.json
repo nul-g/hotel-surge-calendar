@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T05:53:47.281466",
+  "updatedAt": "2027-01-01T07:02:01.504435",
   "date": "2027-01-01",
   "urlsChecked": 18,
-  "elapsedSec": 5.09,
+  "elapsedSec": 6.27,
   "totalRecords": 14,
   "prefectureCount": 5,
   "byPrefecture": {
@@ -51,14 +51,14 @@
         ]
       }
     ],
-    "大分県": [
+    "岐阜県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【大分県気象警報・注意報】中部、北部、南部では、強風に注意してください。大分県では、高波に注意してください。",
+        "title": "【東海地方気象解説情報（大雪）】日本付近は強い冬型の気圧配置となるため、３日午前中にかけて岐阜県を中心に降雪が強まり、大雪となる",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "大分県"
+            "岐阜県"
           ],
           "municipalities": [],
           "hazards": [
@@ -110,7 +110,21 @@
     "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］柏崎、上越、佐渡の３市で約500軒（1月1日） - 新潟日報",
+        "title": "東北新幹線 停電の影響で最大27分の遅れ 1万人以上に影響（tbc東北放送） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5md3RsbkJPQW5KbEhvNTZMYWFsR195Z2NLazVGWS01Tkt5R1lzVzcwYUYyTllwRUdjUDMtQ0FRQllpYmJ0MnRTdjBzYlZvajZSNER1Ti0yd3BucENIWHVCS3RtNVpkbjduQzJuaHVGb3pjZWNrTFFqYnk4bVRnQlE?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "［停電情報］燕、佐渡の２市で約100軒（1月1日） 情報、更新しました - 新潟日報",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5HRkNwOHhEZDRWV1h6TTNnNmYxNEZ6VjdLYS1mZi1RckJybUFweGFYdzM3X2tCY2ZpZHpvNFpfRDl3TmRxMHRmdVhzSnFFM1RxUENDZHNKTVlZZ0lDWFE?oc=5",
         "details": {
           "prefectures": [],
@@ -140,36 +154,22 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］上越、佐渡の２市で約210軒（1月1日） 情報、更新しました - 47NEWS",
-        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "東北新幹線 停電の影響で最大27分の遅れ 1万人以上に影響（tbc東北放送） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5md3RsbkJPQW5KbEhvNTZMYWFsR195Z2NLazVGWS01Tkt5R1lzVzcwYUYyTllwRUdjUDMtQ0FRQllpYmJ0MnRTdjBzYlZvajZSNER1Ti0yd3BucENIWHVCS3RtNVpkbjduQzJuaHVGb3pjZWNrTFFqYnk4bVRnQlE?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
         "title": "東北新幹線 停電の影響で最大２７分の遅れ 1万人以上に影響 - TBS NEWS DIG",
         "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBpRGlVb1ZqT21sZmVEdTZDZlZWNnFJTFhaOXNzbWhUZTNDRWNYRXV3Q0NUZnFSSGkzYmFMTE9FdmJtV29BS3hwVzd3LVRvc1JBcGZ3d1pwNA?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "［停電情報］上越、佐渡の２市で約210軒（1月1日） 情報、更新しました - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBkNldBbGZzX2ZXcFRudF9JSGQwQkllajdsT1pPdW1YSmViRTA4OUExb0JEbU5wNFh3ajd3M2dUcEV6NGJPZnJQNGhmOA?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
