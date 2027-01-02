@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T03:42:15.023569",
+  "updatedAt": "2027-01-02T04:42:57.237773",
   "date": "2027-01-02",
   "urlsChecked": 18,
-  "elapsedSec": 5.82,
+  "elapsedSec": 5.91,
   "totalRecords": 14,
-  "prefectureCount": 6,
+  "prefectureCount": 7,
   "byPrefecture": {
     "北海道": [
       {
@@ -52,33 +52,30 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "【写真14枚】暴風雪、稚内が孤立状態 JR403本運休 豊富町が避難所開設 - 北海道新聞デジタル",
+        "title": "【写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本運休 - 北海道新聞デジタル",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
         "details": {
           "prefectures": [
             "北海道"
           ],
-          "municipalities": [
-            "豊富町"
-          ],
+          "municipalities": [],
           "hazards": [
             "孤立",
-            "運休",
-            "避難所"
+            "運休"
           ],
           "dates": []
         },
         "officialLinks": []
       }
     ],
-    "石川県": [
+    "島根県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【石川県気象警報・注意報】石川県では、高波に警戒してください。",
+        "title": "【島根県気象警報・注意報】島根県では、風雪や高波、落雷に注意してください。東部、西部では、大雪や電線等への着雪に注意してください",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "石川県"
+            "島根県"
           ],
           "municipalities": [],
           "hazards": [
@@ -123,24 +120,6 @@
             }
           }
         ]
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
-        "details": {
-          "prefectures": [
-            "石川県"
-          ],
-          "municipalities": [
-            "石川県白山市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
       }
     ],
     "千葉県": [
@@ -187,6 +166,26 @@
             "栃木県"
           ],
           "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "石川県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "details": {
+          "prefectures": [
+            "石川県"
+          ],
+          "municipalities": [
+            "石川県白山市"
+          ],
           "hazards": [
             "停電"
           ],
