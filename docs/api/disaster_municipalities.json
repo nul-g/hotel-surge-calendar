@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-02T01:52:16.194806",
+  "updatedAt": "2027-01-02T02:43:34.929910",
   "date": "2027-01-02",
   "urlsChecked": 18,
-  "elapsedSec": 5.63,
+  "elapsedSec": 5.25,
   "totalRecords": 14,
   "prefectureCount": 7,
   "byPrefecture": {
@@ -69,14 +69,14 @@
         "officialLinks": []
       }
     ],
-    "新潟県": [
+    "宮城県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象警報・注意報】下越、中越では、大雪に警戒してください。新潟県では、高波に警戒してください。",
+        "title": "【宮城県気象警報・注意報】東部では、風雪に注意してください。西部では、大雪やなだれ、電線等への着雪に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "新潟県"
+            "宮城県"
           ],
           "municipalities": [],
           "hazards": [
@@ -123,26 +123,6 @@
         ]
       }
     ],
-    "石川県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
-        "details": {
-          "prefectures": [
-            "石川県"
-          ],
-          "municipalities": [
-            "石川県白山市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
     "千葉県": [
       {
         "sourceGroup": "evac_infra",
@@ -169,6 +149,44 @@
             "千葉県"
           ],
           "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "栃木県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 | NHKニュース | 交通・インフラ、気象、栃木県 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
+        "details": {
+          "prefectures": [
+            "栃木県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "石川県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "details": {
+          "prefectures": [
+            "石川県"
+          ],
+          "municipalities": [
+            "石川県白山市"
+          ],
           "hazards": [
             "停電"
           ],
@@ -232,8 +250,8 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "鳥取自動車道 通行止め解除 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBwY1ExdVRna2Q0M2FLaHJrbG1qTGNzVS1KemRwYkUxaURKVlF2QUN5cllUYUxOZlkydmdUVG52SXBkcFVTekdsVEduTUstOV9CVFJmQ0FFWFVIaHhEMWNr?oc=5",
+        "title": "北陸道 武生IC～鯖江IC上下線 通行止め解除 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0NnlVOTZvZmNlQm5NbFpOVjlFM2V5ajBpTVp5cFRKNDhYNUUxaUxVMXNnSUtpSjZ1RWRlNTFONFRaNG5sZzBnVWE3XzVZVGZNbHJvZGhpNTJlVXVaRGtr?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -282,24 +300,6 @@
           "hazards": [
             "地震",
             "震度7"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "栃木県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 | NHKニュース | 交通・インフラ、気象、栃木県 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
-        "details": {
-          "prefectures": [
-            "栃木県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
