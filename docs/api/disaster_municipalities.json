@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T02:43:34.929910",
+  "updatedAt": "2027-01-02T03:42:15.023569",
   "date": "2027-01-02",
   "urlsChecked": 18,
-  "elapsedSec": 5.25,
+  "elapsedSec": 5.82,
   "totalRecords": 14,
-  "prefectureCount": 7,
+  "prefectureCount": 6,
   "byPrefecture": {
     "北海道": [
       {
@@ -52,31 +52,33 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "【写真14枚】暴風雪、稚内が孤立状態 JR387本運休 新千歳10便欠航 - 北海道新聞デジタル",
+        "title": "【写真14枚】暴風雪、稚内が孤立状態 JR403本運休 豊富町が避難所開設 - 北海道新聞デジタル",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
         "details": {
           "prefectures": [
             "北海道"
           ],
-          "municipalities": [],
+          "municipalities": [
+            "豊富町"
+          ],
           "hazards": [
             "孤立",
             "運休",
-            "欠航"
+            "避難所"
           ],
           "dates": []
         },
         "officialLinks": []
       }
     ],
-    "宮城県": [
+    "石川県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【宮城県気象警報・注意報】東部では、風雪に注意してください。西部では、大雪やなだれ、電線等への着雪に注意してください。",
+        "title": "【石川県気象警報・注意報】石川県では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "宮城県"
+            "石川県"
           ],
           "municipalities": [],
           "hazards": [
@@ -121,6 +123,24 @@
             }
           }
         ]
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
+        "details": {
+          "prefectures": [
+            "石川県"
+          ],
+          "municipalities": [
+            "石川県白山市"
+          ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
       }
     ],
     "千葉県": [
@@ -175,26 +195,6 @@
         "officialLinks": []
       }
     ],
-    "石川県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "石川県白山市の570戸で停電発生 1月1日午後、北陸電力送配電 - 福井新聞社",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4ya3M1R3VlQndzZDh2V3dvT1NDSWFsTU5WeGR0c29aQXM2Q3V3Ymd2RGQ2emktcWJaclhBOWFsTU81V0R6UXVXblBFT2IwTXB0WHZEdkhZdEl6VGMwMUE?oc=5",
-        "details": {
-          "prefectures": [
-            "石川県"
-          ],
-          "municipalities": [
-            "石川県白山市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
     "兵庫県": [
       {
         "sourceGroup": "evac_infra",
@@ -218,13 +218,11 @@
     "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
-        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
+        "title": "フランスで暴風雨、55万世帯が停電－年始の交通機関にも混乱 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1yVTFHWGE1dXFBM0lGRXc5eVRsZlBwM0VuQlpaSjdQekhPQVEzYjEtTTNyYmxIVmdkQUlDaHZhS2taVFoxalVEZUpkcWtTNkd1YmIyZkZ0VUJ6TENBdFNMMzRYSVQybGNPREh6azlibW1uVFVG?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "長岡市"
-          ],
+          "municipalities": [],
           "hazards": [
             "停電"
           ],
@@ -234,15 +232,15 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "「洪水浸水想定区域図」国と１７道府県の延べ４９３河川に誤り、被害の過小評価も…読売調査 - 読売新聞",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5rTUduQkhLV1h2ekZOTGo4b2VfNmZBdG1UWU05YlozQVI1emJpeTlCQUdnZ19hSHRSY3JMMmVSWEcwSWtkaW04SUh5YnRibjF2UGk0Z2ZNb05fODZQWDV0Y1VESEM1QQ?oc=5",
+        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
-            "洪水浸水想定区"
+            "長岡市"
           ],
           "hazards": [
-            "浸水"
+            "停電"
           ],
           "dates": []
         },
@@ -278,20 +276,6 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "【風雪関連】国道１８０号・１８１号の通行止め解除 米子道は継続 鳥取道の通行止め解除 国道３７３号も - 日本海新聞",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBJZ0g5RjRReTgwLVY0NkZlZDlnSnRGQW1IZVlubUpIaUhvVVZDWnAyTk0yeXNoc0FQbGJEbmZ3NkQwWXZmV2dQQ2hFMTM0clBi?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [],
-          "hazards": [
-            "通行止め"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
         "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - khb東日本放送",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MVDJuZjdpXzBQeDhSdTNad0N4dTk4U01wVGt5S2RHUWNfVkE4cGFTNXUtZ0FiaHFnckxHVjF0ZWJkMzdKUFhFbFZrS0hpQnM?oc=5",
         "details": {
@@ -300,6 +284,22 @@
           "hazards": [
             "地震",
             "震度7"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "＜更新＞通行止め解除 国道49号と磐越道の一部区間 - 47NEWS",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBacUdlVzdRQW4teDFZLWxjZGsyR1ZtaGN2NGpXMDlQTE55aGVtdGE0SkozdXdsTmJJY3liNzJwY05jVlVmNjY5cXhjTQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "磐越道の一部区"
+          ],
+          "hazards": [
+            "通行止め"
           ],
           "dates": []
         },
