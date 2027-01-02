@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T00:48:04.279526+00:00",
+  "updatedAt": "2027-01-02T01:52:03.195106+00:00",
   "date": "2027-01-02",
   "source": "Google News RSS (廃線・駅廃止・駅閉鎖・新駅開業)",
   "stationApi": "https://express.heartrails.com/api.html",
@@ -30,11 +30,6 @@
       "publishedAt": "Fri, 18 Dec 2026 05:25:11 GMT"
     },
     {
-      "title": "2027年の鉄道路線どう変わる？「1年7カ月ぶり新線」ローカル線廃止や新駅開業も - 鉄道プレスネット",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sMDNVRjR6YmRMSkRyZU44SlZxUWpOQVdSWUFZU0loZzZxZGdMeGJma3p2Z2ZVY3V6RXZ1UWRqNkZzWC1SQVZkR0d3dnkzSlF3N2NzSWtJSFNKSW1N?oc=5",
-      "publishedAt": "Fri, 01 Jan 2027 01:50:03 GMT"
-    },
-    {
       "title": "JR北海道、2027年3月ダイヤ改正で5駅廃止 - 駅より路線存続を選ぶ? - マイナビニュース",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zVmdjTlpfcWZpRHhTTmdNM1hLT3FUQ2NuSTZWYTFFNnRBeFFwdFE3alYzNTc1c0xYNFRZdWZCNlRJMVVHc2xCQVpsWjdLdW9NbUlwd0NNcXViNVJjX1Zicg?oc=5",
       "publishedAt": "Fri, 25 Dec 2026 22:50:00 GMT"
@@ -45,14 +40,19 @@
       "publishedAt": "Thu, 24 Dec 2026 08:10:00 GMT"
     },
     {
-      "title": "大人のための講座「廃線跡ウォーキング」 - 埼玉県",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZUlV3ZFluTzhwQ2VTeTZxVzZ2ZUVrYUNxdEJkRjhCcTlsUWI4anBmZFVubGVoN3N2S1FDelp1ZHpVdlQxeG1FaXBUbGpETk5TZV9ucXdmN0syUnJDY2R5d1RKMTNORncyU2VXdGxFSk5YYklnNjJudEd3?oc=5",
-      "publishedAt": "Fri, 25 Dec 2026 05:34:44 GMT"
+      "title": "2027年の鉄道路線どう変わる？「1年7カ月ぶり新線」ローカル線廃止や新駅開業も - 鉄道プレスネット",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sMDNVRjR6YmRMSkRyZU44SlZxUWpOQVdSWUFZU0loZzZxZGdMeGJma3p2Z2ZVY3V6RXZ1UWRqNkZzWC1SQVZkR0d3dnkzSlF3N2NzSWtJSFNKSW1N?oc=5",
+      "publishedAt": "Fri, 01 Jan 2027 01:50:03 GMT"
     },
     {
-      "title": "岐阜：２０２６年回顧「鉄道廃線」通学の足 進路にも影響：地域ニュース - 読売新聞",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjeE9Lc2JDSkpjNzluNFQwU3VhdFhhX2t5YlphMnNEbmxmY0tuMFBMYkFOaVJVREtUWm5MclRFUEhCcV83NUlHS0paOHZjS0ZsSldlR2ZQTHAzTHlLNTBZQnRzaTN4YS03RDJGVWhfWQ?oc=5",
-      "publishedAt": "Sat, 26 Dec 2026 20:00:00 GMT"
+      "title": "大人のための講座「廃線跡ウォーキング」 - 埼玉県",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZUlV3ZFluTzhwQ2VTeTZxVzZ2ZUVrYUNxdEJkRjhCcTlsUWI4anBmZFVubGVoN3N2S1FDelp1ZHpVdlQxeG1FaXBUbGpETk5TZV9ucXdmN0syUnJDY2R5d1RKMTNORncyU2VXdGxFSk5YYklnNjJudEd3?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "title": "ことでん、複線化で増発へ。2月ダイヤ改正、新駅開業にあわせ - タビリス",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBOdC1CdFZ6cG1kcENfMjkyQVJlS3hIWEhuYWZOYUFDSURJM1RUQV9QNWpfUkN6NmgzRjBIRGdEOS1IYmw2Rmhhd1BlU1VhYzJ5MWpSNGhjcw?oc=5",
+      "publishedAt": "Sun, 27 Dec 2026 21:49:45 GMT"
     }
   ]
 }
