@@ -1,18 +1,20 @@
 {
-  "updatedAt": "2027-01-02T06:47:51.795580",
+  "updatedAt": "2027-01-02T07:49:25.954142",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 6.36,
+  "elapsedSec": 7.55,
   "totalRecords": 13,
-  "prefectureCount": 5,
+  "prefectureCount": 6,
   "byPrefecture": {
-    "全国・未特定": [
+    "新潟県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【網走・北見・紋別地方気象警報・注意報】網走地方の海上では、暴風に警戒してください。網走、紋別地方では、高波に警戒してください。",
+        "title": "【新潟県気象警報・注意報】佐渡では、暴風雪に警戒してください。中越では、大雪に警戒してください。新潟県では、高波に警戒してくださ",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "新潟県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -34,6 +36,7 @@
               "dates": [
                 "2027-01-01",
                 "2026-12-30",
+                "2027-01-02",
                 "2026-12-08"
               ]
             }
@@ -56,13 +59,17 @@
             }
           }
         ]
-      },
+      }
+    ],
+    "千葉県": [
       {
         "sourceGroup": "evac_infra",
-        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
+        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "千葉県"
+          ],
           "municipalities": [],
           "hazards": [
             "停電"
@@ -70,7 +77,9 @@
           "dates": []
         },
         "officialLinks": []
-      },
+      }
+    ],
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
         "title": "土砂崩れで県道ふさぎ9世帯19人が孤立状態 復旧は作業を調整中も見込み立たず 徳島・那賀町 - TBS NEWS DIG",
@@ -102,6 +111,22 @@
           "dates": [
             "2027-01-01"
           ]
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "那賀町の山あいで土砂崩れ 近くの9世帯が孤立 徳島 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04QnNaZmluMDJLMVRnU0h2RnBtZm42dDVoazBDWVNlRkt4WE52WGtTUDNWUm5ESm1IWm5HY3hPT0hRM0JfdFRSeVhqN09McnJVQWZEYW9nMXVXcWFIWEdV?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "那賀町"
+          ],
+          "hazards": [
+            "孤立"
+          ],
+          "dates": []
         },
         "officialLinks": []
       },
@@ -182,18 +207,19 @@
         "officialLinks": []
       }
     ],
-    "千葉県": [
+    "北海道": [
       {
         "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
+        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
         "details": {
           "prefectures": [
-            "千葉県"
+            "北海道"
           ],
           "municipalities": [],
           "hazards": [
-            "停電"
+            "孤立",
+            "運休"
           ],
           "dates": []
         },
@@ -214,25 +240,6 @@
           ],
           "hazards": [
             "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "北海道": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本 - 北海道新聞デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
-        "details": {
-          "prefectures": [
-            "北海道"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "孤立",
-            "運休"
           ],
           "dates": []
         },
