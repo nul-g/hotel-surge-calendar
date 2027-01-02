@@ -1,18 +1,20 @@
 {
-  "updatedAt": "2027-01-02T09:33:27.613296",
+  "updatedAt": "2027-01-02T10:30:18.381418",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 4.06,
+  "elapsedSec": 7.25,
   "totalRecords": 13,
-  "prefectureCount": 6,
+  "prefectureCount": 8,
   "byPrefecture": {
-    "全国・未特定": [
+    "福島県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【釧路・根室地方気象警報・注意報】根室地方では、暴風雪や高波に警戒してください。",
+        "title": "【福島県気象警報・注意報】会津では、大雪に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "福島県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -57,6 +59,24 @@
             }
           }
         ]
+      }
+    ],
+    "全国・未特定": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "［停電情報］魚沼市で約300軒（1月2日） - 新潟日報",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MeVlMenNqbFpSaDZqdFd0WlJGeFVjQzJqVVpKNVBsUHNaVm9uMmJpYVdLNjBwQ0ZfVTFsZXpmOWcxRnJWTDRUZlo5RjNaYXJIX0d1TjhYaFJKbnVDZVE?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "魚沼市"
+          ],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
       },
       {
         "sourceGroup": "evac_infra",
@@ -89,24 +109,6 @@
         "officialLinks": []
       },
       {
-        "sourceGroup": "evac_infra",
-        "title": "那賀町の県道で山腹崩壊 2集落孤立【徳島】（2027年1月1日掲載）｜JRT NEWS NNN - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGVlbGxIczRDdXpabXBDYUtmZ3dFelpkNERJczgtS3dXZ3ZQQUxfTWp4ZXdZUEpzRjJjZE01MzFRSU41YUJ6VFpFcWo5VzVLSl9jMmhsWld5M2xsU0hUR3JqWmx4WlZqOU1SOVdnTmFVVEg5V2hjWWprN0JfRnpwdmdkUXJ2WXc?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "那賀町"
-          ],
-          "hazards": [
-            "孤立"
-          ],
-          "dates": [
-            "2027-01-01"
-          ]
-        },
-        "officialLinks": []
-      },
-      {
         "sourceGroup": "recovery_transport",
         "title": "北陸道 武生IC～鯖江IC上下線 通行止め解除 - NHKニュース",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0NnlVOTZvZmNlQm5NbFpOVjlFM2V5ajBpTVp5cFRKNDhYNUUxaUxVMXNnSUtpSjZ1RWRlNTFONFRaNG5sZzBnVWE3XzVZVGZNbHJvZGhpNTJlVXVaRGtr?oc=5",
@@ -122,24 +124,8 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "更新＞通行止め解除 国道49号と磐越道の一部区間 (福島民報) - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMWZYczMwVHlSR3JLZGFkQ1lnbDBNeEhSY1dQVFBiV052RTRfazI0aGp3d3NRQ1VGZF9ucHl2NzAzMnNLVkU1dmI1TlpSNE1za0k3MGx6MVF5WGp0MG1TZTFyc19DWE5pNmlEblJDXzhrVVJxS2xiOGQyREtOdUtMdWNCOUx6dkhxYmhmNEVR?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "磐越道の一部区"
-          ],
-          "hazards": [
-            "通行止め"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "【風雪関連】米子道の通行止め解除 湯原―米子間の上下線 ＪＲ因美線が運転再開 智頭―美作加茂間 - 日本海新聞",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBJZ0g5RjRReTgwLVY0NkZlZDlnSnRGQW1IZVlubUpIaUhvVVZDWnAyTk0yeXNoc0FQbGJEbmZ3NkQwWXZmV2dQQ2hFMTM0clBi?oc=5",
+        "title": "【緊急道路情報（解除）】米子道（湯原IC～米子IC）・通行止め（解除） - 日本海新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB4QUlvcUFmaFZZdkVabE8wdm42V3BheTdBeGdIV3NZRUZCTXcyQjhRV1V6VTE1WHpsSnNmOXNLRlFhZVI2cjd2WU00Y0dfWndB?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
@@ -152,13 +138,11 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "＜更新＞通行止め解除 国道49号と磐越道の一部区間 - 福島民報デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xMGlsT3NPWDlFV0VEWXl0R0JqMEFhbDhyN081V1dVQ3M3VncyYTVBcjEyOUdGRC1LTTN0ZWlOMHhUWV9VeUhLejNibmFfSTg?oc=5",
+        "title": "東海北陸道 美濃IC〜白鳥IC間 3日午前中に通行止め解除の見込み 大雪のため NEXCO中日本（チューリップテレビ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5jZXF1OFFQT0JkekZxRmt6cXMzRHAxeXRYUllLckJyd0lKS3o2MmFfMTF4OFJ3aVhBd196OWpickUtSXZxUmI5Q0tqbzRaY0diZW5oS19xdl9XbVZ1eEE5c21ES1N3MWszVnpKYnh0R3dPeFV0VE84czNGX2xWcGc?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "磐越道の一部区"
-          ],
+          "municipalities": [],
           "hazards": [
             "通行止め"
           ],
@@ -258,6 +242,24 @@
             "地震",
             "津波",
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "大分県": [
+      {
+        "sourceGroup": "recovery_transport",
+        "title": "福祉避難所による合同訓練を支援します！ - 大分県ホームページ",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1QZXBpSzdzM3FMaTlqaXl0QURhcHlhRkJTRTRNWHkyNnNCUW5oV2U3R3JJb2tWWVg0em84OFpVekY5WHNpc1NfSlp6SFp6bWtuNTJWVFFGVVZVN3hvTFlsUklxWXB5anU2RVMyVGpDeGVybjdtcnNZbGM0VGU?oc=5",
+        "details": {
+          "prefectures": [
+            "大分県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "避難所"
           ],
           "dates": []
         },
