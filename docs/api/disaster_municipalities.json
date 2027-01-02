@@ -1,82 +1,18 @@
 {
-  "updatedAt": "2027-01-02T05:38:50.470467",
+  "updatedAt": "2027-01-02T06:47:51.795580",
   "date": "2027-01-02",
-  "urlsChecked": 18,
-  "elapsedSec": 5.3,
-  "totalRecords": 14,
-  "prefectureCount": 7,
+  "urlsChecked": 15,
+  "elapsedSec": 6.36,
+  "totalRecords": 13,
+  "prefectureCount": 5,
   "byPrefecture": {
-    "北海道": [
+    "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "地震: 根室半島南東沖 M4.1 最大震度3 (2026-12-30 15:38)",
-        "url": "https://www.jma.go.jp/bosai/map.html#contents=earthquake_map",
-        "details": {
-          "prefectures": [
-            "北海道"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "地震",
-            "震度3",
-            "津波"
-          ],
-          "dates": [
-            "2026-12-30"
-          ]
-        },
-        "officialLinks": [
-          {
-            "url": "https://www.wbgt.env.go.jp/alert.php",
-            "details": {
-              "prefectures": [
-                "東京都"
-              ],
-              "municipalities": [
-                "東京都千代田区"
-              ],
-              "hazards": [],
-              "dates": []
-            }
-          },
-          {
-            "url": "https://www.wbgt.env.go.jp/en/",
-            "details": {
-              "prefectures": [],
-              "municipalities": [],
-              "hazards": [],
-              "dates": []
-            }
-          }
-        ]
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本 - 北海道新聞デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
-        "details": {
-          "prefectures": [
-            "北海道"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "孤立",
-            "運休"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "長崎県": [
-      {
-        "sourceGroup": "jma_active",
-        "title": "【長崎県気象警報・注意報】長崎県では、強風や高波に注意してください。",
+        "title": "【網走・北見・紋別地方気象警報・注意報】網走地方の海上では、暴風に警戒してください。網走、紋別地方では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [
-            "長崎県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -120,35 +56,13 @@
             }
           }
         ]
-      }
-    ],
-    "千葉県": [
+      },
       {
         "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
-        "details": {
-          "prefectures": [
-            "千葉県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "栃木県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 | NHKニュース | 交通・インフラ、気象、栃木県 - NHKニュース",
+        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 - NHKニュース",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
         "details": {
-          "prefectures": [
-            "栃木県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "停電"
@@ -156,13 +70,11 @@
           "dates": []
         },
         "officialLinks": []
-      }
-    ],
-    "全国・未特定": [
+      },
       {
         "sourceGroup": "evac_infra",
-        "title": "土砂崩れで県道ふさぎ9世帯19人が孤立状態 復旧作業は6日から…見込み立たず 徳島・那賀町 - Howl.link",
-        "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5fZXFrWmxrTnc0LXplWi1oSXlGMTFnNngwY3RWZmhDSWFkWXlHS1JBQkIwUm5mNnA5bmw0?oc=5",
+        "title": "土砂崩れで県道ふさぎ9世帯19人が孤立状態 復旧は作業を調整中も見込み立たず 徳島・那賀町 - TBS NEWS DIG",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wRlRXSmpyV1BoVWZldExVVlpSanRJNnpfMWt3NzBjeUQtdE1yY2NGS1IyNHRodGRhd1FkazZhVzBTQnhTaE9aV1hDb3EtanZGc19pQldFWjFZUQ?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
@@ -178,7 +90,7 @@
       {
         "sourceGroup": "evac_infra",
         "title": "那賀町の県道で山腹崩壊 2集落孤立【徳島】（2027年1月1日掲載）｜JRT NEWS NNN - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAtRS1tLTZhWnFqZUFCR1VTLWtqTFBSS3NDSGlJTHk0aGJacnpkdXllN09KVlk1eFpTNzhVR0ktREczeXhHdnVXRlRzNGlhbnFLSTVubmVrYXhNQ0h3MXRnb2lubnB5ck1HUkQxVzR3bVlmWVJXNG9sa0k4TEZuUWs?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGVlbGxIczRDdXpabXBDYUtmZ3dFelpkNERJczgtS3dXZ3ZQQUxfTWp4ZXdZUEpzRjJjZE01MzFRSU41YUJ6VFpFcWo5VzVLSl9jMmhsWld5M2xsU0hUR3JqWmx4WlZqOU1SOVdnTmFVVEg5V2hjWWprN0JfRnpwdmdkUXJ2WXc?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
@@ -241,6 +153,20 @@
       },
       {
         "sourceGroup": "recovery_transport",
+        "title": "【風雪関連】米子道の通行止め解除 湯原―米子間の上下線 ＪＲ因美線智頭―美作加茂間は午後３時以降に運転再開予定 - 日本海新聞",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBJZ0g5RjRReTgwLVY0NkZlZDlnSnRGQW1IZVlubUpIaUhvVVZDWnAyTk0yeXNoc0FQbGJEbmZ3NkQwWXZmV2dQQ2hFMTM0clBi?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [],
+          "hazards": [
+            "通行止め"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "recovery_transport",
         "title": "＜更新＞通行止め解除 国道49号と磐越道の一部区間 - 福島民報デジタル",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xMGlsT3NPWDlFV0VEWXl0R0JqMEFhbDhyN081V1dVQ3M3VncyYTVBcjEyOUdGRC1LTTN0ZWlOMHhUWV9VeUhLejNibmFfSTg?oc=5",
         "details": {
@@ -254,17 +180,20 @@
           "dates": []
         },
         "officialLinks": []
-      },
+      }
+    ],
+    "千葉県": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "熊本地震 震度7の爪痕 今も続く避難生活…「生活守る」新年への想い - khb東日本放送",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5MVDJuZjdpXzBQeDhSdTNad0N4dTk4U01wVGt5S2RHUWNfVkE4cGFTNXUtZ0FiaHFnckxHVjF0ZWJkMzdKUFhFbFZrS0hpQnM?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "千葉県"
+          ],
           "municipalities": [],
           "hazards": [
-            "地震",
-            "震度7"
+            "停電"
           ],
           "dates": []
         },
@@ -285,6 +214,25 @@
           ],
           "hazards": [
             "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "北海道": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "details": {
+          "prefectures": [
+            "北海道"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "孤立",
+            "運休"
           ],
           "dates": []
         },
