@@ -1,18 +1,20 @@
 {
-  "updatedAt": "2027-01-02T12:39:30.622078",
+  "updatedAt": "2027-01-02T13:42:16.178970",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 4.96,
+  "elapsedSec": 5.96,
   "totalRecords": 13,
-  "prefectureCount": 5,
+  "prefectureCount": 7,
   "byPrefecture": {
-    "全国・未特定": [
+    "愛知県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【宗谷地方気象警報・注意報】宗谷地方では、暴風雪に警戒してください。",
+        "title": "【愛知県気象警報・注意報】愛知県では、強風に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "愛知県"
+          ],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -57,7 +59,9 @@
             }
           }
         ]
-      },
+      }
+    ],
+    "全国・未特定": [
       {
         "sourceGroup": "evac_infra",
         "title": "［停電情報］魚沼市で約300軒（1月2日） - 新潟日報",
@@ -105,20 +109,17 @@
         "officialLinks": []
       },
       {
-        "sourceGroup": "evac_infra",
-        "title": "那賀町の県道で山腹崩壊 2集落孤立【徳島】（2027年1月1日掲載）｜JRT NEWS NNN - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGVlbGxIczRDdXpabXBDYUtmZ3dFelpkNERJczgtS3dXZ3ZQQUxfTWp4ZXdZUEpzRjJjZE01MzFRSU41YUJ6VFpFcWo5VzVLSl9jMmhsWld5M2xsU0hUR3JqWmx4WlZqOU1SOVdnTmFVVEg5V2hjWWprN0JfRnpwdmdkUXJ2WXc?oc=5",
+        "sourceGroup": "recovery_transport",
+        "title": "中国甘粛省会寧県の地震被災地、避難所で迎えた元日 - 新華網日本語",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5zeWMxcmhlMFAtUzZ3S3NoUzd2UXdDRzFfcFZWS0NOekR1cWdha3FyYUNPWkxxSDhxbnkwUmtGRzJHZFVvUktBWllPaHo2LXRpS2F3ZVhkdEVJNWdVdW1sMG5xQURacFhaM2xXRWRmN0dLdE1QbHJpM25CUnk?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "那賀町"
-          ],
+          "municipalities": [],
           "hazards": [
-            "孤立"
+            "地震",
+            "避難所"
           ],
-          "dates": [
-            "2027-01-01"
-          ]
+          "dates": []
         },
         "officialLinks": []
       },
@@ -163,18 +164,22 @@
           "dates": []
         },
         "officialLinks": []
-      },
+      }
+    ],
+    "京都府": [
       {
-        "sourceGroup": "recovery_transport",
-        "title": "＜更新＞通行止め解除 国道49号と磐越道の一部区間 - 福島民報デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xMGlsT3NPWDlFV0VEWXl0R0JqMEFhbDhyN081V1dVQ3M3VncyYTVBcjEyOUdGRC1LTTN0ZWlOMHhUWV9VeUhLejNibmFfSTg?oc=5",
+        "sourceGroup": "evac_infra",
+        "title": "京都府北部で約300軒が一時停電 福知山市や綾部市、雪の影響で - 京都新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RcllNdlRBN3J3ZlNHUWpwZGJUSGM0RmsxQ2x3Y3hvOEd2OWlsV3ZpWHpnSUtDLU1hU3ZaNjlUVWVjbHNxZFFEb25nTHRxX2dEVkZQUFVIcFI?oc=5",
         "details": {
-          "prefectures": [],
+          "prefectures": [
+            "京都府"
+          ],
           "municipalities": [
-            "磐越道の一部区"
+            "福知山市や綾部市"
           ],
           "hazards": [
-            "通行止め"
+            "停電"
           ],
           "dates": []
         },
@@ -193,26 +198,6 @@
           "municipalities": [],
           "hazards": [
             "孤立"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "京都府": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "京都府北部で約300軒が一時停電 福知山市や綾部市、雪の影響で - 京都新聞デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RcllNdlRBN3J3ZlNHUWpwZGJUSGM0RmsxQ2x3Y3hvOEd2OWlsV3ZpWHpnSUtDLU1hU3ZaNjlUVWVjbHNxZFFEb25nTHRxX2dEVkZQUFVIcFI?oc=5",
-        "details": {
-          "prefectures": [
-            "京都府"
-          ],
-          "municipalities": [
-            "福知山市や綾部市"
-          ],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
@@ -253,6 +238,24 @@
             "地震",
             "津波",
             "浸水"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "千葉県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【速報】千葉県内２２０軒停電 - 千葉日報オンライン",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FRnRoWGc0c2pDUmJiWWNud2hScm9fUU5SbVNmZHFOckoyTlJPZmE0S3RMN053Yl9sYzdrVFlBakxqZEpZaW1jM184dk95dHZQRnE2am1CcWw?oc=5",
+        "details": {
+          "prefectures": [
+            "千葉県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
           ],
           "dates": []
         },
