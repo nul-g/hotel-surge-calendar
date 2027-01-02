@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T23:30:10.258541",
-  "date": "2027-01-01",
+  "updatedAt": "2027-01-02T00:48:18.812300",
+  "date": "2027-01-02",
   "urlsChecked": 18,
-  "elapsedSec": 9.15,
+  "elapsedSec": 7.15,
   "totalRecords": 14,
   "prefectureCount": 8,
   "byPrefecture": {
@@ -49,16 +49,33 @@
             }
           }
         ]
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【写真11枚】暴風雪、稚内中心部が孤立状態 JR間引き運転、387本運休 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "details": {
+          "prefectures": [
+            "北海道"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "孤立",
+            "運休"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
       }
     ],
-    "福井県": [
+    "秋田県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【福井県気象警報・注意報】嶺北では、大雪に警戒してください。福井県では、高波に警戒してください。",
+        "title": "【秋田県気象警報・注意報】沿岸では、暴風雪に警戒してください。秋田県では、高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "福井県"
+            "秋田県"
           ],
           "municipalities": [],
           "hazards": [
@@ -188,17 +205,15 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "【通行止め解除】東北自動車道「大和IC～築館IC」上下線 吹雪のため＜宮城＞（2027年1月1日掲載）｜ミヤテレNEWS NNN - 日テレNEWS NNN",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQVhpbmJucXN3UGtLLXZETGppT1JkekYwMUJIZV8xYUtrZ3RTMW1WZGRkcFVrclNwU2VodXk3dHlKakJ4Q3dLQXR2RVA1dnRKeEpTU210UHFCak1PbFZkTU1ZdGNTOEM2dzdhVEZCaGdwdFRFSmJTcy1QOEQ5WE5kZXprU20wMjg?oc=5",
+        "title": "【通行止め解除】東北自動車道「大和IC～築館IC」上下線 吹雪のため＜宮城＞（ミヤギテレビ） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBVRUdKN2pXQ1F3a3VoMS1GVHBfbEZaZmYxU1hLdUtoM0VzNVp4ZENUNHlwdWNjUWZJanF6bE9fbzFUOXBJaWNaS1VuWjUyRldBdW5QOVN0WmJJX05MT1YyNC1od2dERHBwOWpubkktYXhTSnFKQm93RFZZWTF5TUE?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [],
           "hazards": [
             "通行止め"
           ],
-          "dates": [
-            "2027-01-01"
-          ]
+          "dates": []
         },
         "officialLinks": []
       },
@@ -212,41 +227,6 @@
           "hazards": [
             "地震",
             "震度7"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "「とにかく高いところへ！」身ひとつで避難所へ。変わり果てた町を前に「このあとどうなるんだろう」と、不安で泣きくずれたあの日から3年【能登半島地震2027復興】（OTONA SALONE） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nVlNuY0ZkdHRydElFVm4tSG1vQnVpV0tmSWt1cjc1VUhjcjFHVTRfNjRhSkNfVUxIOTRvVWZPME9tdTcwT1pjaE9BSGl0RDVSeUFHUmVpREh2bGZnUDJrQzJrcDBGZThhb0xHRkgtSVV1TE1oU3JwbWZFN3FMaE0?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "変わり果てた町"
-          ],
-          "hazards": [
-            "避難所",
-            "地震"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "千葉県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内３５６０軒停電 - 千葉日報オンライン",
-        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HWW50YjZ3cE53bVlHaWJvVHJiQldIV1VELVl1OVNvNUdTU2NFdVl5Z3QwYWk2V29teENrWWxsUklLZW1Sa3F2SmhCTGMyRWlLdzBwYm51d2c?oc=5",
-        "details": {
-          "prefectures": [
-            "千葉県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
           ],
           "dates": []
         },
@@ -273,6 +253,24 @@
         "officialLinks": []
       }
     ],
+    "千葉県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【速報】千葉県内３５６０軒停電 - 千葉日報オンライン",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HWW50YjZ3cE53bVlHaWJvVHJiQldIV1VELVl1OVNvNUdTU2NFdVl5Z3QwYWk2V29teENrWWxsUklLZW1Sa3F2SmhCTGMyRWlLdzBwYm51d2c?oc=5",
+        "details": {
+          "prefectures": [
+            "千葉県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
     "栃木県": [
       {
         "sourceGroup": "evac_infra",
@@ -291,18 +289,18 @@
         "officialLinks": []
       }
     ],
-    "岩手県": [
+    "岐阜県": [
       {
-        "sourceGroup": "evac_infra",
-        "title": "岩手県沿岸に暴風雪警報 停電や交通の乱れも - 岩手日報",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XaGFfRVdxcnYwbDY2WWZ5N0d1R05jcFdreVRoY1hUTEJJbHRTN3pybXN5NUdhNzdEX3F2TFNCbmJIM0ZTWHBJQ0Jrd09rVGNMRmdMZEFzWmE3Tl9XSElB?oc=5",
+        "sourceGroup": "recovery_transport",
+        "title": "岐阜県の大雪、1月3日夕方まで長引く見通し 東海北陸道・東海環状道は通行止め解除 - 福井新聞社",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9QQjZVbTZhSWk0TjVjdEg5REhVcFZKTTl2RzhNdnk5V3plSWNnUFlqWnhyQkRvdlh6QW5FLVFTbGFxYk51ZE9LcF9fY1VXdU1uNjVFRHJGYmowQzFPbUE?oc=5",
         "details": {
           "prefectures": [
-            "岩手県"
+            "岐阜県"
           ],
           "municipalities": [],
           "hazards": [
-            "停電"
+            "通行止め"
           ],
           "dates": []
         },
