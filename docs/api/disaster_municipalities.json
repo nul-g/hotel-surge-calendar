@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2027-01-02T10:30:18.381418",
+  "updatedAt": "2027-01-02T11:28:30.145962",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 7.25,
+  "elapsedSec": 7.14,
   "totalRecords": 13,
-  "prefectureCount": 8,
+  "prefectureCount": 6,
   "byPrefecture": {
-    "福島県": [
+    "岡山県": [
       {
         "sourceGroup": "jma_active",
-        "title": "【福島県気象警報・注意報】会津では、大雪に警戒してください。",
+        "title": "【岡山県気象警報・注意報】北部では、大雪や落雷、なだれ、電線等への着雪に注意してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [
-            "福島県"
+            "岡山県"
           ],
           "municipalities": [],
           "hazards": [
@@ -109,6 +109,24 @@
         "officialLinks": []
       },
       {
+        "sourceGroup": "evac_infra",
+        "title": "那賀町の県道で山腹崩壊 2集落孤立【徳島】（2027年1月1日掲載）｜JRT NEWS NNN - 日テレNEWS NNN",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeGVlbGxIczRDdXpabXBDYUtmZ3dFelpkNERJczgtS3dXZ3ZQQUxfTWp4ZXdZUEpzRjJjZE01MzFRSU41YUJ6VFpFcWo5VzVLSl9jMmhsWld5M2xsU0hUR3JqWmx4WlZqOU1SOVdnTmFVVEg5V2hjWWprN0JfRnpwdmdkUXJ2WXc?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "那賀町"
+          ],
+          "hazards": [
+            "孤立"
+          ],
+          "dates": [
+            "2027-01-01"
+          ]
+        },
+        "officialLinks": []
+      },
+      {
         "sourceGroup": "recovery_transport",
         "title": "北陸道 武生IC～鯖江IC上下線 通行止め解除 - NHKニュース",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA0NnlVOTZvZmNlQm5NbFpOVjlFM2V5ajBpTVp5cFRKNDhYNUUxaUxVMXNnSUtpSjZ1RWRlNTFONFRaNG5sZzBnVWE3XzVZVGZNbHJvZGhpNTJlVXVaRGtr?oc=5",
@@ -149,39 +167,18 @@
           "dates": []
         },
         "officialLinks": []
-      }
-    ],
-    "北海道": [
+      },
       {
-        "sourceGroup": "evac_infra",
-        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR451本運休、3日も213本 - 北海道新聞デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "sourceGroup": "recovery_transport",
+        "title": "＜更新＞通行止め解除 国道49号と磐越道の一部区間 - 福島民報デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xMGlsT3NPWDlFV0VEWXl0R0JqMEFhbDhyN081V1dVQ3M3VncyYTVBcjEyOUdGRC1LTTN0ZWlOMHhUWV9VeUhLejNibmFfSTg?oc=5",
         "details": {
-          "prefectures": [
-            "北海道"
+          "prefectures": [],
+          "municipalities": [
+            "磐越道の一部区"
           ],
-          "municipalities": [],
           "hazards": [
-            "孤立",
-            "運休"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "千葉県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
-        "details": {
-          "prefectures": [
-            "千葉県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
+            "通行止め"
           ],
           "dates": []
         },
@@ -191,7 +188,7 @@
     "京都府": [
       {
         "sourceGroup": "evac_infra",
-        "title": "【速報】京都府北部で約300軒が停電 福知山市や綾部市、雪の影響で - 京都新聞デジタル",
+        "title": "京都府北部で約300軒が一時停電 福知山市や綾部市、雪の影響で - 京都新聞デジタル",
         "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RcllNdlRBN3J3ZlNHUWpwZGJUSGM0RmsxQ2x3Y3hvOEd2OWlsV3ZpWHpnSUtDLU1hU3ZaNjlUVWVjbHNxZFFEb25nTHRxX2dEVkZQUFVIcFI?oc=5",
         "details": {
           "prefectures": [
@@ -228,6 +225,25 @@
         "officialLinks": []
       }
     ],
+    "北海道": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR451本運休、3日も213本 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "details": {
+          "prefectures": [
+            "北海道"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "孤立",
+            "運休"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
     "兵庫県": [
       {
         "sourceGroup": "evac_infra",
@@ -242,24 +258,6 @@
             "地震",
             "津波",
             "浸水"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "大分県": [
-      {
-        "sourceGroup": "recovery_transport",
-        "title": "福祉避難所による合同訓練を支援します！ - 大分県ホームページ",
-        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1QZXBpSzdzM3FMaTlqaXl0QURhcHlhRkJTRTRNWHkyNnNCUW5oV2U3R3JJb2tWWVg0em84OFpVekY5WHNpc1NfSlp6SFp6bWtuNTJWVFFGVVZVN3hvTFlsUklxWXB5anU2RVMyVGpDeGVybjdtcnNZbGM0VGU?oc=5",
-        "details": {
-          "prefectures": [
-            "大分県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "避難所"
           ],
           "dates": []
         },
