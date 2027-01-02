@@ -1,15 +1,15 @@
 {
-  "updatedAt": "2027-01-02T08:39:38.033838",
+  "updatedAt": "2027-01-02T09:33:27.613296",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 4.64,
+  "elapsedSec": 4.06,
   "totalRecords": 13,
-  "prefectureCount": 5,
+  "prefectureCount": 6,
   "byPrefecture": {
     "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【石狩・空知・後志地方気象警報・注意報】石狩地方では、暴風雪に警戒してください。",
+        "title": "【釧路・根室地方気象警報・注意報】根室地方では、暴風雪や高波に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
           "prefectures": [],
@@ -76,15 +76,13 @@
       },
       {
         "sourceGroup": "evac_infra",
-        "title": "那賀町の山あいで土砂崩れ 近くの9世帯が孤立 徳島 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04QnNaZmluMDJLMVRnU0h2RnBtZm42dDVoazBDWVNlRkt4WE52WGtTUDNWUm5ESm1IWm5HY3hPT0hRM0JfdFRSeVhqN09McnJVQWZEYW9nMXVXcWFIWEdV?oc=5",
+        "title": "【停電情報】千葉中心に関東で約4500戸 栃木の停電は解消 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1fanBILVotMzJ3TkNQV0VJYzRTUGlTZGp1bUVnNkxsclp1NEJ5RElGQkIta3B0azBQMmlMcy1BbzBKV0UxN1hzTWdXSDRHWjVRcFR2dnFyTFZTNzkzX2p3?oc=5",
         "details": {
           "prefectures": [],
-          "municipalities": [
-            "那賀町"
-          ],
+          "municipalities": [],
           "hazards": [
-            "孤立"
+            "停電"
           ],
           "dates": []
         },
@@ -105,22 +103,6 @@
           "dates": [
             "2027-01-01"
           ]
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "［停電情報］長岡市で一時800軒（12月29日） - 新潟日報",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE94U2tTN1h4OHFpc0VwYUZyR0R4Z29XSEE5YVJKeWRxejR1MXBKaDRGYTNaQ2pQUF9Zd3E2enkyZVJ4OWk2N3lFZkRnOGk3NG1zU2JGNXFJSy0taERrWmc?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "長岡市"
-          ],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
         },
         "officialLinks": []
       },
@@ -156,7 +138,7 @@
       },
       {
         "sourceGroup": "recovery_transport",
-        "title": "【風雪関連】米子道の通行止め解除 湯原―米子間の上下線 ＪＲ因美線智頭―美作加茂間は午後３時以降に運転再開予定 - 日本海新聞",
+        "title": "【風雪関連】米子道の通行止め解除 湯原―米子間の上下線 ＪＲ因美線が運転再開 智頭―美作加茂間 - 日本海新聞",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBJZ0g5RjRReTgwLVY0NkZlZDlnSnRGQW1IZVlubUpIaUhvVVZDWnAyTk0yeXNoc0FQbGJEbmZ3NkQwWXZmV2dQQ2hFMTM0clBi?oc=5",
         "details": {
           "prefectures": [],
@@ -185,6 +167,25 @@
         "officialLinks": []
       }
     ],
+    "北海道": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR451本運休、3日も213本 - 北海道新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "details": {
+          "prefectures": [
+            "北海道"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "孤立",
+            "運休"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
     "千葉県": [
       {
         "sourceGroup": "evac_infra",
@@ -203,19 +204,20 @@
         "officialLinks": []
       }
     ],
-    "北海道": [
+    "京都府": [
       {
         "sourceGroup": "evac_infra",
-        "title": "【動画＋写真14枚】暴風雪、稚内が孤立状態 JR403本運休、3日も178本 - 北海道新聞デジタル",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1tM1dhdVNpclRKcEFUVk4xTDc4Y3FlYmtVeUVseUp6Sk1MUWExY1BwV280Q19TVjNwYXp5X1JKSG5lTnFOTGh1RllESmZvZFdUWW9lVlpCeGh3QQ?oc=5",
+        "title": "【速報】京都府北部で約300軒が停電 福知山市や綾部市、雪の影響で - 京都新聞デジタル",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RcllNdlRBN3J3ZlNHUWpwZGJUSGM0RmsxQ2x3Y3hvOEd2OWlsV3ZpWHpnSUtDLU1hU3ZaNjlUVWVjbHNxZFFEb25nTHRxX2dEVkZQUFVIcFI?oc=5",
         "details": {
           "prefectures": [
-            "北海道"
+            "京都府"
           ],
-          "municipalities": [],
+          "municipalities": [
+            "福知山市や綾部市"
+          ],
           "hazards": [
-            "孤立",
-            "運休"
+            "停電"
           ],
           "dates": []
         },

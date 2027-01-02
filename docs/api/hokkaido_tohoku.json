@@ -2744,7 +2744,7 @@
     "sourceUrl": "https://siaf.jp/2027/about/"
   },
   {
-    "id": "rail_disrupt_830504",
+    "id": "rail_disrupt_942427",
     "title": "【鉄道運休警戒】JR北海道",
     "venue": "JR北海道 主要ターミナル駅周辺",
     "lat": 43.0686,
@@ -2764,7 +2764,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_224015",
+    "id": "ferry_disrupt_200086",
     "title": "【船・フェリー欠航警戒】新日本海フェリー",
     "venue": "新日本海フェリー 発着港周辺",
     "lat": 43.1907,
@@ -2784,7 +2784,7 @@
     "statusNote": ""
   },
   {
-    "id": "ferry_disrupt_334642",
+    "id": "ferry_disrupt_62604",
     "title": "【船・フェリー欠航警戒】津軽海峡フェリー",
     "venue": "津軽海峡フェリー 発着港周辺",
     "lat": 41.7687,
