@@ -1,20 +1,18 @@
 {
-  "updatedAt": "2027-01-02T07:49:25.954142",
+  "updatedAt": "2027-01-02T08:39:38.033838",
   "date": "2027-01-02",
   "urlsChecked": 15,
-  "elapsedSec": 7.55,
+  "elapsedSec": 4.64,
   "totalRecords": 13,
-  "prefectureCount": 6,
+  "prefectureCount": 5,
   "byPrefecture": {
-    "新潟県": [
+    "全国・未特定": [
       {
         "sourceGroup": "jma_active",
-        "title": "【新潟県気象警報・注意報】佐渡では、暴風雪に警戒してください。中越では、大雪に警戒してください。新潟県では、高波に警戒してくださ",
+        "title": "【石狩・空知・後志地方気象警報・注意報】石狩地方では、暴風雪に警戒してください。",
         "url": "https://www.jma.go.jp/bosai/",
         "details": {
-          "prefectures": [
-            "新潟県"
-          ],
+          "prefectures": [],
           "municipalities": [],
           "hazards": [
             "津波",
@@ -50,40 +48,36 @@
                 "地震"
               ],
               "dates": [
+                "2027-01-01",
                 "2026-12-31",
                 "2026-12-30",
                 "2026-12-29",
-                "2026-12-28",
-                "2026-12-27"
+                "2026-12-28"
               ]
             }
           }
         ]
-      }
-    ],
-    "千葉県": [
-      {
-        "sourceGroup": "evac_infra",
-        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
-        "details": {
-          "prefectures": [
-            "千葉県"
-          ],
-          "municipalities": [],
-          "hazards": [
-            "停電"
-          ],
-          "dates": []
-        },
-        "officialLinks": []
-      }
-    ],
-    "全国・未特定": [
+      },
       {
         "sourceGroup": "evac_infra",
         "title": "土砂崩れで県道ふさぎ9世帯19人が孤立状態 復旧は作業を調整中も見込み立たず 徳島・那賀町 - TBS NEWS DIG",
         "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wRlRXSmpyV1BoVWZldExVVlpSanRJNnpfMWt3NzBjeUQtdE1yY2NGS1IyNHRodGRhd1FkazZhVzBTQnhTaE9aV1hDb3EtanZGc19pQldFWjFZUQ?oc=5",
+        "details": {
+          "prefectures": [],
+          "municipalities": [
+            "那賀町"
+          ],
+          "hazards": [
+            "孤立"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      },
+      {
+        "sourceGroup": "evac_infra",
+        "title": "那賀町の山あいで土砂崩れ 近くの9世帯が孤立 徳島 - NHKニュース",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04QnNaZmluMDJLMVRnU0h2RnBtZm42dDVoazBDWVNlRkt4WE52WGtTUDNWUm5ESm1IWm5HY3hPT0hRM0JfdFRSeVhqN09McnJVQWZEYW9nMXVXcWFIWEdV?oc=5",
         "details": {
           "prefectures": [],
           "municipalities": [
@@ -111,22 +105,6 @@
           "dates": [
             "2027-01-01"
           ]
-        },
-        "officialLinks": []
-      },
-      {
-        "sourceGroup": "evac_infra",
-        "title": "那賀町の山あいで土砂崩れ 近くの9世帯が孤立 徳島 - NHKニュース",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE04QnNaZmluMDJLMVRnU0h2RnBtZm42dDVoazBDWVNlRkt4WE52WGtTUDNWUm5ESm1IWm5HY3hPT0hRM0JfdFRSeVhqN09McnJVQWZEYW9nMXVXcWFIWEdV?oc=5",
-        "details": {
-          "prefectures": [],
-          "municipalities": [
-            "那賀町"
-          ],
-          "hazards": [
-            "孤立"
-          ],
-          "dates": []
         },
         "officialLinks": []
       },
@@ -201,6 +179,24 @@
           ],
           "hazards": [
             "通行止め"
+          ],
+          "dates": []
+        },
+        "officialLinks": []
+      }
+    ],
+    "千葉県": [
+      {
+        "sourceGroup": "evac_infra",
+        "title": "【速報】千葉県内220軒停電（千葉日報オンライン） - Yahoo!ニュース",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5IMlhLUTR3TlBqVXZHa2E5NUM3NE1PeXdyNGJOOHBqYTVqM0ZzcXI3bXhFeENfanVTcGdMQnFpM2dHb3gxMHZ6U096TUdPeXZiMUZBVlp5ZUUwNWJHd0lha0loUFJGckhHaWozelhlSWdVUDVjUjltRHQyTTVwTG8?oc=5",
+        "details": {
+          "prefectures": [
+            "千葉県"
+          ],
+          "municipalities": [],
+          "hazards": [
+            "停電"
           ],
           "dates": []
         },
